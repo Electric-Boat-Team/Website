@@ -61,6 +61,8 @@ h3 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(38px, 3.8vw, 
 .story-copy > p { font-size: 15px; line-height: 1.9; color: var(--grey); margin-top: 24px; }
 .header-contact { display: inline-flex; align-items: center; min-height: 44px; color: white; font-size: 14px; font-weight: 700; text-decoration: none; border-bottom: 1px solid #bdd3dc; }
 .header-contact:hover { text-decoration: underline; }
+.header-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 32px); }
+.header-contact[aria-current="page"] { border-bottom-width: 2px; border-bottom-color: white; }
 .team-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .button.button-secondary { background: transparent; border: 1px solid var(--navy); color: var(--navy); }
 .button.button-secondary:hover { background: var(--navy); color: white; }

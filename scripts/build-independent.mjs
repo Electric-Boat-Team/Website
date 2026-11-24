@@ -1,16 +1,25 @@
-import { access, cp, mkdir, rm } from 'node:fs/promises';
+import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { renderPerson, renderTeamIndex, teamAssets, validatePeople } from './team-pages.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.join(root, 'standalone');
 const assets = path.join(root, 'public/independent');
 const destination = path.join(root, 'dist');
-const pages = ['index.html', 'styles.css', 'script.js'];
+const pages = ['index.html', 'styles.css', 'script.js', 'team.css'];
 const images = ['logo.png', 'workshop.jpg', 'workshop-detail.jpg', 'boat.jpg', 'mount.jpg', 'foil-detail.jpg'];
 
+const { people } = JSON.parse(await readFile(path.join(source, 'team.json'), 'utf8'));
+validatePeople(people);
+const personFiles = teamAssets(people);
+
 // Validate inputs before replacing a previously successful build.
-const required = [...pages.map(file => path.join(source, file)), ...images.map(file => path.join(assets, file))];
+const required = [
+  ...pages.map(file => path.join(source, file)),
+  ...images.map(file => path.join(assets, file)),
+  ...personFiles.map(([from]) => path.join(assets, from)),
+];
 const missing = [];
 for (const file of required) {
   try {
@@ -32,4 +41,15 @@ await mkdir(path.join(destination, 'assets'), { recursive: true });
 for (const file of images) {
   await cp(path.join(assets, file), path.join(destination, 'assets', file));
 }
+for (const [from, to] of personFiles) {
+  await mkdir(path.dirname(path.join(destination, 'assets', to)), { recursive: true });
+  await cp(path.join(assets, from), path.join(destination, 'assets', to));
+}
+await mkdir(path.join(destination, 'team'), { recursive: true });
+await writeFile(path.join(destination, 'team', 'index.html'), renderTeamIndex(people));
+for (const person of people) {
+  await mkdir(path.join(destination, 'team', person.slug), { recursive: true });
+  await writeFile(path.join(destination, 'team', person.slug, 'index.html'), renderPerson(person));
+}
+console.log(`Built team pages for ${people.length} people.`);
 console.log('Built independent site in dist/ (no network requests).');
