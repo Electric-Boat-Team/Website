@@ -1,0 +1,149 @@
+// Renders the team list and per-person pages from standalone/team.json.
+// Output paths are relative so the site works from any host root.
+
+const esc = value => String(value)
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;');
+
+const arrow = '<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M4 4h8v8"/></svg>';
+const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export function initials(name) {
+  return name
+    .replace(/[“”"][^“”"]*[“”"]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean)
+    .map(part => part[0].toUpperCase())
+    .filter((_, i, all) => i === 0 || i === all.length - 1)
+    .join('');
+}
+
+// Plain-text version of a name, without nickname quotes, for alt text and file names.
+const plainName = name => name.replace(/\s*[“”"][^“”"]*[“”"]\s*/g, ' ').trim();
+
+export function validatePeople(people) {
+  const seen = new Set();
+  for (const person of people) {
+    if (!SLUG.test(person.slug ?? '')) throw new Error(`Invalid team slug: ${person.slug}`);
+    if (seen.has(person.slug)) throw new Error(`Duplicate team slug: ${person.slug}`);
+    seen.add(person.slug);
+    for (const key of ['name', 'role']) {
+      if (!person[key]) throw new Error(`${person.slug} is missing ${key}`);
+    }
+    if (!Array.isArray(person.bio) || !person.bio.length) throw new Error(`${person.slug} is missing bio`);
+  }
+}
+
+// Files each person needs: [source relative to public/independent, output relative to dist/assets].
+export function teamAssets(people) {
+  const files = [];
+  for (const p of people) {
+    if (p.photo) files.push([`team/${p.photo}`, `team/${p.photo}`]);
+    if (p.resume) files.push([`resumes/${p.resume}`, `resumes/${p.resume}`]);
+    for (const g of p.gallery ?? []) files.push([`team/gallery/${g.file}`, `team/gallery/${g.file}`]);
+  }
+  return files;
+}
+
+function portrait(person, root, { eager = false } = {}) {
+  const name = `view-transition-name: person-${person.slug}`;
+  if (person.photo) {
+    return `<img class="portrait" src="${root}assets/team/${esc(person.photo)}" width="800" height="1000" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${esc(plainName(person.name))}" style="${name}">`;
+  }
+  return `<div class="portrait portrait-empty" role="img" aria-label="${esc(plainName(person.name))}" style="${name}"><span aria-hidden="true">${esc(initials(person.name))}</span></div>`;
+}
+
+function head({ title, description, root }) {
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <title>${esc(title)}</title>
+  <meta name="description" content="${esc(description)}">
+  <link rel="icon" href="${root}assets/logo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="${root}styles.css">
+  <link rel="stylesheet" href="${root}team.css">
+</head>
+<body class="team-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="${root}" aria-label="Electric Boat Team home"><img src="${root}assets/logo.png" width="512" height="512" alt="Electric Boat Team logo"><span>Electric Boat Team<small>University of Maryland</small></span></a>
+    <nav class="header-nav" aria-label="Main"><a class="header-contact" href="${root}team/" aria-current="${root === '../' ? 'page' : 'false'}">Team</a><a class="header-contact" href="mailto:electricboatteam@gmail.com">Contact</a></nav>
+  </header>`;
+}
+
+const foot = `
+</body>
+</html>
+`;
+
+export function renderTeamIndex(people) {
+  const root = '../';
+  const cards = people.map(person => `
+        <li class="person-card${person.role !== 'Member' ? ' is-lead' : ''}">
+          <a href="${person.slug}/">
+            ${portrait(person, root)}
+            <span class="person-meta"><span class="person-role">${esc(person.role)}</span><span class="person-name">${esc(person.name)}</span>${person.study ? `<span class="person-study">${esc(person.study)}</span>` : ''}</span>
+          </a>
+        </li>`).join('');
+  return `${head({ title: 'Team | Electric Boat Team', description: 'Meet the students and advisor behind the University of Maryland Terrapin Works Electric Boat Team.', root })}
+  <main id="main" tabindex="-1">
+    <section class="team-hero section-shell" aria-labelledby="team-heading">
+      <h1 id="team-heading">The team.</h1>
+      <p>The students and advisor converting a UFO catamaran for PEP East 2027. Select anyone to read their bio and resume.</p>
+    </section>
+    <section class="section-shell team-roster" aria-label="Team members">
+      <ul class="person-grid">${cards}
+      </ul>
+    </section>
+  </main>${foot}`;
+}
+
+export function renderPerson(person) {
+  const root = '../../';
+  const plain = plainName(person.name);
+  const links = (person.links ?? []).map(link => `<a class="button button-secondary" href="${esc(link.url)}">${esc(link.label)} ${arrow}</a>`).join('');
+  const resumeUrl = person.resume ? `${root}assets/resumes/${esc(person.resume)}` : '';
+  const resume = person.resume ? `
+    <section class="resume section-shell" aria-labelledby="resume-heading">
+      <div class="resume-head">
+        <h2 id="resume-heading">Resume</h2>
+        <div class="resume-actions">
+          <a class="button button-secondary" href="${resumeUrl}" target="_blank" rel="noopener">Open ${arrow}</a>
+          <a class="button" href="${resumeUrl}" download="${esc(plain.replace(/\s+/g, '-'))}-Resume.pdf">Download PDF <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></a>
+        </div>
+      </div>
+      <iframe class="resume-frame" src="${resumeUrl}#view=FitH" title="${esc(plain)} resume" loading="lazy"></iframe>
+    </section>` : '';
+  const video = person.video ? `
+    <section class="person-video section-shell" aria-label="Video">
+      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(person.video.youtubeId)}" title="${esc(person.video.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    </section>` : '';
+  const gallery = person.gallery?.length ? `
+    <section class="person-gallery section-shell" aria-label="Photos">
+      ${person.gallery.map(g => `<figure><a href="${root}assets/team/gallery/${esc(g.file)}"><img src="${root}assets/team/gallery/${esc(g.file)}" loading="lazy" alt="${esc(g.alt)}"></a></figure>`).join('\n      ')}
+    </section>` : '';
+  return `${head({ title: `${plain} | Electric Boat Team`, description: `${plain}, ${person.role}, Terrapin Works Electric Boat Team at the University of Maryland.`, root })}
+  <main id="main" tabindex="-1">
+    <article class="person section-shell" aria-labelledby="person-name">
+      <a class="back-link" href="../">&larr; All team members</a>
+      <div class="person-layout">
+        <div class="person-photo">${portrait(person, root, { eager: true })}</div>
+        <div class="person-body">
+          <p class="person-role">${esc(person.role)}</p>
+          <h1 id="person-name">${esc(person.name)}</h1>
+          ${person.study ? `<p class="person-study">${esc(person.study)}</p>` : ''}
+          <div class="person-bio">${person.bio.map(p => `<p>${p}</p>`).join('')}</div>
+          ${links ? `<div class="person-links">${links}</div>` : ''}
+        </div>
+      </div>
+    </article>${resume}${video}${gallery}
+  </main>${foot}`;
+}

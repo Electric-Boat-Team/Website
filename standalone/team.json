@@ -1,0 +1,167 @@
+{
+  "_note": "Edit this file to change the team pages. Order here is display order. Bio paragraphs are trusted HTML. Photos live in public/independent/team/, gallery photos in public/independent/team/gallery/, resumes in public/independent/resumes/.",
+  "people": [
+    {
+      "slug": "tyler-lumpkin",
+      "name": "Tyler Lumpkin",
+      "role": "President",
+      "study": "Mechanical Engineering, Senior",
+      "photo": "tyler-lumpkin.jpg",
+      "bio": [
+        "My name is Tyler Lumpkin, a mechanical engineering senior at UMD and the founding president of the Terrapin Works Electric Boat Team. My favorite part of building the boat is taking a concept from an initial idea and working through the details until every bolt lines up.",
+        "<a href=\"https://engineering-portfolio.tylerlumpkin17.workers.dev\">See what I build</a>"
+      ],
+      "links": [
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/tlumpkin" },
+        { "label": "Portfolio", "url": "https://engineering-portfolio.tylerlumpkin17.workers.dev" }
+      ],
+      "resume": "tyler-lumpkin.pdf"
+    },
+    {
+      "slug": "emerson-mohan",
+      "name": "Emerson “EJ” Mohan",
+      "role": "Vice President",
+      "study": "Mechanical Engineering, Senior",
+      "photo": null,
+      "bio": [
+        "Emerson “EJ” Mohan is a mechanical engineering senior at the University of Maryland and co-founder and vice president of the Terrapin Works Electric Boat Team. EJ secured $7,000 in funding to convert a 10-foot hydrofoiling catamaran into a fully electric, drive-by-wire boat, and leads the team’s competition planning, design for manufacturing, and propulsion development for PEP East 2027.",
+        "Before the boat team, EJ fabricated carbon fiber monocoque and aerodynamic bodywork with Terps Racing (Formula SAE), and spent summer 2026 as a project engineering intern at Whiting-Turner."
+      ],
+      "links": [
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/emohan1" }
+      ],
+      "resume": "emerson-mohan.pdf"
+    },
+    {
+      "slug": "victor-casado",
+      "name": "Victor Casado",
+      "role": "Member",
+      "study": "Computer Engineering, Sophomore",
+      "photo": "victor-casado.jpg",
+      "bio": [
+        "Victor Casado is a computer engineering student at the University of Maryland who leads the Electric Boat Team’s controls and autonomy subteam, coordinating the hardware and software interfaces on the team’s electric racing boat.",
+        "Outside the team, Victor has interned as a software engineer at Saaf Finance and teaches engineering ethics labs as an ENEE200 teaching assistant."
+      ],
+      "links": [
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/victorthecasado" },
+        { "label": "Website", "url": "https://victorcasado.me" }
+      ],
+      "resume": "victor-casado.pdf"
+    },
+    {
+      "slug": "william-engbrecht",
+      "name": "William Engbrecht",
+      "role": "Member",
+      "study": "Mechanical Engineering, Junior",
+      "photo": "william-engbrecht.jpg",
+      "bio": [
+        "Junior Mechanical Engineer prioritizing real applications through multiple competitive design teams."
+      ],
+      "links": [
+        { "label": "Website", "url": "https://wengbrecht.github.io" }
+      ],
+      "resume": "william-engbrecht.pdf"
+    },
+    {
+      "slug": "liam-hennigan",
+      "name": "Liam Hennigan",
+      "role": "Member",
+      "study": "Mechanical Engineering, Sophomore",
+      "photo": "liam-hennigan.jpg",
+      "bio": [
+        "Sophomore Mechanical Engineer."
+      ],
+      "links": [
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/liamhennigan" }
+      ],
+      "resume": "liam-hennigan.pdf"
+    },
+    {
+      "slug": "joseph-liu",
+      "name": "Joseph Liu",
+      "role": "Member",
+      "study": "Aerospace Engineering, Sophomore",
+      "photo": "joseph-liu.jpg",
+      "bio": [
+        "Second year Aerospace Engineering student, specializing in manufacturing and design. From Annapolis, Md and enjoys hikes and photography."
+      ],
+      "links": [
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/liujoseph07" }
+      ],
+      "resume": "joseph-liu.pdf",
+      "gallery": [
+        { "file": "joseph-liu-1.jpg", "alt": "Joseph, seen from behind, sitting on a rock outcrop above a wide river valley." }
+      ]
+    },
+    {
+      "slug": "alexander-lizmi",
+      "name": "Alexander Lizmi",
+      "role": "Member",
+      "study": "Mechanical Engineering, Sophomore",
+      "photo": null,
+      "bio": [
+        "Alexander Lizmi is a mechanical engineering student at the University of Maryland and a founding member and assembly lead of the Electric Boat Team. Alexander turns SolidWorks designs into physical parts for the boat, including 3D-printed strut and motor mount components, a TIG-welded aluminum motor mount, and a spot-welded 135-cell battery pack.",
+        "Alexander also founded the drone team within Robotics at Maryland, leading a 12-member group building a relay drone for competition."
+      ],
+      "links": [
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/alexander-lizmi" }
+      ],
+      "resume": "alexander-lizmi.pdf"
+    },
+    {
+      "slug": "justin-scheuerman",
+      "name": "Justin Scheuerman",
+      "role": "Member",
+      "study": "Mechanical Engineering, Sophomore",
+      "photo": "justin-scheuerman.jpg",
+      "bio": [
+        "I am a sophomore studying Mechanical Engineering at the University of Maryland and a founding member of the Terrapin Works Electric Boat team. Originally from Cream Ridge, New Jersey, I bring hands-on design and fabrication experience from my work across UMD’s competitive engineering teams.",
+        "On the electric boat project, I contributed to drivetrain simulation and motor mount design, with a focus on design for feasibility and design for manufacturing. The motor mount was specifically designed to be water cooled by the outside water flowing around it, eliminating the need for a separate cooling system and keeping the design simple and race-ready."
+      ],
+      "links": [
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/justin-scheuerman-274a2036a/" }
+      ],
+      "resume": "justin-scheuerman.pdf"
+    },
+    {
+      "slug": "matheo-trujillo",
+      "name": "Matheo Trujillo",
+      "role": "Member",
+      "study": "Mechanical Engineering, Sophomore",
+      "photo": null,
+      "bio": [
+        "Matheo Trujillo is a mechanical engineering student at the University of Maryland who earned an associate’s degree in engineering at Frederick Community College. On the Electric Boat Team, Matheo evaluates design trade-offs for manufacturability and weight, works on the boat’s electrical and controls architecture, and builds SolidWorks models for fabrication.",
+        "Matheo spent summer 2026 as an R&amp;D engineering intern at Wright Manufacturing, testing prototype commercial mowers and designing and welding a steel-tube transport cart."
+      ],
+      "links": [
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/matheo-trujillo-7a7a363a5/" }
+      ],
+      "resume": "matheo-trujillo.pdf"
+    },
+    {
+      "slug": "brian-palmer",
+      "name": "Brian Palmer",
+      "role": "Faculty Advisor",
+      "study": "Makerspace Manager, Terrapin Works",
+      "photo": "brian-palmer.jpg",
+      "bio": [
+        "Brian Palmer is an educator, maker, and marine electric propulsion practitioner who brings together hands-on engineering, student mentorship, and community engagement. He serves as Makerspace Manager for <a href=\"https://terrapinworks.umd.edu/twb\">Terrapin Works Baltimore</a> and advises the <a href=\"https://electricboat.umd.edu/\">Terrapin Works Electric Boat Team</a>, which he helped students establish in spring 2026. His work connects the challenges of designing and building electric boats with opportunities for students to develop technical skills, exercise creativity, and take ownership of ambitious projects.",
+        "Before joining Maryland in 2025, Brian spent 20 years at Washington College, where he served as Director of the IDEAWORKS Innovation Center. There, he helped students from across disciplines turn ideas into working prototypes and advised the Makers Union, from which an electric boat team emerged in 2015. Under his guidance, the team earned national first-place finishes in the <a href=\"https://www.navalengineers.org/Education/Promoting-Electric-Propulsion-PEP\">American Society of Naval Engineers’ Promoting Electric Propulsion</a> competition in 2022 and 2024. In 2024, he led a student team using an electric boat built in-house to <a href=\"https://www.washcoll.edu/live/news/electricboat-record.php\">break the Guinness World Record for greatest distance traveled by an electric boat on a single charge without solar power.</a>",
+        "Brian’s experience spans electric propulsion, custom battery systems, fabrication, and systems integration. In collaboration with Morgan State University faculty and a marine industry partner, he served as lead design engineer and lead systems fabricator and integrator for a <a href=\"https://ideafactory.umd.edu/if-news/umds-maryland-industrial-partnerships-mips-program-jointly-funds-16-collaborative-technology-research-projects-teaming-maryland-companies-usm-faculty\">Maryland Industrial Partnerships (MIPS)</a> supported <a href=\"https://www.proptalk.com/1989-donzi-gas-electric-conversion\">gas-to-electric boat conversion prototype</a>. These projects inform his approach to mentoring, helping students translate practical needs into design requirements, compare alternatives, build and test solutions, and understand how individual components function together in a complex system.",
+        "Teaching is central to Brian’s work. At Maryland, he teaches a <a href=\"https://our.umd.edu/vip-teams/electric-boats-from-competition-to-cleaner-harbors\">VIP Team (Vertically Integrated Project - VIP 208, 308, 408)</a>, as well as <a href=\"https://enes100.umd.edu/\">ENES100 (Introduction to Engineering Design)</a> in the <a href=\"https://eng.umd.edu/\">A. James Clark School of Engineering</a>. At Washington College, he designed and taught Sustainable Transportation, a course connecting students with real clients to evaluate and design marine electric propulsion conversions. He also developed and taught Cultivating a Maker Mindset, introducing first-year students to research and writing through the lens of design thinking and rapid prototyping.",
+        "Through Terrapin Works Baltimore, Brian is developing electric vehicle workshops for Baltimore City K-12 students, including a hands-on program centered on electrifying a full-size, 27-foot catamaran. His goal is to make STEM and engineering tangible and accessible, helping young people discover educational and career possibilities through meaningful participation. Across competition, classroom, and community projects, he emphasizes curiosity, collaboration, and learning by doing, giving students the tools and confidence to tackle increasingly challenging work, and find their place as active participants in solving societal problems both locally and beyond."
+      ],
+      "links": [
+        { "label": "Faculty bio", "url": "https://eit.umd.edu/faculty/2034/Brian-Palmer" }
+      ],
+      "resume": null,
+      "video": { "youtubeId": "vQMEnHJnnj0", "title": "Brian Palmer electric boat racing video" },
+      "gallery": [
+        { "file": "brian-palmer-1.jpg", "alt": "Brian standing on a white electric race boat at a dock at sunset." },
+        { "file": "brian-palmer-2.jpg", "alt": "Brian and a student, wearing masks and gloves, working on a boat hull in a shop." },
+        { "file": "brian-palmer-3.jpg", "alt": "Terrapin Works Baltimore EV Workshop Series poster showing a 27-foot electric catamaran and a Guinness World Record attempt." },
+        { "file": "brian-palmer-4.jpg", "alt": "Brian smiling on the bow of a sailboat during a regatta." }
+      ]
+    }
+  ]
+}

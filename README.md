@@ -32,6 +32,12 @@ Edit the independent page in `standalone/`. Image references use `assets/<filena
 
 Engineering provenance: the provided Drive document **Systems for UFO hydrofoil conversion - PEP2027**. Competition dates, location, and Maryland's crewed displacement listing are from [ASNE's PEP page](https://www.navalengineers.org/Education/Promoting-Electric-Propulsion-PEP): PEP East, Portsmouth, Virginia, April 13-16, 2027. Recheck the organizer's schedule before publication. Joining uses the team's actual interest form. Sponsorship inquiries link directly to the team email address.
 
+## Team pages
+
+`npm run build` also generates `/team/` and one page per person at `/team/<slug>/` from `standalone/team.json`. Display order follows the file. Each entry has a name, role, study line, bio paragraphs (trusted HTML, so links are allowed), links, and optional `photo`, `resume`, `gallery`, and `video` fields. Put headshots (4:5 crop, about 800 x 1000) in `public/independent/team/`, extra photos in `public/independent/team/gallery/`, and resume PDFs in `public/independent/resumes/`. A person without a photo shows their initials. The build fails if a referenced file is missing.
+
+Clicking a headshot animates it into the person's page using cross-document view transitions in Chrome, Edge, and Safari; other browsers and reduced-motion settings load the page normally. Resumes are embedded on desktop and offered as Open and Download buttons everywhere.
+
 ## Live
 
 - Production: https://website.vcasado.workers.dev
@@ -99,11 +105,14 @@ cd electricboat
 put index.html
 put styles.css
 put script.js
-mkdir assets
-put assets/* assets/
+put team.css
+-mkdir assets
+put -r assets
+-mkdir team
+put -r team
 ls
-ls assets
+ls team
 exit
 ```
 
-If `assets` already exists, `mkdir assets` may report an error; continue with the next command. The SFTP account must have write access to the `electricboat` folder. Verify the result at https://electricboat.it-prod-webhosting.aws.umd.edu/ before asking UMD IT to point the public domain to the static site. Uploading files does not change the domain. These commands replace files with matching names but do not remove old files from the server.
+The leading `-` tells SFTP to continue if a folder already exists. `put -r` uploads each folder with its subfolders (team photos, resumes, and one folder per team member). The SFTP account must have write access to the `electricboat` folder. Verify the result at https://electricboat.it-prod-webhosting.aws.umd.edu/ before asking UMD IT to point the public domain to the static site. Uploading files does not change the domain. These commands replace files with matching names but do not remove old files from the server.
