@@ -33,6 +33,9 @@ export function validatePeople(people) {
       if (!person[key]) throw new Error(`${person.slug} is missing ${key}`);
     }
     if (!Array.isArray(person.bio) || !person.bio.length) throw new Error(`${person.slug} is missing bio`);
+    for (const g of person.gallery ?? []) {
+      if (!(g.width > 0 && g.height > 0)) throw new Error(`${person.slug} gallery ${g.file} needs width and height`);
+    }
   }
 }
 
@@ -84,25 +87,26 @@ const foot = `
 </html>
 `;
 
+// "Member" is the default role: it gets no tag and sorts after the leads.
+export const isLead = person => person.role !== 'Member';
+
 export function renderTeamIndex(people) {
   const root = '../';
-  const cards = people.map(person => `
-        <li class="person-card${person.role !== 'Member' ? ' is-lead' : ''}">
+  const card = person => `
+        <li class="person-card">
           <a href="${person.slug}/">
             ${portrait(person, root)}
-            <span class="person-meta"><span class="person-role">${esc(person.role)}</span><span class="person-name">${esc(person.name)}</span>${person.study ? `<span class="person-study">${esc(person.study)}</span>` : ''}</span>
+            <span class="person-meta">${isLead(person) ? `<span class="person-role">${esc(person.role)}</span>` : ''}<span class="person-name">${esc(person.name)}</span>${person.study ? `<span class="person-study">${esc(person.study)}</span>` : ''}</span>
           </a>
-        </li>`).join('');
+        </li>`;
+  const tier = (label, group) => group.length ? `
+    <section class="section-shell team-roster" aria-label="${label}">
+      <ul class="person-grid">${group.map(card).join('')}
+      </ul>
+    </section>` : '';
   return `${head({ title: 'Team | Electric Boat Team', description: 'Meet the students and advisor behind the University of Maryland Terrapin Works Electric Boat Team.', root })}
   <main id="main" tabindex="-1">
-    <section class="team-hero section-shell" aria-labelledby="team-heading">
-      <h1 id="team-heading">The team.</h1>
-      <p>The students and advisor converting a UFO catamaran for PEP East 2027. Select anyone to read their bio and resume.</p>
-    </section>
-    <section class="section-shell team-roster" aria-label="Team members">
-      <ul class="person-grid">${cards}
-      </ul>
-    </section>
+    <h1 class="visually-hidden">Team</h1>${tier('Team leads', people.filter(isLead))}${tier('Team members', people.filter(p => !isLead(p)))}
   </main>${foot}`;
 }
 
@@ -128,16 +132,16 @@ export function renderPerson(person) {
     </section>` : '';
   const gallery = person.gallery?.length ? `
     <section class="person-gallery section-shell" aria-label="Photos">
-      ${person.gallery.map(g => `<figure><a href="${root}assets/team/gallery/${esc(g.file)}"><img src="${root}assets/team/gallery/${esc(g.file)}" loading="lazy" alt="${esc(g.alt)}"></a></figure>`).join('\n      ')}
+      ${person.gallery.map(g => `<figure><a href="${root}assets/team/gallery/${esc(g.file)}"><img src="${root}assets/team/gallery/${esc(g.file)}" width="${esc(g.width)}" height="${esc(g.height)}" loading="lazy" alt="${esc(g.alt)}"></a></figure>`).join('\n      ')}
     </section>` : '';
-  return `${head({ title: `${plain} | Electric Boat Team`, description: `${plain}, ${person.role}, Terrapin Works Electric Boat Team at the University of Maryland.`, root })}
+  return `${head({ title: `${plain} | Electric Boat Team`, description: `${plain}${isLead(person) ? `, ${person.role}` : ''}, Terrapin Works Electric Boat Team at the University of Maryland.`, root })}
   <main id="main" tabindex="-1">
     <article class="person section-shell" aria-labelledby="person-name">
       <a class="back-link" href="../">&larr; All team members</a>
       <div class="person-layout">
         <div class="person-photo">${portrait(person, root, { eager: true })}</div>
         <div class="person-body">
-          <p class="person-role">${esc(person.role)}</p>
+          ${isLead(person) ? `<p class="person-role">${esc(person.role)}</p>` : ''}
           <h1 id="person-name">${esc(person.name)}</h1>
           ${person.study ? `<p class="person-study">${esc(person.study)}</p>` : ''}
           <div class="person-bio">${person.bio.map(p => `<p>${p}</p>`).join('')}</div>

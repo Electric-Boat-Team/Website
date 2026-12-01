@@ -4,11 +4,12 @@
 }
 ::view-transition-group(*) { animation-duration: 380ms; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
 
-.team-hero { padding-top: clamp(48px, 8vw, 104px); padding-bottom: clamp(24px, 4vw, 48px); }
-.team-hero h1 { color: var(--navy); }
-.team-hero p { margin-top: 20px; max-width: 520px; font-size: 16px; line-height: 1.8; color: var(--grey); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.team-roster { padding-bottom: clamp(56px, 8vw, 112px); }
+/* Leads tier, then members. */
+.team-roster { padding-top: clamp(40px, 6vw, 80px); }
+.team-roster:last-child { padding-bottom: clamp(56px, 8vw, 112px); }
+.team-roster + .team-roster { padding-top: clamp(48px, 7vw, 96px); }
 .person-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr)); gap: clamp(28px, 3vw, 44px) clamp(18px, 2.2vw, 32px); }
 .person-card a { display: block; text-decoration: none; }
 .person-card a:focus-visible { outline-offset: 4px; }
@@ -20,8 +21,7 @@
 .person-card .portrait { transition: transform 260ms ease, filter 260ms ease; }
 .person-card a:hover .portrait { transform: translateY(-4px); filter: saturate(1.08); }
 .person-meta { display: grid; gap: 4px; margin-top: 16px; }
-.person-role { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
-.is-lead .person-role, .person-body .person-role { color: var(--red); }
+.person-role { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
 .person-name { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 600; line-height: 1.05; }
 .person-card a:hover .person-name { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
 .person-study { font-size: 13px; color: var(--grey); }

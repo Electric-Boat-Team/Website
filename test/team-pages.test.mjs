@@ -29,6 +29,26 @@ test("names are escaped and nickname quotes are skipped in initials", () => {
   assert.ok(!page.includes("<b>X</b>"));
 });
 
+test("leads come first with role tags; members are untagged", () => {
+  const index = renderTeamIndex(people);
+  const leads = index.slice(0, index.indexOf('aria-label="Team members"'));
+  for (const person of people) {
+    const lead = person.role !== "Member";
+    assert.equal(leads.includes(`href="${person.slug}/"`), lead, `${person.slug} in wrong tier`);
+    assert.equal(renderPerson(person).includes('class="person-role"'), lead, `${person.slug} role tag`);
+  }
+  assert.ok(!index.includes(">Member<"));
+});
+
+test("gallery images carry dimensions", () => {
+  for (const person of people.filter(p => p.gallery)) {
+    for (const img of renderPerson(person).match(/<img [^>]*gallery[^>]*>/g)) {
+      assert.match(img, /width="\d+" height="\d+"/);
+    }
+  }
+  assert.throws(() => validatePeople([{ slug: "a", name: "A", role: "B", bio: ["c"], gallery: [{ file: "x.jpg", alt: "" }] }]));
+});
+
 test("invalid slugs are rejected", () => {
   assert.throws(() => validatePeople([{ slug: "../bad", name: "A", role: "B", bio: ["c"] }]));
 });
