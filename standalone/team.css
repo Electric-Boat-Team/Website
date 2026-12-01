@@ -37,7 +37,8 @@
 .person-bio { margin-top: 32px; max-width: 680px; border-left: 2px solid var(--deck); padding-left: 24px; }
 .person-bio p { font-size: 16px; line-height: 1.85; color: #34505b; }
 .person-bio p + p { margin-top: 18px; }
-.person-bio a { color: var(--deck); font-weight: 600; }
+/* Darker than --deck so 16px links clear WCAG AA (5.1:1 on --paper). */
+.person-bio a { color: #076fa2; font-weight: 600; }
 .person-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .person-links .button, .resume-actions .button { gap: 18px; min-height: 48px; padding: 14px 20px; }
 
