@@ -72,7 +72,7 @@ askpass=$(mktemp)
 ctl="${TMPDIR:-/tmp}/umd-sftp-$$.sock"
 cleanup() {
   ssh -o ControlPath="$ctl" -O exit "$HOST" >/dev/null 2>&1 || true
-  rm -f "$batch" "$askpass" "$askpass.tries" "$ctl"
+  rm -f "$batch" "$askpass" "$askpass.used" "$ctl"
 }
 trap cleanup EXIT
 {
@@ -105,23 +105,29 @@ fi
 [ -n "$UMD_SFTP_PASS" ] || die "No password given."
 export UMD_SFTP_PASS
 
-
-# ssh hands every login prompt to this helper. Password prompts get the
-# password once; anything else (Duo, etc.) is shown to you to answer.
+# ssh hands every login prompt to this helper. The first password prompt gets
+# the password you typed. Every later prompt (Duo, a second factor, a retry)
+# is shown to you exactly as the server worded it, for you to answer.
 cat >"$askpass" <<'EOF'
 #!/usr/bin/env bash
 prompt="$1"
-if [[ "$prompt" =~ [Pp]assword ]]; then
-  if [ -e "$0.tries" ]; then
-    { echo "    x Password rejected." >/dev/tty; } 2>/dev/null; exit 1
-  fi
-  : >"$0.tries"
+say() { { printf '%s' "$1" >/dev/tty; } 2>/dev/null; }
+if [[ "$prompt" =~ [Pp]assword ]] && [ ! -e "$0.used" ]; then
+  : >"$0.used"
+  say "    Server asked \"${prompt%% }\" -> sent your password."$'\n'
   printf '%s\n' "$UMD_SFTP_PASS"
-else
-  printf '    %s' "$prompt" >/dev/tty
-  read -r reply </dev/tty
-  printf '%s\n' "$reply"
+  exit 0
 fi
+if [[ "$prompt" =~ [Pp]assword ]]; then
+  say $'    Server asked for a password again. Either the password was wrong, or\n    UMD wants a second factor here (a Duo code, or "push").\n'
+fi
+say "    Server asks: $prompt"
+if [[ "$prompt" =~ [Pp]ass(word|code) ]]; then
+  read -rs reply </dev/tty; say $'\n'
+else
+  read -r reply </dev/tty
+fi
+printf '%s\n' "$reply"
 EOF
 chmod 700 "$askpass"
 
@@ -132,7 +138,7 @@ if ! SSH_ASKPASS="$askpass" SSH_ASKPASS_REQUIRE=force \
   ssh -fN -M -p "$PORT" -o ControlPath="$ctl" -o StrictHostKeyChecking=accept-new \
       -o ConnectTimeout=15 -o ServerAliveInterval=15 \
       "$user@$HOST" </dev/null; then
-  die "Sign-in failed. Check your directory ID and password, and that you're in the webhosting-static-electricboat group."
+  die "Sign-in failed. Check your directory ID and password, and that you're in the webhosting-static-electricboat group. To see the login prompts yourself, run: sftp $user@$HOST"
 fi
 unset UMD_SFTP_PASS
 printf '%s    Signed in.%s\n' "$G" "$N"
