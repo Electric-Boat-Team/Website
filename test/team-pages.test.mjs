@@ -40,6 +40,15 @@ test("leads come first with role tags; members are untagged", () => {
   assert.ok(!index.includes(">Member<"));
 });
 
+test("roster portraits are decorative; profile portraits are named", () => {
+  const index = renderTeamIndex(people);
+  assert.ok(!index.includes('role="img"'));
+  assert.doesNotMatch(index, /class="portrait"[^>]*alt="[^"]+"/);
+  for (const person of people) {
+    assert.match(renderPerson(person), person.photo ? /class="portrait"[^>]*alt="[^"]+"/ : /portrait-empty" role="img" aria-label="[^"]+"/);
+  }
+});
+
 test("gallery images carry dimensions", () => {
   for (const person of people.filter(p => p.gallery)) {
     for (const img of renderPerson(person).match(/<img [^>]*gallery[^>]*>/g)) {
