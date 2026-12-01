@@ -84,9 +84,31 @@ npm run preview    # build and serve dist/ locally
 
 ## Upload to UMD static hosting
 
-You need access to the `webhosting-static-electricboat` SIMS group and a UMD directory account. Ask the site administrator to add you if needed. Connect to the UMD VPN first when off campus. These commands work in PowerShell with Git, Node.js 20 or later, and the Windows OpenSSH SFTP client installed.
+You need access to the `webhosting-static-electricboat` SIMS group and a UMD directory account. Ask the site administrator to add you if needed. Connect to the UMD VPN first when off campus.
 
-Clone the repository once, then build the current `main` branch:
+### One command (Linux or WSL)
+
+Needs Git, Node.js 20 or later, and OpenSSH 8.4 or later (Ubuntu 22.04+ and current WSL Ubuntu have it). In WSL, clone inside the Linux home folder (`~`), not under `/mnt/c`.
+
+```bash
+git clone https://github.com/Electric-Boat-Team/Website.git   # once
+cd Website
+scripts/upload-umd.sh
+```
+
+The script pulls the latest `main`, builds `dist/`, shows what it will upload, asks for your directory ID and password, and uploads everything to the `electricboat` folder. If UMD asks for Duo or another code, the prompt appears in the terminal for you to answer. It signs in once, stops at the first failed upload, and finishes by checking that the home page and `/team/` load.
+
+- `--dry-run` builds and prints the upload plan without connecting.
+- `--no-pull` uploads the current checkout (any branch, including uncommitted edits) instead of pulling `main`.
+- `UMD_SFTP_USER` and `UMD_SFTP_PASS` skip the prompts. The password goes to `ssh` through a temporary helper that the script deletes on exit; it never appears on the command line.
+
+If WSL can't reach the server while the VPN is on in Windows, add `networkingMode=mirrored` under `[wsl2]` in `%UserProfile%\.wslconfig`, then run `wsl --shutdown` and reopen the terminal.
+
+Like the manual steps below, the script replaces files but never deletes old ones from the server.
+
+### Manual steps (PowerShell)
+
+These commands work in PowerShell with Git, Node.js 20 or later, and the Windows OpenSSH SFTP client installed. Clone the repository once, then build the current `main` branch:
 
 ```powershell
 git clone https://github.com/Electric-Boat-Team/Website.git
