@@ -34,7 +34,7 @@ Engineering provenance: the provided Drive document **Systems for UFO hydrofoil 
 
 ## Team pages
 
-`npm run build` also generates `/team/` and one page per person at `/team/<slug>/` from `standalone/team.json`. Display order follows the file. Each entry has a name, role, study line, bio paragraphs (trusted HTML, so links are allowed), links, and optional `photo`, `resume`, `gallery`, and `video` fields. Put headshots (4:5 crop, about 800 x 1000) in `public/independent/team/`, extra photos in `public/independent/team/gallery/`, and resume PDFs in `public/independent/resumes/`. A person without a photo shows their initials. The build fails if a referenced file is missing.
+`npm run build` also generates `/team/` and one page per person at `/team/<slug>/` from `standalone/team.json`. Anyone whose role is not `Member` is shown first as a lead, with their role as a tag; everyone else follows untagged. Display order within each group follows the file. Each entry has a name, role, study line, bio paragraphs (trusted HTML, so links are allowed), links, and optional `photo`, `resume`, `gallery`, and `video` fields. Put headshots (4:5 crop, about 800 x 1000) in `public/independent/team/`, extra photos in `public/independent/team/gallery/` (give each gallery entry its pixel `width` and `height`), and resume PDFs in `public/independent/resumes/`. A person without a photo shows their initials. The build fails if a referenced file is missing.
 
 Clicking a headshot animates it into the person's page using cross-document view transitions in Chrome, Edge, and Safari; other browsers and reduced-motion settings load the page normally. Resumes are embedded on desktop and offered as Open and Download buttons everywhere.
 

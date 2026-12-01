@@ -1,6 +1,31 @@
 {
-  "_note": "Edit this file to change the team pages. Order here is display order. Bio paragraphs are trusted HTML. Photos live in public/independent/team/, gallery photos in public/independent/team/gallery/, resumes in public/independent/resumes/.",
+  "_note": "Edit this file to change the team pages. People whose role is not Member are shown first as leads, then members; order here is display order within each group. Gallery photos need their pixel width and height. Bio paragraphs are trusted HTML. Photos live in public/independent/team/, gallery photos in public/independent/team/gallery/, resumes in public/independent/resumes/.",
   "people": [
+    {
+      "slug": "brian-palmer",
+      "name": "Brian Palmer",
+      "role": "Faculty Advisor",
+      "study": "Makerspace Manager, Terrapin Works",
+      "photo": "brian-palmer.jpg",
+      "bio": [
+        "Brian Palmer is an educator, maker, and marine electric propulsion practitioner who brings together hands-on engineering, student mentorship, and community engagement. He serves as Makerspace Manager for <a href=\"https://terrapinworks.umd.edu/twb\">Terrapin Works Baltimore</a> and advises the <a href=\"https://electricboat.umd.edu/\">Terrapin Works Electric Boat Team</a>, which he helped students establish in spring 2026. His work connects the challenges of designing and building electric boats with opportunities for students to develop technical skills, exercise creativity, and take ownership of ambitious projects.",
+        "Before joining Maryland in 2025, Brian spent 20 years at Washington College, where he served as Director of the IDEAWORKS Innovation Center. There, he helped students from across disciplines turn ideas into working prototypes and advised the Makers Union, from which an electric boat team emerged in 2015. Under his guidance, the team earned national first-place finishes in the <a href=\"https://www.navalengineers.org/Education/Promoting-Electric-Propulsion-PEP\">American Society of Naval Engineers’ Promoting Electric Propulsion</a> competition in 2022 and 2024. In 2024, he led a student team using an electric boat built in-house to <a href=\"https://www.washcoll.edu/live/news/electricboat-record.php\">break the Guinness World Record for greatest distance traveled by an electric boat on a single charge without solar power.</a>",
+        "Brian’s experience spans electric propulsion, custom battery systems, fabrication, and systems integration. In collaboration with Morgan State University faculty and a marine industry partner, he served as lead design engineer and lead systems fabricator and integrator for a <a href=\"https://ideafactory.umd.edu/if-news/umds-maryland-industrial-partnerships-mips-program-jointly-funds-16-collaborative-technology-research-projects-teaming-maryland-companies-usm-faculty\">Maryland Industrial Partnerships (MIPS)</a> supported <a href=\"https://www.proptalk.com/1989-donzi-gas-electric-conversion\">gas-to-electric boat conversion prototype</a>. These projects inform his approach to mentoring, helping students translate practical needs into design requirements, compare alternatives, build and test solutions, and understand how individual components function together in a complex system.",
+        "Teaching is central to Brian’s work. At Maryland, he teaches a <a href=\"https://our.umd.edu/vip-teams/electric-boats-from-competition-to-cleaner-harbors\">VIP Team (Vertically Integrated Project - VIP 208, 308, 408)</a>, as well as <a href=\"https://enes100.umd.edu/\">ENES100 (Introduction to Engineering Design)</a> in the <a href=\"https://eng.umd.edu/\">A. James Clark School of Engineering</a>. At Washington College, he designed and taught Sustainable Transportation, a course connecting students with real clients to evaluate and design marine electric propulsion conversions. He also developed and taught Cultivating a Maker Mindset, introducing first-year students to research and writing through the lens of design thinking and rapid prototyping.",
+        "Through Terrapin Works Baltimore, Brian is developing electric vehicle workshops for Baltimore City K-12 students, including a hands-on program centered on electrifying a full-size, 27-foot catamaran. His goal is to make STEM and engineering tangible and accessible, helping young people discover educational and career possibilities through meaningful participation. Across competition, classroom, and community projects, he emphasizes curiosity, collaboration, and learning by doing, giving students the tools and confidence to tackle increasingly challenging work, and find their place as active participants in solving societal problems both locally and beyond."
+      ],
+      "links": [
+        { "label": "Faculty bio", "url": "https://eit.umd.edu/faculty/2034/Brian-Palmer" }
+      ],
+      "resume": null,
+      "video": { "youtubeId": "vQMEnHJnnj0", "title": "Brian Palmer electric boat racing video" },
+      "gallery": [
+        { "file": "brian-palmer-1.jpg", "width": 1600, "height": 1066, "alt": "Brian standing on a white electric race boat at a dock at sunset." },
+        { "file": "brian-palmer-2.jpg", "width": 1200, "height": 1600, "alt": "Brian and a student, wearing masks and gloves, working on a boat hull in a shop." },
+        { "file": "brian-palmer-3.jpg", "width": 1600, "height": 1035, "alt": "Terrapin Works Baltimore EV Workshop Series poster showing a 27-foot electric catamaran and a Guinness World Record attempt." },
+        { "file": "brian-palmer-4.jpg", "width": 640, "height": 640, "alt": "Brian smiling on the bow of a sailboat during a regatta." }
+      ]
+    },
     {
       "slug": "tyler-lumpkin",
       "name": "Tyler Lumpkin",
@@ -8,8 +33,7 @@
       "study": "Mechanical Engineering, Senior",
       "photo": "tyler-lumpkin.jpg",
       "bio": [
-        "My name is Tyler Lumpkin, a mechanical engineering senior at UMD and the founding president of the Terrapin Works Electric Boat Team. My favorite part of building the boat is taking a concept from an initial idea and working through the details until every bolt lines up.",
-        "<a href=\"https://engineering-portfolio.tylerlumpkin17.workers.dev\">See what I build</a>"
+        "My name is Tyler Lumpkin, a mechanical engineering senior at UMD and the founding president of the Terrapin Works Electric Boat Team. My favorite part of building the boat is taking a concept from an initial idea and working through the details until every bolt lines up."
       ],
       "links": [
         { "label": "LinkedIn", "url": "https://www.linkedin.com/in/tlumpkin" },
@@ -44,6 +68,7 @@
       ],
       "links": [
         { "label": "LinkedIn", "url": "https://www.linkedin.com/in/victorthecasado" },
+        { "label": "GitHub", "url": "https://github.com/Victor-Casado" },
         { "label": "Website", "url": "https://victorcasado.me" }
       ],
       "resume": "victor-casado.pdf"
@@ -58,6 +83,7 @@
         "Junior Mechanical Engineer prioritizing real applications through multiple competitive design teams."
       ],
       "links": [
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/williamengbrecht" },
         { "label": "Website", "url": "https://wengbrecht.github.io" }
       ],
       "resume": "william-engbrecht.pdf"
@@ -90,7 +116,7 @@
       ],
       "resume": "joseph-liu.pdf",
       "gallery": [
-        { "file": "joseph-liu-1.jpg", "alt": "Joseph, seen from behind, sitting on a rock outcrop above a wide river valley." }
+        { "file": "joseph-liu-1.jpg", "width": 1063, "height": 1600, "alt": "Joseph, seen from behind, sitting on a rock outcrop above a wide river valley." }
       ]
     },
     {
@@ -137,31 +163,6 @@
         { "label": "LinkedIn", "url": "https://www.linkedin.com/in/matheo-trujillo-7a7a363a5/" }
       ],
       "resume": "matheo-trujillo.pdf"
-    },
-    {
-      "slug": "brian-palmer",
-      "name": "Brian Palmer",
-      "role": "Faculty Advisor",
-      "study": "Makerspace Manager, Terrapin Works",
-      "photo": "brian-palmer.jpg",
-      "bio": [
-        "Brian Palmer is an educator, maker, and marine electric propulsion practitioner who brings together hands-on engineering, student mentorship, and community engagement. He serves as Makerspace Manager for <a href=\"https://terrapinworks.umd.edu/twb\">Terrapin Works Baltimore</a> and advises the <a href=\"https://electricboat.umd.edu/\">Terrapin Works Electric Boat Team</a>, which he helped students establish in spring 2026. His work connects the challenges of designing and building electric boats with opportunities for students to develop technical skills, exercise creativity, and take ownership of ambitious projects.",
-        "Before joining Maryland in 2025, Brian spent 20 years at Washington College, where he served as Director of the IDEAWORKS Innovation Center. There, he helped students from across disciplines turn ideas into working prototypes and advised the Makers Union, from which an electric boat team emerged in 2015. Under his guidance, the team earned national first-place finishes in the <a href=\"https://www.navalengineers.org/Education/Promoting-Electric-Propulsion-PEP\">American Society of Naval Engineers’ Promoting Electric Propulsion</a> competition in 2022 and 2024. In 2024, he led a student team using an electric boat built in-house to <a href=\"https://www.washcoll.edu/live/news/electricboat-record.php\">break the Guinness World Record for greatest distance traveled by an electric boat on a single charge without solar power.</a>",
-        "Brian’s experience spans electric propulsion, custom battery systems, fabrication, and systems integration. In collaboration with Morgan State University faculty and a marine industry partner, he served as lead design engineer and lead systems fabricator and integrator for a <a href=\"https://ideafactory.umd.edu/if-news/umds-maryland-industrial-partnerships-mips-program-jointly-funds-16-collaborative-technology-research-projects-teaming-maryland-companies-usm-faculty\">Maryland Industrial Partnerships (MIPS)</a> supported <a href=\"https://www.proptalk.com/1989-donzi-gas-electric-conversion\">gas-to-electric boat conversion prototype</a>. These projects inform his approach to mentoring, helping students translate practical needs into design requirements, compare alternatives, build and test solutions, and understand how individual components function together in a complex system.",
-        "Teaching is central to Brian’s work. At Maryland, he teaches a <a href=\"https://our.umd.edu/vip-teams/electric-boats-from-competition-to-cleaner-harbors\">VIP Team (Vertically Integrated Project - VIP 208, 308, 408)</a>, as well as <a href=\"https://enes100.umd.edu/\">ENES100 (Introduction to Engineering Design)</a> in the <a href=\"https://eng.umd.edu/\">A. James Clark School of Engineering</a>. At Washington College, he designed and taught Sustainable Transportation, a course connecting students with real clients to evaluate and design marine electric propulsion conversions. He also developed and taught Cultivating a Maker Mindset, introducing first-year students to research and writing through the lens of design thinking and rapid prototyping.",
-        "Through Terrapin Works Baltimore, Brian is developing electric vehicle workshops for Baltimore City K-12 students, including a hands-on program centered on electrifying a full-size, 27-foot catamaran. His goal is to make STEM and engineering tangible and accessible, helping young people discover educational and career possibilities through meaningful participation. Across competition, classroom, and community projects, he emphasizes curiosity, collaboration, and learning by doing, giving students the tools and confidence to tackle increasingly challenging work, and find their place as active participants in solving societal problems both locally and beyond."
-      ],
-      "links": [
-        { "label": "Faculty bio", "url": "https://eit.umd.edu/faculty/2034/Brian-Palmer" }
-      ],
-      "resume": null,
-      "video": { "youtubeId": "vQMEnHJnnj0", "title": "Brian Palmer electric boat racing video" },
-      "gallery": [
-        { "file": "brian-palmer-1.jpg", "alt": "Brian standing on a white electric race boat at a dock at sunset." },
-        { "file": "brian-palmer-2.jpg", "alt": "Brian and a student, wearing masks and gloves, working on a boat hull in a shop." },
-        { "file": "brian-palmer-3.jpg", "alt": "Terrapin Works Baltimore EV Workshop Series poster showing a 27-foot electric catamaran and a Guinness World Record attempt." },
-        { "file": "brian-palmer-4.jpg", "alt": "Brian smiling on the bow of a sailboat during a regatta." }
-      ]
     }
   ]
 }
