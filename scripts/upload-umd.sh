@@ -177,8 +177,8 @@ ok "Uploaded in $((SECONDS - start))s."
 
 if [ "$PRUNE" -eq 1 ]; then
   step "Removing stale files"
-  # Walk the server folder one directory level per sftp call. Names starting
-  # with '.' are never listed, entered, or deleted.
+  # Walk the server folder one directory level per sftp call, hidden files
+  # included. Everything found that isn't in dist/ gets deleted.
   : >"$work/remote_files"; : >"$work/remote_dirs"
   frontier=(.)
   for _ in $(seq 1 30); do
@@ -186,16 +186,16 @@ if [ "$PRUNE" -eq 1 ]; then
     {
       echo "cd $(q "$REMOTE_DIR")"
       for d in "${frontier[@]}"; do
-        if [ "$d" = . ]; then echo "ls -n"; else echo "ls -n $(q "$d")"; fi
+        if [ "$d" = . ]; then echo "ls -an"; else echo "ls -an $(q "$d")"; fi
       done
     } | sftp_run >"$work/ls.out" 2>&1 || { sed 's/^/    /' "$work/ls.out"; die "Couldn't list the server folder. Nothing was deleted."; }
     frontier=()
     while IFS=$'\t' read -r kind path; do
       path=${path#./}
-      case "/$path" in */.*) continue ;; esac
+      case "/$path" in */.|*/..) continue ;; esac
       if [ "$kind" = d ]; then echo "$path" >>"$work/remote_dirs"; frontier+=("$path")
       else echo "$path" >>"$work/remote_files"; fi
-    done < <(sed -nE 's/^([-d])[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ (.*)$/\1\t\2/p' "$work/ls.out" | sed 's/^-/f/')
+    done < <(sed -nE 's/^([-dl])[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ (.*)$/\1\t\2/p' "$work/ls.out" | sed 's/^[-l]/f/')
   done
   (cd dist && find . -mindepth 1 -type f | sed 's|^\./||' | sort) >"$work/local_files"
   (cd dist && find . -mindepth 1 -type d | sed 's|^\./||' | sort) >"$work/local_dirs"
@@ -210,17 +210,22 @@ if [ "$PRUNE" -eq 1 ]; then
     warn "$missing site files weren't found on the server after the upload, so the listing looks wrong. Not deleting anything."
   elif [ "$n_stale" -eq 0 ] && [ "$n_dirs" -eq 0 ]; then
     ok "Nothing stale."
-  elif [ "$n_stale" -gt "$n_local" ]; then
-    warn "$n_stale stale files is more than the whole site ($n_local), so this may be the wrong folder. Not deleting anything; check UMD_SFTP_DIR."
-    head -n 20 "$work/stale_files" | sed 's/^/      /'
   else
-    info "Not in the current site:"
+    info "On the server but not in the site (will be deleted):"
     sed 's/^/      /' "$work/stale_files"
     [ "$n_dirs" -eq 0 ] || sed 's/^\(.*\)$/      \1\/  (folder)/' "$work/stale_dirs"
     answer=n
     if [ "$ASSUME_YES" -eq 1 ]; then answer=y
-    elif [ -t 0 ]; then read -rp "    Delete $n_stale file(s) and $n_dirs folder(s) listed above from the server? [y/N] " answer
-    else warn "Not a terminal and --yes not given; skipping."; fi
+    elif [ ! -t 0 ]; then warn "Not a terminal and --yes not given; skipping."
+    elif [ "$n_stale" -gt "$n_local" ]; then
+      # A cleanup bigger than the site itself is either a first big cleanup or
+      # the wrong folder, so make it a deliberate choice.
+      warn "That's $n_stale files, more than the whole site ($n_local). Make sure $REMOTE_DIR is the right folder."
+      read -rp "    Type the folder name ($REMOTE_DIR) to delete them all, or press Enter to keep them: " typed
+      [ "$typed" = "$REMOTE_DIR" ] && answer=y
+    else
+      read -rp "    Delete $n_stale file(s) and $n_dirs folder(s) listed above from the server? [y/N] " answer
+    fi
     if [[ "$answer" =~ ^[yY] ]]; then
       {
         echo "cd $(q "$REMOTE_DIR")"

@@ -98,7 +98,7 @@ scripts/upload-umd.sh
 
 The script pulls the latest `main`, builds `dist/`, shows what it will upload, asks for your directory ID and password, and uploads everything to the `electricboat` folder. If the password is wrong it says so and lets you retype it; if UMD asks for Duo or another code, that prompt appears in the terminal for you to answer. It signs in once and stops at the first failed upload.
 
-After a successful upload it lists the server folder and removes anything that is not in the new build (renamed pages, departed members, replaced photos). It shows the list and asks before deleting, never touches names starting with `.`, deletes nothing if the upload failed or the listing looks wrong, and refuses outright if the stale list is larger than the site itself (a sign of the wrong folder). It finishes by checking that the home page and `/team/` load.
+After a successful upload it makes the server folder match the build: every file and folder on the server that is not in `dist/` is deleted, hidden files (names starting with `.`) included. It shows the full list and asks first. If the list is larger than the site itself, you must type the folder name to confirm, since that is either a first big cleanup or the wrong folder. Nothing is deleted if the upload failed or the server listing doesn't include the files just uploaded. It finishes by checking that the home page and `/team/` load.
 
 - `--dry-run` builds and prints the upload plan without connecting.
 - `--no-pull` uploads the current checkout (any branch, including uncommitted edits) instead of pulling `main`.
