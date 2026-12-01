@@ -96,15 +96,16 @@ cd Website
 scripts/upload-umd.sh
 ```
 
-The script pulls the latest `main`, builds `dist/`, shows what it will upload, asks for your directory ID and password, and uploads everything to the `electricboat` folder. If UMD asks for Duo or another code, the prompt appears in the terminal for you to answer. It signs in once, stops at the first failed upload, and finishes by checking that the home page and `/team/` load.
+The script pulls the latest `main`, builds `dist/`, shows what it will upload, asks for your directory ID and password, and uploads everything to the `electricboat` folder. If the password is wrong it says so and lets you retype it; if UMD asks for Duo or another code, that prompt appears in the terminal for you to answer. It signs in once and stops at the first failed upload.
+
+After a successful upload it lists the server folder and removes anything that is not in the new build (renamed pages, departed members, replaced photos). It shows the list and asks before deleting, never touches names starting with `.`, deletes nothing if the upload failed or the listing looks wrong, and refuses outright if the stale list is larger than the site itself (a sign of the wrong folder). It finishes by checking that the home page and `/team/` load.
 
 - `--dry-run` builds and prints the upload plan without connecting.
 - `--no-pull` uploads the current checkout (any branch, including uncommitted edits) instead of pulling `main`.
+- `--yes` deletes stale files without asking; `--keep-old` skips the cleanup.
 - `UMD_SFTP_USER` and `UMD_SFTP_PASS` skip the prompts. The password goes to `ssh` through a temporary helper that the script deletes on exit; it never appears on the command line.
 
 If WSL can't reach the server while the VPN is on in Windows, add `networkingMode=mirrored` under `[wsl2]` in `%UserProfile%\.wslconfig`, then run `wsl --shutdown` and reopen the terminal.
-
-Like the manual steps below, the script replaces files but never deletes old ones from the server.
 
 ### Manual steps (PowerShell)
 

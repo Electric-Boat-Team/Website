@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
-# Build the site and upload dist/ to UMD static hosting over SFTP.
+# Build the site, upload dist/ to UMD static hosting over SFTP, then remove
+# files on the server that are no longer part of the site.
 #
-#   scripts/upload-umd.sh            # pull main, build, upload
-#   scripts/upload-umd.sh --dry-run  # build and show the upload plan, don't connect
-#   scripts/upload-umd.sh --no-pull  # upload the current checkout as-is
+#   scripts/upload-umd.sh             # pull main, build, upload, clean up
+#   scripts/upload-umd.sh --dry-run   # build and show the upload plan, don't connect
+#   scripts/upload-umd.sh --no-pull   # upload the current checkout as-is
+#   scripts/upload-umd.sh --keep-old  # upload, but don't delete anything
+#   scripts/upload-umd.sh --yes       # delete stale files without asking
 #
 # Asks for your UMD directory ID and password (or reads UMD_SFTP_USER and
 # UMD_SFTP_PASS). Other prompts, such as Duo, are shown to you to answer.
-# Needs bash, git, node >= 20 and OpenSSH >= 8.4 (WSL Ubuntu 22.04+ has all
-# of them; install node with nvm or apt).
+# Needs bash, git, node >= 20 and OpenSSH >= 8.4 (WSL Ubuntu 22.04+).
 set -euo pipefail
 
 HOST="${UMD_SFTP_HOST:-sftp.it-prod-webhosting.aws.umd.edu}"
@@ -16,13 +18,14 @@ PORT="${UMD_SFTP_PORT:-22}"
 REMOTE_DIR="${UMD_SFTP_DIR:-electricboat}"
 SITE_URL="${UMD_SITE_URL:-https://electricboat.it-prod-webhosting.aws.umd.edu/}"
 
-DRY_RUN=0
-PULL=1
+DRY_RUN=0 PULL=1 PRUNE=1 ASSUME_YES=0
 for arg in "$@"; do
   case "$arg" in
     --dry-run) DRY_RUN=1 ;;
     --no-pull) PULL=0 ;;
-    -h|--help) sed -n '2,12p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --keep-old) PRUNE=0 ;;
+    --yes) ASSUME_YES=1 ;;
+    -h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "Unknown option: $arg (try --help)" >&2; exit 2 ;;
   esac
 done
@@ -30,6 +33,7 @@ done
 if [ -t 1 ]; then B=$'\e[1m'; G=$'\e[32m'; Y=$'\e[33m'; R=$'\e[31m'; N=$'\e[0m'; else B='' G='' Y='' R='' N=''; fi
 step() { printf '\n%s==> %s%s\n' "$B" "$*" "$N"; }
 info() { printf '    %s\n' "$*"; }
+ok()   { printf '%s    %s%s\n' "$G" "$*" "$N"; }
 warn() { printf '%s    ! %s%s\n' "$Y" "$*" "$N"; }
 die()  { printf '%s    x %s%s\n' "$R" "$*" "$N" >&2; exit 1; }
 
@@ -65,28 +69,34 @@ npm run --silent build
 [ -f dist/index.html ] || die "Build produced no dist/index.html."
 info "dist/: $(find dist -type f | wc -l) files, $(du -sh dist | cut -f1)"
 
-# One sftp command per top-level entry. A leading '-' lets mkdir fail when the
-# folder already exists; any other failure stops the upload.
-batch=$(mktemp)
-askpass=$(mktemp)
+work=$(mktemp -d)
 ctl="${TMPDIR:-/tmp}/umd-sftp-$$.sock"
+askpass="$work/askpass"
 cleanup() {
   ssh -o ControlPath="$ctl" -O exit "$HOST" >/dev/null 2>&1 || true
-  rm -f "$batch" "$askpass" "$askpass.used" "$ctl"
+  rm -rf "$work" "$ctl"
 }
 trap cleanup EXIT
+
+# Quote a path for an sftp batch line.
+q() { local s=${1//\\/\\\\}; printf '"%s"' "${s//\"/\\\"}"; }
+# Run sftp commands (from stdin) over the signed-in connection.
+sftp_run() { cat >"$work/batch"; sftp -b "$work/batch" -o ControlPath="$ctl" "$user@$HOST"; }
+
+# One sftp command per top-level entry ('put -r' creates missing folders and
+# reuses existing ones). Any failure stops the upload.
 {
-  echo "lcd \"$PWD/dist\""
-  echo "cd $REMOTE_DIR"
+  echo "lcd $(q "$PWD/dist")"
+  echo "cd $(q "$REMOTE_DIR")"
   for entry in dist/*; do
     name=${entry#dist/}
-    if [ -d "$entry" ]; then echo "-mkdir $name"; echo "put -r $name"; else echo "put $name"; fi
+    if [ -d "$entry" ]; then echo "put -r $(q "$name")"; else echo "put $(q "$name")"; fi
   done
-  echo "ls -l"
-} >"$batch"
+} >"$work/upload"
 
 step "Upload plan ($HOST:$REMOTE_DIR)"
-sed 's/^/    sftp> /' "$batch"
+sed 's/^/    sftp> /' "$work/upload"
+[ "$PRUNE" -eq 1 ] && info "Then: delete server files that aren't in dist/ (asks first; --keep-old skips)."
 if [ "$DRY_RUN" -eq 1 ]; then
   info "Dry run: not connecting."
   exit 0
@@ -99,33 +109,27 @@ fi
 user="${UMD_SFTP_USER:-}"
 [ -n "$user" ] || read -rp "    UMD directory ID: " user
 [ -n "$user" ] || die "No directory ID given."
-if [ -z "${UMD_SFTP_PASS:-}" ]; then
-  read -rsp "    Password for $user: " UMD_SFTP_PASS; echo
-fi
-[ -n "$UMD_SFTP_PASS" ] || die "No password given."
-export UMD_SFTP_PASS
+export UMD_SFTP_LOGIN="$user"
 
 # ssh hands every login prompt to this helper. The first password prompt gets
-# the password you typed. Every later prompt (Duo, a second factor, a retry)
-# is shown to you exactly as the server worded it, for you to answer.
+# the password you typed. If the server asks again, the password was wrong:
+# say so and let you retype it. Other prompts (Duo etc.) are shown as-is.
 cat >"$askpass" <<'EOF'
 #!/usr/bin/env bash
 prompt="$1"
 say() { { printf '%s' "$1" >/dev/tty; } 2>/dev/null; }
-if [[ "$prompt" =~ [Pp]assword ]] && [ ! -e "$0.used" ]; then
-  : >"$0.used"
-  say "    Server asked \"${prompt%% }\" -> sent your password."$'\n'
-  printf '%s\n' "$UMD_SFTP_PASS"
-  exit 0
-fi
 if [[ "$prompt" =~ [Pp]assword ]]; then
-  say $'    Server asked for a password again. Either the password was wrong, or\n    UMD wants a second factor here (a Duo code, or "push").\n'
-fi
-say "    Server asks: $prompt"
-if [[ "$prompt" =~ [Pp]ass(word|code) ]]; then
+  if [ ! -e "$0.used" ]; then
+    : >"$0.used"
+    printf '%s\n' "$UMD_SFTP_PASS"
+    exit 0
+  fi
+  say $'\e[31m    x Wrong password (the server asked for it again).\e[0m\n'
+  say "    Password for $UMD_SFTP_LOGIN (Ctrl-C to quit): "
   read -rs reply </dev/tty; say $'\n'
 else
-  read -r reply </dev/tty
+  say "    Server asks: $prompt"
+  if [[ "$prompt" =~ [Pp]asscode ]]; then read -rs reply </dev/tty; say $'\n'; else read -r reply </dev/tty; fi
 fi
 printf '%s\n' "$reply"
 EOF
@@ -133,22 +137,102 @@ chmod 700 "$askpass"
 
 # Log in once and keep the connection open, so sftp's batch mode (which stops
 # on the first error) can reuse it without asking for a password again.
-info "Connecting as $user (approve any Duo prompt that appears)..."
-if ! SSH_ASKPASS="$askpass" SSH_ASKPASS_REQUIRE=force \
-  ssh -fN -M -p "$PORT" -o ControlPath="$ctl" -o StrictHostKeyChecking=accept-new \
-      -o ConnectTimeout=15 -o ServerAliveInterval=15 \
-      "$user@$HOST" </dev/null; then
-  die "Sign-in failed. Check your directory ID and password, and that you're in the webhosting-static-electricboat group. To see the login prompts yourself, run: sftp $user@$HOST"
-fi
+while :; do
+  if [ -z "${UMD_SFTP_PASS:-}" ]; then
+    read -rsp "    Password for $user: " UMD_SFTP_PASS; echo
+    [ -n "$UMD_SFTP_PASS" ] || die "No password given."
+  fi
+  export UMD_SFTP_PASS
+  rm -f "$askpass.used" "$work/ssh.err"
+  info "Connecting as $user (approve any Duo prompt that appears)..."
+  if SSH_ASKPASS="$askpass" SSH_ASKPASS_REQUIRE=force \
+     ssh -fN -M -p "$PORT" -o ControlPath="$ctl" -o StrictHostKeyChecking=accept-new \
+         -o ConnectTimeout=15 -o ServerAliveInterval=15 \
+         "$user@$HOST" </dev/null \
+         2> >(tee "$work/ssh.err" | grep --line-buffered -v 'Permission denied' | sed -u 's/^/    /' >&2); then
+    break
+  fi
+  sleep 0.2  # let tee finish writing the error
+  msg=$(grep -v '^[[:space:]]*$' "$work/ssh.err" 2>/dev/null | tail -n 1)
+  printf '%s    x Sign-in failed: %s%s\n' "$R" "${msg:-ssh exited with an error}" "$N"
+  case "$msg" in
+    *"Permission denied"*) info "Wrong directory ID or password, or your account isn't in the webhosting-static-electricboat group." ;;
+  esac
+  [ -t 0 ] || exit 1
+  read -rp "    Try again? [Y/n] " again
+  case "$again" in [nN]*) exit 1 ;; esac
+  unset UMD_SFTP_PASS
+  read -rp "    UMD directory ID [$user]: " new_user
+  user=${new_user:-$user}; UMD_SFTP_LOGIN=$user
+done
 unset UMD_SFTP_PASS
-printf '%s    Signed in.%s\n' "$G" "$N"
+ok "Signed in."
 
 step "Uploading"
 start=$SECONDS
-if ! sftp -b "$batch" -o ControlPath="$ctl" "$user@$HOST" 2>&1 | sed 's/^/    /'; then
-  die "Upload stopped on an error (see above). Files uploaded before it are already live."
+if ! sftp_run <"$work/upload" 2>&1 | sed 's/^/    /'; then
+  die "Upload stopped on an error (see above). Files uploaded before it are already live. Nothing was deleted."
 fi
-printf '%s    Uploaded in %ss.%s\n' "$G" "$((SECONDS - start))" "$N"
+ok "Uploaded in $((SECONDS - start))s."
+
+if [ "$PRUNE" -eq 1 ]; then
+  step "Removing stale files"
+  # Walk the server folder one directory level per sftp call. Names starting
+  # with '.' are never listed, entered, or deleted.
+  : >"$work/remote_files"; : >"$work/remote_dirs"
+  frontier=(.)
+  for _ in $(seq 1 30); do
+    [ "${#frontier[@]}" -gt 0 ] || break
+    {
+      echo "cd $(q "$REMOTE_DIR")"
+      for d in "${frontier[@]}"; do
+        if [ "$d" = . ]; then echo "ls -n"; else echo "ls -n $(q "$d")"; fi
+      done
+    } | sftp_run >"$work/ls.out" 2>&1 || { sed 's/^/    /' "$work/ls.out"; die "Couldn't list the server folder. Nothing was deleted."; }
+    frontier=()
+    while IFS=$'\t' read -r kind path; do
+      path=${path#./}
+      case "/$path" in */.*) continue ;; esac
+      if [ "$kind" = d ]; then echo "$path" >>"$work/remote_dirs"; frontier+=("$path")
+      else echo "$path" >>"$work/remote_files"; fi
+    done < <(sed -nE 's/^([-d])[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ +[^ ]+ (.*)$/\1\t\2/p' "$work/ls.out" | sed 's/^-/f/')
+  done
+  (cd dist && find . -mindepth 1 -type f | sed 's|^\./||' | sort) >"$work/local_files"
+  (cd dist && find . -mindepth 1 -type d | sed 's|^\./||' | sort) >"$work/local_dirs"
+  sort -o "$work/remote_files" "$work/remote_files"; sort -o "$work/remote_dirs" "$work/remote_dirs"
+  comm -23 "$work/remote_files" "$work/local_files" >"$work/stale_files"
+  comm -23 "$work/remote_dirs" "$work/local_dirs" | sort -r >"$work/stale_dirs"
+  missing=$(comm -13 "$work/remote_files" "$work/local_files" | wc -l)
+  n_stale=$(wc -l <"$work/stale_files"); n_dirs=$(wc -l <"$work/stale_dirs"); n_local=$(wc -l <"$work/local_files")
+  info "Server: $(wc -l <"$work/remote_files") files. Site: $n_local files."
+
+  if [ "$missing" -gt 0 ]; then
+    warn "$missing site files weren't found on the server after the upload, so the listing looks wrong. Not deleting anything."
+  elif [ "$n_stale" -eq 0 ] && [ "$n_dirs" -eq 0 ]; then
+    ok "Nothing stale."
+  elif [ "$n_stale" -gt "$n_local" ]; then
+    warn "$n_stale stale files is more than the whole site ($n_local), so this may be the wrong folder. Not deleting anything; check UMD_SFTP_DIR."
+    head -n 20 "$work/stale_files" | sed 's/^/      /'
+  else
+    info "Not in the current site:"
+    sed 's/^/      /' "$work/stale_files"
+    [ "$n_dirs" -eq 0 ] || sed 's/^\(.*\)$/      \1\/  (folder)/' "$work/stale_dirs"
+    answer=n
+    if [ "$ASSUME_YES" -eq 1 ]; then answer=y
+    elif [ -t 0 ]; then read -rp "    Delete $n_stale file(s) and $n_dirs folder(s) listed above from the server? [y/N] " answer
+    else warn "Not a terminal and --yes not given; skipping."; fi
+    if [[ "$answer" =~ ^[yY] ]]; then
+      {
+        echo "cd $(q "$REMOTE_DIR")"
+        while IFS= read -r f; do echo "rm $(q "$f")"; done <"$work/stale_files"
+        while IFS= read -r d; do echo "-rmdir $(q "$d")"; done <"$work/stale_dirs"
+      } | sftp_run 2>&1 | sed '/^sftp> /d; s/^/    /' || die "Deleting stopped on an error (see above)."
+      ok "Deleted $n_stale stale files."
+    else
+      info "Kept them."
+    fi
+  fi
+fi
 
 step "Checking $SITE_URL"
 if command -v curl >/dev/null; then
@@ -160,4 +244,3 @@ if command -v curl >/dev/null; then
 else
   info "curl not installed; open $SITE_URL to check."
 fi
-info "Old files on the server are not deleted; remove them by hand with sftp if needed."
