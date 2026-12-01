@@ -50,12 +50,15 @@ export function teamAssets(people) {
   return files;
 }
 
-function portrait(person, root, { eager = false } = {}) {
+// Roster cards pass decorative: the card link already contains the name as text.
+function portrait(person, root, { eager = false, decorative = false } = {}) {
   const name = `view-transition-name: person-${person.slug}`;
+  const label = esc(plainName(person.name));
   if (person.photo) {
-    return `<img class="portrait" src="${root}assets/team/${esc(person.photo)}" width="800" height="1000" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${esc(plainName(person.name))}" style="${name}">`;
+    return `<img class="portrait" src="${root}assets/team/${esc(person.photo)}" width="800" height="1000" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${decorative ? '' : label}" style="${name}">`;
   }
-  return `<div class="portrait portrait-empty" role="img" aria-label="${esc(plainName(person.name))}" style="${name}"><span aria-hidden="true">${esc(initials(person.name))}</span></div>`;
+  const a11y = decorative ? 'aria-hidden="true"' : `role="img" aria-label="${label}"`;
+  return `<div class="portrait portrait-empty" ${a11y} style="${name}"><span aria-hidden="true">${esc(initials(person.name))}</span></div>`;
 }
 
 function head({ title, description, root }) {
@@ -95,7 +98,7 @@ export function renderTeamIndex(people) {
   const card = person => `
         <li class="person-card">
           <a href="${person.slug}/">
-            ${portrait(person, root)}
+            ${portrait(person, root, { decorative: true })}
             <span class="person-meta">${isLead(person) ? `<span class="person-role">${esc(person.role)}</span>` : ''}<span class="person-name">${esc(person.name)}</span>${person.study ? `<span class="person-study">${esc(person.study)}</span>` : ''}</span>
           </a>
         </li>`;
