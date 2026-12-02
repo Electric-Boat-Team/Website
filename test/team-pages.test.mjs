@@ -49,6 +49,14 @@ test("roster portraits are decorative; profile portraits are named", () => {
   }
 });
 
+test("link previews show the person's headshot, or the team photo without one", () => {
+  for (const person of people) {
+    const image = person.photo ? `assets/team/${person.photo}` : "assets/workshop.jpg";
+    assert.ok(renderPerson(person).includes(`<meta property="og:image" content="https://electricboat.umd.edu/${image}">`), person.slug);
+  }
+  assert.ok(renderTeamIndex(people).includes('content="https://electricboat.umd.edu/assets/workshop.jpg"'));
+});
+
 test("gallery images carry dimensions", () => {
   for (const person of people.filter(p => p.gallery)) {
     for (const img of renderPerson(person).match(/<img [^>]*gallery[^>]*>/g)) {
