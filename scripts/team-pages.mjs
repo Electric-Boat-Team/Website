@@ -9,6 +9,9 @@ const esc = value => String(value)
 
 const arrow = '<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M4 4h8v8"/></svg>';
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+// Link previews need absolute image URLs; the home page uses the same host.
+const SITE = 'https://electricboat.umd.edu/';
+const teamPhoto = { url: `${SITE}assets/workshop.jpg`, width: 1800, height: 1350, alt: 'Team members working through the UFO conversion with its foil components on the deck.' };
 
 export function initials(name) {
   return name
@@ -61,7 +64,7 @@ function portrait(person, root, { eager = false, decorative = false } = {}) {
   return `<div class="portrait portrait-empty" ${a11y} style="${name}"><span aria-hidden="true">${esc(initials(person.name))}</span></div>`;
 }
 
-function head({ title, description, root }) {
+function head({ title, description, root, type = 'website', image = teamPhoto }) {
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -70,6 +73,17 @@ function head({ title, description, root }) {
   <meta name="theme-color" content="#f5f7f6">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
+  <meta property="og:type" content="${type}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:image" content="${esc(image.url)}">
+  <meta property="og:image:width" content="${image.width}">
+  <meta property="og:image:height" content="${image.height}">
+  <meta property="og:image:alt" content="${esc(image.alt)}">
+  <meta name="twitter:card" content="${image === teamPhoto ? 'summary_large_image' : 'summary'}">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${esc(image.url)}">
   <link rel="icon" href="${root}assets/logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -110,10 +124,7 @@ export function renderTeamIndex(people) {
     </section>` : '';
   return `${head({ title: 'Team | Electric Boat Team', description: 'Meet the students and advisor behind the University of Maryland Terrapin Works Electric Boat Team.', root })}
   <main id="main" tabindex="-1">
-    <header class="section-shell team-intro">
-      <h1>The team.</h1>
-      <p>Students and an advisor at the University of Maryland, converting a UFO catamaran for PEP East 2027.</p>
-    </header>${tier('Leadership', 'leads', people.filter(isLead))}${tier('Members', 'members', people.filter(p => !isLead(p)))}
+    <h1 class="visually-hidden">Team</h1>${tier('Leadership', 'leads', people.filter(isLead))}${tier('Members', 'members', people.filter(p => !isLead(p)))}
   </main>${foot}`;
 }
 
@@ -141,7 +152,8 @@ export function renderPerson(person) {
     <section class="person-gallery section-shell" aria-label="Photos">
       ${person.gallery.map(g => `<figure><a href="${root}assets/team/gallery/${esc(g.file)}"><img src="${root}assets/team/gallery/${esc(g.file)}" width="${esc(g.width)}" height="${esc(g.height)}" loading="lazy" alt="${esc(g.alt)}"></a></figure>`).join('\n      ')}
     </section>` : '';
-  return `${head({ title: `${plain} | Electric Boat Team`, description: `${plain}${isLead(person) ? `, ${person.role}` : ''}, Terrapin Works Electric Boat Team at the University of Maryland.`, root })}
+  return `${head({ title: `${plain} | Electric Boat Team`, description: `${plain}${isLead(person) ? `, ${person.role}` : ''}, Terrapin Works Electric Boat Team at the University of Maryland.`, root, type: 'profile',
+    image: person.photo ? { url: `${SITE}assets/team/${person.photo}`, width: 800, height: 1000, alt: `Headshot of ${plain}` } : undefined })}
   <main id="main" tabindex="-1">
     <article class="person section-shell" aria-labelledby="person-name">
       <a class="back-link" href="../#${person.slug}">&larr; All team members</a>
