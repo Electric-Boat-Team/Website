@@ -24,8 +24,10 @@
 .portrait-empty { display: grid; place-items: center; background: linear-gradient(160deg, #1f4252, var(--navy)); color: #cfe2e8; }
 .portrait-empty span { font-family: 'Barlow Condensed', sans-serif; font-weight: 600; font-size: clamp(48px, 6vw, 84px); letter-spacing: .02em; }
 
+/* The frame clips the hover zoom so the photo stays inside its box. */
+.portrait-frame { display: block; overflow: hidden; }
 .person-card .portrait { transition: transform 260ms ease, filter 260ms ease; }
-.person-card a:hover .portrait { transform: translateY(-4px); filter: saturate(1.08); }
+.person-card a:hover .portrait { transform: scale(1.04); filter: saturate(1.08); }
 .person-meta { display: grid; gap: 4px; margin-top: 16px; }
 .person-role { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--red); }
 .person-name { font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 600; line-height: 1.05; }
@@ -60,19 +62,18 @@
 .video-frame { aspect-ratio: 16 / 9; max-width: 1100px; }
 .video-frame iframe { width: 100%; height: 100%; border: 0; }
 
-.person-gallery { padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(56px, 8vw, 112px); columns: 3 280px; column-gap: 20px; }
-.person-gallery figure { break-inside: avoid; margin-bottom: 20px; }
-.person-gallery img { background: var(--blue); }
-.person-gallery:has(> figure:only-child) { columns: auto; }
-/* A lone photo spans the row as a landscape crop instead of filling one column of three. */
-.person-gallery figure:only-child { max-width: 1100px; }
-.person-gallery figure:only-child img { aspect-ratio: 3 / 2; object-fit: cover; object-position: center 70%; }
+/* An even grid of one shared shape; a lone photo keeps its own shape instead. */
+.person-gallery { padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(56px, 8vw, 112px); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 20px; }
+.person-gallery img { aspect-ratio: 3 / 2; object-fit: cover; background: var(--blue); }
+.person-gallery:has(> figure:only-child) { display: block; }
+.person-gallery figure:only-child img { aspect-ratio: auto; width: auto; max-height: 80svh; }
 
 .contact { padding-top: clamp(48px, 7vw, 112px); padding-bottom: clamp(56px, 8vw, 112px); }
 .contact p { font-size: 18px; line-height: 1.7; color: var(--grey); }
 .contact h1 { margin-top: 12px; font-size: clamp(40px, 6vw, 96px); }
 /* Breaks before the @ (via <wbr>) rather than mid-word on narrow phones. */
 .contact-email { color: #076fa2; }
+.contact .not-found-text { margin-top: 20px; }
 
 @media (max-width: 760px) {
   /* Name and study first, so they show above the photo on the first screen. */
@@ -80,6 +81,8 @@
   .person-body { display: contents; }
   .person-photo { position: static; order: 1; margin-top: 24px; }
   .person-bio, .person-links { order: 2; }
+  .person-links { display: grid; grid-template-columns: 1fr 1fr; }
+  .person-links .button { justify-content: space-between; }
   .person-bio { padding-left: 16px; margin-top: 24px; }
   .person-bio p { font-size: 15px; line-height: 1.7; }
   .person-name { font-size: 24px; }

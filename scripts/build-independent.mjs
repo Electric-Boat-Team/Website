@@ -1,7 +1,7 @@
 import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { renderContact, renderPerson, renderTeamIndex, teamAssets, validatePeople } from './team-pages.mjs';
+import { renderContact, renderNotFound, renderPerson, renderTeamIndex, teamAssets, validatePeople } from './team-pages.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.join(root, 'standalone');
@@ -53,5 +53,6 @@ for (const person of people) {
 }
 await mkdir(path.join(destination, 'contact'), { recursive: true });
 await writeFile(path.join(destination, 'contact', 'index.html'), renderContact());
+await writeFile(path.join(destination, '404.html'), renderNotFound());
 console.log(`Built team pages for ${people.length} people.`);
 console.log('Built independent site in dist/ (no network requests).');

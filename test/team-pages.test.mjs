@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { initials, renderContact, renderPerson, renderTeamIndex, teamAssets, validatePeople } from "../scripts/team-pages.mjs";
+import { initials, renderContact, renderNotFound, renderPerson, renderTeamIndex, teamAssets, validatePeople } from "../scripts/team-pages.mjs";
 
 const { people } = JSON.parse(await readFile(new URL("../standalone/team.json", import.meta.url), "utf8"));
 
@@ -63,6 +63,12 @@ test("the contact page shows the email address and marks Contact as current", ()
   assert.ok(page.includes("The best way to reach us is email."));
   assert.match(page, /href="\.\.\/contact\/" aria-current="page">Contact/);
   assert.ok(!renderTeamIndex(people).includes("mailto:"), "nav Contact should link to the contact page");
+});
+
+test("the 404 page uses absolute links, since it can be served at any depth", () => {
+  const page = renderNotFound();
+  assert.doesNotMatch(page, /(href|src)="\.\.?\//);
+  assert.ok(page.includes('href="/team/"'));
 });
 
 test("gallery images carry dimensions", () => {

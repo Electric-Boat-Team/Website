@@ -46,7 +46,7 @@ h1 > span { display: block; white-space: nowrap; }
 .competition-strip p { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
 .competition-strip strong { font-weight: 800; }
 .competition-strip p > span { padding-left: 24px; border-left: 1px solid #9cbac4; }
-.competition-strip > a { display: inline-flex; gap: 16px; align-items: center; flex-shrink: 0; text-decoration: none; }
+.competition-strip > a { display: inline-flex; gap: 16px; align-items: center; min-height: 44px; flex-shrink: 0; text-decoration: none; }
 .competition-strip > a:hover { text-decoration: underline; }
 h2 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(44px, 5vw, 76px); font-weight: 600; letter-spacing: -.02em; line-height: 1.05; }
 .work-section { padding-top: 88px; padding-bottom: 60px; }
@@ -108,7 +108,7 @@ h3 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(38px, 3.8vw, 
   .hero-photo img { object-position: 72% 56%; }
   .hero-photo::after { background: linear-gradient(0deg, rgba(9,30,42,.98), rgba(9,30,42,.78) 34%, rgba(9,30,42,.12) 74%); }
   .competition-strip { display: block; padding-top: 18px; padding-bottom: 6px; }
-  .competition-strip p { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 16px; }
+  .competition-strip p { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: 8px 16px; }
   .competition-strip p > span { border: 0; padding: 0; }
   .competition-strip > a { min-height: 44px; margin-top: 4px; font-size: 14px; }
   .work-section { padding-top: 40px; padding-bottom: 36px; }
@@ -126,6 +126,14 @@ h3 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(38px, 3.8vw, 
   .team-copy > p { margin-top: 18px; }
   .team-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
   .team-actions .button { justify-content: space-between; gap: 12px; }
+}
+/* Fit the menu beside the logo on the smallest phones instead of on a second row. */
+@media (max-width: 359px) {
+  .site-header { gap: 8px; }
+  .brand { gap: 8px; font-size: 14px; }
+  .brand img { width: 36px; height: 36px; }
+  .brand small { display: none; }
+  .header-nav { gap: 14px; }
 }
 @media (max-width: 760px) and (min-height: 540px) {
   .scroll-ready .engineering-layout {

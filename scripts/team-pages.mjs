@@ -116,7 +116,7 @@ export function renderTeamIndex(people) {
   const card = person => `
         <li class="person-card" id="${person.slug}">
           <a href="${person.slug}/">
-            ${portrait(person, root, { decorative: true })}
+            <span class="portrait-frame">${portrait(person, root, { decorative: true })}</span>
             <span class="person-meta">${isLead(person) ? `<span class="person-role">${esc(person.role)}</span>` : ''}<span class="person-name">${esc(person.name)}</span>${person.study ? `<span class="person-study">${esc(person.study)}</span>` : ''}</span>
           </a>
         </li>`;
@@ -184,6 +184,19 @@ export function renderContact() {
     <section class="contact section-shell">
       <p>The best way to reach us is email.</p>
       <h1><a class="contact-email" href="mailto:${EMAIL}">${EMAIL.replace('@', '<wbr>@')}</a></h1>
+    </section>
+  </main>${foot}`;
+}
+
+// Served for any missing URL, at any depth, so every path is absolute.
+export function renderNotFound() {
+  const root = '/';
+  return `${head({ title: 'Page not found | Electric Boat Team', description: 'This page does not exist on the Electric Boat Team website.', root })}
+  <main id="main" tabindex="-1">
+    <section class="contact section-shell">
+      <h1>Page not found.</h1>
+      <p class="not-found-text">That page doesn&rsquo;t exist or has moved.</p>
+      <div class="person-links"><a class="button" href="/">Home</a><a class="button button-secondary" href="/team/">Team</a></div>
     </section>
   </main>${foot}`;
 }

@@ -37,7 +37,7 @@ scripts/
   build-independent.mjs               the build
   team-pages.mjs                      renders /team/, /team/<slug>/ and /contact/
   upload-umd.sh                       uploads dist/ to UMD static hosting
-src/worker.js                         returns 404 on Cloudflare for anything not in dist/
+src/worker.js                         serves dist/404.html on Cloudflare for anything not in dist/
 wrangler.toml                         Cloudflare Worker config
 test/                                 node:test suites
 ```
