@@ -46,7 +46,7 @@
       "name": "Emerson “EJ” Mohan",
       "role": "Vice President",
       "study": "Mechanical Engineering, Senior",
-      "photo": null,
+      "photo": "emerson-mohan.jpg",
       "bio": [
         "Emerson “EJ” Mohan is a mechanical engineering senior at the University of Maryland and co-founder and vice president of the Terrapin Works Electric Boat Team. EJ secured $7,000 in funding to convert a 10-foot hydrofoiling catamaran into a fully electric, drive-by-wire boat, and leads the team’s competition planning, design for manufacturing, and propulsion development for PEP East 2027.",
         "Before the boat team, EJ fabricated carbon fiber monocoque and aerodynamic bodywork with Terps Racing (Formula SAE), and spent summer 2026 as a project engineering intern at Whiting-Turner."
@@ -148,6 +148,20 @@
         { "label": "LinkedIn", "url": "https://www.linkedin.com/in/justin-scheuerman-274a2036a/" }
       ],
       "resume": "justin-scheuerman.pdf"
+    },
+    {
+      "slug": "andrew-schwartzman",
+      "name": "Andrew Schwartzman",
+      "role": "Member",
+      "study": "Mechanical Engineering, Junior",
+      "photo": "andrew-schwartzman.jpg",
+      "bio": [
+        "Andrew Schwartzman is a 3rd year mechanical engineering student interested in controls and MEP. He is a member of Terrapin Works Electric Boat Team, Theta Tau Engineering Fraternity, and is an Undergraduate Teaching Fellow for ENES100: Introduction to Engineering Design."
+      ],
+      "links": [
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/drew-schwartzman" }
+      ],
+      "resume": "andrew-schwartzman.pdf"
     },
     {
       "slug": "matheo-trujillo",
