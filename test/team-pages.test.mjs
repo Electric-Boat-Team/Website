@@ -59,7 +59,8 @@ test("link previews show the person's headshot, or the team photo without one", 
 
 test("the contact page shows the email address and marks Contact as current", () => {
   const page = renderContact();
-  assert.ok(page.includes(">electricboatteam@gmail.com</a>"));
+  assert.ok(page.includes(">electricboatteam<wbr>@gmail.com</a>"));
+  assert.ok(page.includes("The best way to reach us is email."));
   assert.match(page, /href="\.\.\/contact\/" aria-current="page">Contact/);
   assert.ok(!renderTeamIndex(people).includes("mailto:"), "nav Contact should link to the contact page");
 });
