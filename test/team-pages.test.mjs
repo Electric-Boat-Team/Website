@@ -31,7 +31,7 @@ test("names are escaped and nickname quotes are skipped in initials", () => {
 
 test("leads come first with role tags; members are untagged", () => {
   const index = renderTeamIndex(people);
-  const leads = index.slice(0, index.indexOf('aria-label="Team members"'));
+  const leads = index.slice(0, index.indexOf('id="members-heading"'));
   for (const person of people) {
     const lead = person.role !== "Member";
     assert.equal(leads.includes(`href="${person.slug}/"`), lead, `${person.slug} in wrong tier`);

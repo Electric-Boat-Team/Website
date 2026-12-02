@@ -81,7 +81,7 @@ function head({ title, description, root }) {
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="${root}" aria-label="Electric Boat Team home"><img src="${root}assets/logo.png" width="512" height="512" alt="Electric Boat Team logo"><span>Electric Boat Team<small>University of Maryland</small></span></a>
-    <nav class="header-nav" aria-label="Main"><a class="header-contact" href="${root}team/" aria-current="${root === '../' ? 'page' : 'false'}">Team</a><a class="header-contact" href="mailto:electricboatteam@gmail.com">Contact</a></nav>
+    <nav class="header-nav" aria-label="Main"><a class="header-contact" href="${root}team/" aria-current="${root === '../' ? 'page' : 'true'}">Team</a><a class="header-contact" href="mailto:electricboatteam@gmail.com">Contact</a></nav>
   </header>`;
 }
 
@@ -96,20 +96,24 @@ export const isLead = person => person.role !== 'Member';
 export function renderTeamIndex(people) {
   const root = '../';
   const card = person => `
-        <li class="person-card">
+        <li class="person-card" id="${person.slug}">
           <a href="${person.slug}/">
             ${portrait(person, root, { decorative: true })}
             <span class="person-meta">${isLead(person) ? `<span class="person-role">${esc(person.role)}</span>` : ''}<span class="person-name">${esc(person.name)}</span>${person.study ? `<span class="person-study">${esc(person.study)}</span>` : ''}</span>
           </a>
         </li>`;
-  const tier = (label, group) => group.length ? `
-    <section class="section-shell team-roster" aria-label="${label}">
+  const tier = (label, kind, group) => group.length ? `
+    <section class="section-shell team-roster team-roster-${kind}" aria-labelledby="${kind}-heading">
+      <h2 class="roster-label" id="${kind}-heading">${label}</h2>
       <ul class="person-grid">${group.map(card).join('')}
       </ul>
     </section>` : '';
   return `${head({ title: 'Team | Electric Boat Team', description: 'Meet the students and advisor behind the University of Maryland Terrapin Works Electric Boat Team.', root })}
   <main id="main" tabindex="-1">
-    <h1 class="visually-hidden">Team</h1>${tier('Team leads', people.filter(isLead))}${tier('Team members', people.filter(p => !isLead(p)))}
+    <header class="section-shell team-intro">
+      <h1>The team.</h1>
+      <p>Students and an advisor at the University of Maryland, converting a UFO catamaran for PEP East 2027.</p>
+    </header>${tier('Leadership', 'leads', people.filter(isLead))}${tier('Members', 'members', people.filter(p => !isLead(p)))}
   </main>${foot}`;
 }
 
@@ -123,8 +127,8 @@ export function renderPerson(person) {
       <div class="resume-head">
         <h2 id="resume-heading">Resume</h2>
         <div class="resume-actions">
-          <a class="button button-secondary" href="${resumeUrl}" target="_blank" rel="noopener">Open ${arrow}</a>
-          <a class="button" href="${resumeUrl}" download="${esc(plain.replace(/\s+/g, '-'))}-Resume.pdf">Download PDF <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></a>
+          <a class="button button-secondary" href="${resumeUrl}">Open ${arrow}</a>
+          <a class="button resume-download" href="${resumeUrl}" download="${esc(plain.replace(/\s+/g, '-'))}-Resume.pdf">Download PDF <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></a>
         </div>
       </div>
       <iframe class="resume-frame" src="${resumeUrl}#view=FitH" title="${esc(plain)} resume" loading="lazy"></iframe>
@@ -140,7 +144,7 @@ export function renderPerson(person) {
   return `${head({ title: `${plain} | Electric Boat Team`, description: `${plain}${isLead(person) ? `, ${person.role}` : ''}, Terrapin Works Electric Boat Team at the University of Maryland.`, root })}
   <main id="main" tabindex="-1">
     <article class="person section-shell" aria-labelledby="person-name">
-      <a class="back-link" href="../">&larr; All team members</a>
+      <a class="back-link" href="../#${person.slug}">&larr; All team members</a>
       <div class="person-layout">
         <div class="person-photo">${portrait(person, root, { eager: true })}</div>
         <div class="person-body">
