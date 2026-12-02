@@ -196,7 +196,7 @@ export function renderNotFound() {
     <section class="contact section-shell">
       <h1>Page not found.</h1>
       <p class="not-found-text">That page doesn&rsquo;t exist or has moved.</p>
-      <div class="person-links"><a class="button" href="/">Home</a><a class="button button-secondary" href="/team/">Team</a></div>
+      <div class="person-links"><a class="button" href="/">Home ${arrow}</a><a class="button button-secondary" href="/team/">Team ${arrow}</a></div>
     </section>
   </main>${foot}`;
 }

@@ -81,8 +81,9 @@
   .person-body { display: contents; }
   .person-photo { position: static; order: 1; margin-top: 24px; }
   .person-bio, .person-links { order: 2; }
-  .person-links { display: grid; grid-template-columns: 1fr 1fr; }
-  .person-links .button { justify-content: space-between; }
+  /* Two equal columns where labels fit on one line, one column on the narrowest phones. */
+  .person-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .person-links .button { justify-content: space-between; white-space: nowrap; }
   .person-bio { padding-left: 16px; margin-top: 24px; }
   .person-bio p { font-size: 15px; line-height: 1.7; }
   .person-name { font-size: 24px; }
