@@ -3,15 +3,13 @@
   "private": true,
   "type": "module",
   "version": "0.1.0",
-  "description": "Content, static site build, and CampusPress deploy for the Terrapin Works Electric Boat Team.",
+  "description": "Static site build for the Terrapin Works Electric Boat Team.",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "build": "node scripts/build-independent.mjs",
     "test": "node --test",
-    "deploy:wp": "node scripts/deploy-campuspress.mjs",
-    "deploy:wp:dry": "node scripts/deploy-campuspress.mjs --dry-run",
     "preview": "npm run build && npx --yes serve dist"
   },
   "devDependencies": {
