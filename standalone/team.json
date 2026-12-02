@@ -124,10 +124,10 @@
       "name": "Alexander Lizmi",
       "role": "Member",
       "study": "Mechanical Engineering, Sophomore",
-      "photo": null,
+      "photo": "alexander-lizmi.jpg",
       "bio": [
-        "Alexander Lizmi is a mechanical engineering student at the University of Maryland and a founding member and assembly lead of the Electric Boat Team. Alexander turns SolidWorks designs into physical parts for the boat, including 3D-printed strut and motor mount components, a TIG-welded aluminum motor mount, and a spot-welded 135-cell battery pack.",
-        "Alexander also founded the drone team within Robotics at Maryland, leading a 12-member group building a relay drone for competition."
+        "I am a sophomore studying Mechanical Engineering at the University of Maryland and a founding member of the Terrapin Works Electric Boat Team. Originally from Hereford, Maryland, I bring hands-on design, manufacturing, and leadership experience from my involvement in UMD’s competitive engineering teams.",
+        "On the electric boat project, I focus on translating SolidWorks designs into physical components through additive manufacturing and mechanical assembly. My contributions include fabricating 3D-printed strut and motor mount components, spot-welding a 135-cell battery pack, and overseeing the assembly of various boat components."
       ],
       "links": [
         { "label": "LinkedIn", "url": "https://www.linkedin.com/in/alexander-lizmi" }
@@ -168,10 +168,10 @@
       "name": "Matheo Trujillo",
       "role": "Member",
       "study": "Mechanical Engineering, Sophomore",
-      "photo": null,
+      "photo": "matheo-trujillo.jpg",
       "bio": [
-        "Matheo Trujillo is a mechanical engineering student at the University of Maryland who earned an associate’s degree in engineering at Frederick Community College. On the Electric Boat Team, Matheo evaluates design trade-offs for manufacturability and weight, works on the boat’s electrical and controls architecture, and builds SolidWorks models for fabrication.",
-        "Matheo spent summer 2026 as an R&amp;D engineering intern at Wright Manufacturing, testing prototype commercial mowers and designing and welding a steel-tube transport cart."
+        "I am a sophomore Mechanical Engineering student at the University of Maryland and a member of the Electric Boat Team. I am passionate about hands-on learning and enjoy breaking down complex systems to understand their purpose, function, and design.",
+        "As a member of the Electric Boat Team, I contribute to evaluating design trade-offs involving manufacturability, performance, and weight. I have worked on the boat’s propulsion and control systems, including propeller design and analysis. My responsibilities include determining propeller dimensions and torque requirements to optimize performance, efficiency, and cost-effectiveness."
       ],
       "links": [
         { "label": "LinkedIn", "url": "https://www.linkedin.com/in/matheo-trujillo-7a7a363a5/" }
