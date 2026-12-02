@@ -158,12 +158,9 @@ exit
 
 ## Legacy CampusPress files
 
-The site used to be published into UMD's CampusPress (WordPress) theme. Nothing in the current build or deploy uses these files.
+The site used to be published into UMD's CampusPress (WordPress) theme. Its scripts are gone, and nothing in the current build or deploy uses these files.
 
 - `content/*.html` holds the old pages, and `campuspress.json` holds the CampusPress URL and page titles.
-- `scripts/build-site.mjs` and `scripts/pages.mjs` built a preview inside the CampusPress theme.
-- `scripts/deploy-campuspress.mjs` (`npm run deploy:wp`, `npm run deploy:wp:dry`) pushed drafts through the WordPress REST API.
-- `scripts/upload-team-photos.mjs` and `public/assets/` uploaded photos to the CampusPress media library.
-- `test/content-navigation.test.mjs` and `test/draft-sync.test.mjs` test those scripts and still run with `npm test`.
+- `public/assets/` holds the photos that were uploaded to the CampusPress media library.
 
 `docs/team-research.md` has background research on the team.
