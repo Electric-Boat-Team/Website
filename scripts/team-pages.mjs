@@ -181,11 +181,9 @@ export function renderContact() {
   const root = '../';
   return `${head({ title: 'Contact | Electric Boat Team', description: 'Email the University of Maryland Terrapin Works Electric Boat Team about sponsorship, joining, or the UFO conversion.', root, current: 'contact' })}
   <main id="main" tabindex="-1">
-    <section class="contact section-shell" aria-labelledby="contact-title">
-      <h1 id="contact-title">Contact</h1>
-      <p>For sponsorship, joining the team, or questions about the UFO conversion, email us.</p>
-      <a class="contact-email" href="mailto:${EMAIL}">${EMAIL}</a>
-      <div class="contact-actions"><a class="button" href="mailto:${EMAIL}">Email us ${arrow}</a></div>
+    <section class="contact section-shell">
+      <p>The best way to reach us is email.</p>
+      <h1><a class="contact-email" href="mailto:${EMAIL}">${EMAIL.replace('@', '<wbr>@')}</a></h1>
     </section>
   </main>${foot}`;
 }
