@@ -1,5 +1,5 @@
 // Renders the team list and per-person pages from standalone/team.json.
-// Output paths are relative so the site works from any host root.
+// Output paths are relative so the site works from any host root, except the 404 page.
 
 const esc = value => String(value)
   .replace(/&/g, '&amp;')
