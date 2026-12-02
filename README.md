@@ -51,7 +51,8 @@ Edit `standalone/index.html`. It refers to images as `assets/<filename>`. The bu
 | File in `public/independent/` | Shows |
 | --- | --- |
 | `logo.png` | Team logo |
-| `workshop.jpg` | The team around the UFO in the workshop |
+| `team.jpg` | A team meeting at the whiteboard ("Build with us") |
+| `workshop.jpg` | The team around the UFO in the workshop (link preview for team pages) |
 | `workshop-detail.jpg` | The UFO in the workshop (hero image and social preview) |
 | `boat.jpg` | The whole UFO on grass, 960 x 723 |
 | `mount.jpg` | The mast socket and front strut opening, with a tape measure |

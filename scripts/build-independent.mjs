@@ -8,7 +8,7 @@ const source = path.join(root, 'standalone');
 const assets = path.join(root, 'public/independent');
 const destination = path.join(root, 'dist');
 const pages = ['index.html', 'styles.css', 'script.js', 'team.css'];
-const images = ['logo.png', 'workshop.jpg', 'workshop-detail.jpg', 'boat.jpg', 'mount.jpg', 'foil-detail.jpg'];
+const images = ['logo.png', 'team.jpg', 'workshop.jpg', 'workshop-detail.jpg', 'boat.jpg', 'mount.jpg', 'foil-detail.jpg'];
 
 const { people } = JSON.parse(await readFile(path.join(source, 'team.json'), 'utf8'));
 validatePeople(people);
