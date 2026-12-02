@@ -65,8 +65,26 @@ function portrait(person, root, { eager = false, decorative = false } = {}) {
   return `<div class="portrait portrait-empty" ${a11y} style="${name}"><span aria-hidden="true">${esc(initials(person.name))}</span></div>`;
 }
 
+// JSON-LD that tells search engines who a profile page is about.
+export function personSchema(person) {
+  const url = `${SITE}team/${person.slug}/`;
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: plainName(person.name),
+    url,
+    ...(isLead(person) ? { jobTitle: person.role } : {}),
+    ...(person.photo ? { image: `${SITE}assets/team/${person.photo}` } : {}),
+    memberOf: { '@type': 'Organization', name: 'Terrapin Works Electric Boat Team', url: SITE },
+    affiliation: { '@type': 'CollegeOrUniversity', name: 'University of Maryland' },
+    ...(person.links?.length ? { sameAs: person.links.map(link => link.url) } : {})
+  };
+  // Escape "<" so bio data can never close the script element.
+  return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+}
+
 // current: 'team' on the roster, 'person' on a profile, 'contact' on the contact page.
-function head({ title, description, root, current, type = 'website', image = teamPhoto }) {
+function head({ title, description, root, current, type = 'website', image = teamPhoto, canonical, extra = '' }) {
   const team = { team: 'page', person: 'true' }[current] ?? 'false';
   const contact = current === 'contact' ? 'page' : 'false';
   return `<!doctype html>
@@ -76,7 +94,9 @@ function head({ title, description, root, current, type = 'website', image = tea
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f5f7f6">
   <title>${esc(title)}</title>
-  <meta name="description" content="${esc(description)}">
+  <meta name="description" content="${esc(description)}">${canonical ? `
+  <link rel="canonical" href="${esc(canonical)}">` : ''}${extra ? `
+  ${extra}` : ''}
   <meta property="og:type" content="${type}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
@@ -126,7 +146,7 @@ export function renderTeamIndex(people) {
       <ul class="person-grid">${group.map(card).join('')}
       </ul>
     </section>` : '';
-  return `${head({ title: 'Team | Electric Boat Team', description: 'Meet the students and advisor behind the University of Maryland Terrapin Works Electric Boat Team.', root, current: 'team' })}
+  return `${head({ title: 'Team | Electric Boat Team', description: 'Meet the students and advisor behind the University of Maryland Terrapin Works Electric Boat Team.', root, current: 'team', canonical: `${SITE}team/` })}
   <main id="main" tabindex="-1">
     <h1 class="visually-hidden">Team</h1>${tier('Leadership', 'leads', people.filter(isLead))}${tier('Members', 'members', people.filter(p => !isLead(p)))}
   </main>${foot}`;
@@ -158,7 +178,7 @@ export function renderPerson(person) {
     <section class="person-gallery section-shell" aria-label="Photos">
       ${person.gallery.map(g => `<figure><img src="${root}assets/team/gallery/${esc(g.file)}" width="${esc(g.width)}" height="${esc(g.height)}" loading="lazy" alt="${esc(g.alt)}"></figure>`).join('\n      ')}
     </section>` : '';
-  return `${head({ title: `${plain} | Electric Boat Team`, description: `${plain}${isLead(person) ? `, ${person.role}` : ''}, Terrapin Works Electric Boat Team at the University of Maryland.`, root, current: 'person', type: 'profile',
+  return `${head({ title: `${plain} | Electric Boat Team`, description: `${plain}${isLead(person) ? `, ${person.role}` : ''}, Terrapin Works Electric Boat Team at the University of Maryland.`, root, current: 'person', type: 'profile', canonical: `${SITE}team/${person.slug}/`, extra: personSchema(person),
     image: person.photo ? { url: `${SITE}assets/team/${person.photo}`, alt: `Headshot of ${plain}` } : undefined })}
   <main id="main" tabindex="-1">
     <article class="person section-shell" aria-labelledby="person-name">
