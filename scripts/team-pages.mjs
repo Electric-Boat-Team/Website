@@ -11,6 +11,7 @@ const arrow = '<svg aria-hidden="true" viewBox="0 0 16 16"><path d="M4 12 12 4M4
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Link previews need absolute image URLs; the home page uses the same host.
 const SITE = 'https://electricboat.umd.edu/';
+const EMAIL = 'electricboatteam@gmail.com';
 const teamPhoto = { url: `${SITE}assets/workshop.jpg`, width: 1800, height: 1350, alt: 'Team members working through the UFO conversion with its foil components on the deck.' };
 
 export function initials(name) {
@@ -64,7 +65,10 @@ function portrait(person, root, { eager = false, decorative = false } = {}) {
   return `<div class="portrait portrait-empty" ${a11y} style="${name}"><span aria-hidden="true">${esc(initials(person.name))}</span></div>`;
 }
 
-function head({ title, description, root, type = 'website', image = teamPhoto }) {
+// current: 'team' on the roster, 'person' on a profile, 'contact' on the contact page.
+function head({ title, description, root, current, type = 'website', image = teamPhoto }) {
+  const team = { team: 'page', person: 'true' }[current] ?? 'false';
+  const contact = current === 'contact' ? 'page' : 'false';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -77,9 +81,9 @@ function head({ title, description, root, type = 'website', image = teamPhoto })
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:image" content="${esc(image.url)}">
-  <meta property="og:image:width" content="${image.width}">
+${image.width ? `  <meta property="og:image:width" content="${image.width}">
   <meta property="og:image:height" content="${image.height}">
-  <meta property="og:image:alt" content="${esc(image.alt)}">
+` : ''}  <meta property="og:image:alt" content="${esc(image.alt)}">
   <meta name="twitter:card" content="${image === teamPhoto ? 'summary_large_image' : 'summary'}">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
@@ -95,7 +99,7 @@ function head({ title, description, root, type = 'website', image = teamPhoto })
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="${root}" aria-label="Electric Boat Team home"><img src="${root}assets/logo.png" width="512" height="512" alt="Electric Boat Team logo"><span>Electric Boat Team<small>University of Maryland</small></span></a>
-    <nav class="header-nav" aria-label="Main"><a class="header-contact" href="${root}team/" aria-current="${root === '../' ? 'page' : 'true'}">Team</a><a class="header-contact" href="mailto:electricboatteam@gmail.com">Contact</a></nav>
+    <nav class="header-nav" aria-label="Main"><a class="header-contact" href="${root}team/" aria-current="${team}">Team</a><a class="header-contact" href="${root}contact/" aria-current="${contact}">Contact</a></nav>
   </header>`;
 }
 
@@ -122,7 +126,7 @@ export function renderTeamIndex(people) {
       <ul class="person-grid">${group.map(card).join('')}
       </ul>
     </section>` : '';
-  return `${head({ title: 'Team | Electric Boat Team', description: 'Meet the students and advisor behind the University of Maryland Terrapin Works Electric Boat Team.', root })}
+  return `${head({ title: 'Team | Electric Boat Team', description: 'Meet the students and advisor behind the University of Maryland Terrapin Works Electric Boat Team.', root, current: 'team' })}
   <main id="main" tabindex="-1">
     <h1 class="visually-hidden">Team</h1>${tier('Leadership', 'leads', people.filter(isLead))}${tier('Members', 'members', people.filter(p => !isLead(p)))}
   </main>${foot}`;
@@ -131,15 +135,17 @@ export function renderTeamIndex(people) {
 export function renderPerson(person) {
   const root = '../../';
   const plain = plainName(person.name);
-  const links = (person.links ?? []).map(link => `<a class="button button-secondary" href="${esc(link.url)}">${esc(link.label)} ${arrow}</a>`).join('');
   const resumeUrl = person.resume ? `${root}assets/resumes/${esc(person.resume)}` : '';
+  // Phones hide the resume section and use this button beside the other links instead.
+  const links = (person.links ?? []).map(link => `<a class="button button-secondary" href="${esc(link.url)}">${esc(link.label)} ${arrow}</a>`).join('')
+    + (person.resume ? `<a class="button button-secondary resume-link" href="${resumeUrl}">Resume ${arrow}</a>` : '');
   const resume = person.resume ? `
     <section class="resume section-shell" aria-labelledby="resume-heading">
       <div class="resume-head">
         <h2 id="resume-heading">Resume</h2>
         <div class="resume-actions">
           <a class="button button-secondary" href="${resumeUrl}">Open ${arrow}</a>
-          <a class="button resume-download" href="${resumeUrl}" download="${esc(plain.replace(/\s+/g, '-'))}-Resume.pdf">Download PDF <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></a>
+          <a class="button" href="${resumeUrl}" download="${esc(plain.replace(/\s+/g, '-'))}-Resume.pdf">Download PDF <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></a>
         </div>
       </div>
       <iframe class="resume-frame" src="${resumeUrl}#view=FitH" title="${esc(plain)} resume" loading="lazy"></iframe>
@@ -150,10 +156,10 @@ export function renderPerson(person) {
     </section>` : '';
   const gallery = person.gallery?.length ? `
     <section class="person-gallery section-shell" aria-label="Photos">
-      ${person.gallery.map(g => `<figure><a href="${root}assets/team/gallery/${esc(g.file)}"><img src="${root}assets/team/gallery/${esc(g.file)}" width="${esc(g.width)}" height="${esc(g.height)}" loading="lazy" alt="${esc(g.alt)}"></a></figure>`).join('\n      ')}
+      ${person.gallery.map(g => `<figure><img src="${root}assets/team/gallery/${esc(g.file)}" width="${esc(g.width)}" height="${esc(g.height)}" loading="lazy" alt="${esc(g.alt)}"></figure>`).join('\n      ')}
     </section>` : '';
-  return `${head({ title: `${plain} | Electric Boat Team`, description: `${plain}${isLead(person) ? `, ${person.role}` : ''}, Terrapin Works Electric Boat Team at the University of Maryland.`, root, type: 'profile',
-    image: person.photo ? { url: `${SITE}assets/team/${person.photo}`, width: 800, height: 1000, alt: `Headshot of ${plain}` } : undefined })}
+  return `${head({ title: `${plain} | Electric Boat Team`, description: `${plain}${isLead(person) ? `, ${person.role}` : ''}, Terrapin Works Electric Boat Team at the University of Maryland.`, root, current: 'person', type: 'profile',
+    image: person.photo ? { url: `${SITE}assets/team/${person.photo}`, alt: `Headshot of ${plain}` } : undefined })}
   <main id="main" tabindex="-1">
     <article class="person section-shell" aria-labelledby="person-name">
       <a class="back-link" href="../#${person.slug}">&larr; All team members</a>
@@ -168,5 +174,18 @@ export function renderPerson(person) {
         </div>
       </div>
     </article>${resume}${video}${gallery}
+  </main>${foot}`;
+}
+
+export function renderContact() {
+  const root = '../';
+  return `${head({ title: 'Contact | Electric Boat Team', description: 'Email the University of Maryland Terrapin Works Electric Boat Team about sponsorship, joining, or the UFO conversion.', root, current: 'contact' })}
+  <main id="main" tabindex="-1">
+    <section class="contact section-shell" aria-labelledby="contact-title">
+      <h1 id="contact-title">Contact</h1>
+      <p>For sponsorship, joining the team, or questions about the UFO conversion, email us.</p>
+      <a class="contact-email" href="mailto:${EMAIL}">${EMAIL}</a>
+      <div class="contact-actions"><a class="button" href="mailto:${EMAIL}">Email us ${arrow}</a></div>
+    </section>
   </main>${foot}`;
 }

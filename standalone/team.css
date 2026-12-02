@@ -16,6 +16,9 @@
 .person-card { scroll-margin-top: 24px; }
 .person-card a { display: block; text-decoration: none; }
 .person-card a:focus-visible { outline-offset: 4px; }
+/* Marks the card "All team members" returns to. */
+.person-card:target > a { animation: returned 2.4s ease-out; }
+@keyframes returned { from { outline: 3px solid var(--deck); outline-offset: 6px; } to { outline: 3px solid transparent; outline-offset: 6px; } }
 
 .portrait { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--blue); }
 .portrait-empty { display: grid; place-items: center; background: linear-gradient(160deg, #1f4252, var(--navy)); color: #cfe2e8; }
@@ -43,6 +46,7 @@
 /* Darker than --deck so 16px links clear WCAG AA (5.1:1 on --paper). */
 .person-bio a { color: #076fa2; font-weight: 600; }
 .person-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.resume-link { display: none !important; }
 .person-links .button, .resume-actions .button { gap: 18px; min-height: 48px; padding: 14px 20px; }
 
 .resume { padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(40px, 5vw, 64px); background: var(--blue); max-width: none; }
@@ -59,10 +63,23 @@
 .person-gallery { padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(56px, 8vw, 112px); columns: 3 280px; column-gap: 20px; }
 .person-gallery figure { break-inside: avoid; margin-bottom: 20px; }
 .person-gallery img { background: var(--blue); }
+.person-gallery:has(> figure:only-child) { columns: auto; }
+/* A lone photo spans the row as a landscape crop instead of filling one column of three. */
+.person-gallery figure:only-child { max-width: 1100px; }
+.person-gallery figure:only-child img { aspect-ratio: 3 / 2; object-fit: cover; object-position: center 70%; }
+
+.contact { padding-top: clamp(48px, 7vw, 112px); padding-bottom: clamp(56px, 8vw, 112px); }
+.contact h1 { font-size: clamp(52px, 6vw, 96px); }
+.contact p { max-width: 520px; margin-top: 20px; font-size: 16px; line-height: 1.7; color: var(--grey); }
+.contact-email { display: inline-block; margin-top: 28px; font-family: 'Barlow Condensed', sans-serif; font-size: clamp(30px, 4vw, 48px); font-weight: 600; overflow-wrap: anywhere; color: #076fa2; }
+.contact-actions { margin-top: 28px; }
 
 @media (max-width: 760px) {
-  .person-layout { grid-template-columns: 1fr; gap: 28px; margin-top: 8px; }
-  .person-photo { position: static; }
+  /* Name and study first, so they show above the photo on the first screen. */
+  .person-layout { grid-template-columns: 1fr; gap: 0; margin-top: 8px; }
+  .person-body { display: contents; }
+  .person-photo { position: static; order: 1; margin-top: 24px; }
+  .person-bio, .person-links { order: 2; }
   .person-bio { padding-left: 16px; margin-top: 24px; }
   .person-bio p { font-size: 15px; line-height: 1.7; }
   .person-name { font-size: 24px; }
@@ -73,8 +90,8 @@
   .person-meta { margin-top: 10px; }
   .person-study { font-size: 12px; }
   /* Phones handle embedded PDFs poorly; Open shows the PDF in the phone's own viewer. */
-  .resume-frame, .resume-download { display: none; }
-  .resume-head { margin-bottom: 0; }
+  .resume { display: none; }
+  .resume-link { display: inline-flex !important; }
 }
 @media (prefers-reduced-motion: reduce) {
   .person-card .portrait { transition: none; }

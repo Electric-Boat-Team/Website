@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { initials, renderPerson, renderTeamIndex, teamAssets, validatePeople } from "../scripts/team-pages.mjs";
+import { initials, renderContact, renderPerson, renderTeamIndex, teamAssets, validatePeople } from "../scripts/team-pages.mjs";
 
 const { people } = JSON.parse(await readFile(new URL("../standalone/team.json", import.meta.url), "utf8"));
 
@@ -55,6 +55,13 @@ test("link previews show the person's headshot, or the team photo without one", 
     assert.ok(renderPerson(person).includes(`<meta property="og:image" content="https://electricboat.umd.edu/${image}">`), person.slug);
   }
   assert.ok(renderTeamIndex(people).includes('content="https://electricboat.umd.edu/assets/workshop.jpg"'));
+});
+
+test("the contact page shows the email address and marks Contact as current", () => {
+  const page = renderContact();
+  assert.ok(page.includes(">electricboatteam@gmail.com</a>"));
+  assert.match(page, /href="\.\.\/contact\/" aria-current="page">Contact/);
+  assert.ok(!renderTeamIndex(people).includes("mailto:"), "nav Contact should link to the contact page");
 });
 
 test("gallery images carry dimensions", () => {

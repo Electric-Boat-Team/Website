@@ -35,7 +35,7 @@ public/independent/                   home page images (SOURCES.md says where ea
   resumes/                            resume PDFs
 scripts/
   build-independent.mjs               the build
-  team-pages.mjs                      renders /team/ and /team/<slug>/
+  team-pages.mjs                      renders /team/, /team/<slug>/ and /contact/
   upload-umd.sh                       uploads dist/ to UMD static hosting
 src/worker.js                         returns 404 on Cloudflare for anything not in dist/
 wrangler.toml                         Cloudflare Worker config
@@ -113,7 +113,7 @@ The script:
 2. Prints the upload plan and asks for your directory ID and password. If the password is wrong, it lets you retype it. Duo and other prompts are passed through for you to answer.
 3. Signs in once and uploads `dist/` to the `electricboat` folder. It stops at the first failed upload.
 4. Lists every file and folder on the server that isn't in `dist/`, hidden files included, and deletes them after you confirm. If that list is longer than the site, you have to type the folder name to confirm. It deletes nothing if the upload failed or if the server listing is missing files that were just uploaded.
-5. Checks that the home page and `/team/` return 200.
+5. Checks that the home page, `/team/` and `/contact/` return 200.
 
 | Option | Effect |
 | --- | --- |
@@ -151,6 +151,7 @@ put script.js
 put team.css
 put -r assets
 put -r team
+put -r contact
 exit
 ```
 
