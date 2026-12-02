@@ -83,3 +83,14 @@ test("gallery images carry dimensions", () => {
 test("invalid slugs are rejected", () => {
   assert.throws(() => validatePeople([{ slug: "../bad", name: "A", role: "B", bio: ["c"] }]));
 });
+
+test("profile pages carry a canonical link and safe Person data", async () => {
+  const { personSchema } = await import("../scripts/team-pages.mjs");
+  const page = renderPerson({ slug: "x", name: "X", role: "President", bio: ["Hi"], links: [{ label: "L", url: "https://example.com/</script>" }] });
+  assert.match(page, /<link rel="canonical" href="https:\/\/electricboat\.umd\.edu\/team\/x\/">/);
+  const schema = personSchema({ slug: "x", name: "X", role: "Member", bio: ["Hi"], links: [{ label: "L", url: "https://example.com/</script>" }] });
+  assert.equal(schema.match(/<\/script>/g).length, 1);
+  const data = JSON.parse(schema.replace(/^<script[^>]*>|<\/script>$/g, ""));
+  assert.equal(data.name, "X");
+  assert.equal(data.jobTitle, undefined);
+});

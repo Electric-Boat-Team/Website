@@ -29,11 +29,13 @@
     {
       "slug": "tyler-lumpkin",
       "name": "Tyler Lumpkin",
-      "role": "President",
+      "role": "President & Chief Engineer",
       "study": "Mechanical Engineering, Senior",
       "photo": "tyler-lumpkin.jpg",
       "bio": [
-        "My name is Tyler Lumpkin, a mechanical engineering senior at UMD and the founding president of the Terrapin Works Electric Boat Team. My favorite part of building the boat is taking a concept from an initial idea and working through the details until every bolt lines up."
+        "I’m Tyler Lumpkin, a mechanical engineering senior in the University of Maryland’s <a href=\"https://eng.umd.edu/\">A. James Clark School of Engineering</a> and the founding president and chief engineer of the Terrapin Works Electric Boat Team. I founded the team in April 2026, organized it into five subteams, and secured the $7,000 grant from the <a href=\"https://www.navalengineers.org/Education/Promoting-Electric-Propulsion-PEP\">American Society of Naval Engineers’ Promoting Electric Propulsion</a> program that funds our electric conversion of a UFO carbon-composite hydrofoil catamaran for PEP East 2027.",
+        "I lead propulsion development, design for manufacturing, and integration, which means getting every subassembly done and fitting together on time. I build the integration schedule and review every design against what Terrapin Works can actually make, so parts get built right the first time. Keeping all of that on track takes a lot, and what makes it work is the people. I come in believing anything can get done, I treat everyone as one team, and I make a point of being someone people like working with. That’s what gets a group of engineers pulling in the same direction.",
+        "I’ve worked at <a href=\"https://terrapinworks.umd.edu/\">Terrapin Works</a>, UMD’s network of makerspaces, since August 2023, across the <a href=\"https://terrapinworks.umd.edu/facilities/instructional-fabrication-lab\">Instructional Fabrication Lab</a>, the <a href=\"https://terrapinworks.umd.edu/facilities/instructional-electronics-shop\">Instructional Electronics Shop</a>, the Alex Garage and the <a href=\"https://terrapinworks.umd.edu/facilities/advanced-fabrication-lab\">Advanced Fabrication Lab</a>. I started as a technician, running CNC mills, lathes, waterjets and laser cutters, repairing PCBs down to 0201 components, and leading weekly workshops on safety, soldering and programming. I then became technical supervisor of the Advanced Fabrication Lab, Terrapin Works’ flagship lab, where I ran daily operations and advised research teams on materials, manufacturing methods and tolerances. In summer 2026 I was a quality engineering intern at Textron Electronic Systems. My favorite part of building the boat is taking a concept from an initial idea and working through the details until every bolt lines up."
       ],
       "links": [
         { "label": "LinkedIn", "url": "https://www.linkedin.com/in/tlumpkin" },
@@ -48,7 +50,7 @@
       "study": "Mechanical Engineering, Senior",
       "photo": "emerson-mohan.jpg",
       "bio": [
-        "Emerson “EJ” Mohan is a mechanical engineering senior at the University of Maryland and co-founder and vice president of the Terrapin Works Electric Boat Team. EJ secured $7,000 in funding to convert a 10-foot hydrofoiling catamaran into a fully electric, drive-by-wire boat, and leads the team’s competition planning, design for manufacturing, and propulsion development for PEP East 2027.",
+        "Emerson “EJ” Mohan is a mechanical engineering senior at the University of Maryland and vice president of the Terrapin Works Electric Boat Team.",
         "Before the boat team, EJ fabricated carbon fiber monocoque and aerodynamic bodywork with Terps Racing (Formula SAE), and spent summer 2026 as a project engineering intern at Whiting-Turner."
       ],
       "links": [
