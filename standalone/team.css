@@ -8,7 +8,6 @@
 
 /* Leads tier, then members. */
 .team-roster { padding-top: clamp(40px, 6vw, 80px); }
-.roster-label { margin-bottom: 24px; padding-top: 14px; border-top: 1px solid var(--rule); font-family: inherit; font-size: 12px; font-weight: 800; letter-spacing: .12em; line-height: 1.4; text-transform: uppercase; color: var(--grey); }
 .team-roster:last-child { padding-bottom: clamp(56px, 8vw, 112px); }
 .team-roster + .team-roster { padding-top: clamp(48px, 7vw, 96px); }
 .team-roster-leads .person-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

@@ -122,7 +122,7 @@ export function renderTeamIndex(people) {
         </li>`;
   const tier = (label, kind, group) => group.length ? `
     <section class="section-shell team-roster team-roster-${kind}" aria-labelledby="${kind}-heading">
-      <h2 class="roster-label" id="${kind}-heading">${label}</h2>
+      <h2 class="visually-hidden" id="${kind}-heading">${label}</h2>
       <ul class="person-grid">${group.map(card).join('')}
       </ul>
     </section>` : '';
