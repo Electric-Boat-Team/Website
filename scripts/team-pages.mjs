@@ -157,14 +157,14 @@ export function renderPerson(person) {
   const plain = plainName(person.name);
   const resumeUrl = person.resume ? `${root}assets/resumes/${esc(person.resume)}` : '';
   // Phones hide the resume section and use this button beside the other links instead.
-  const links = (person.links ?? []).map(link => `<a class="button button-secondary" href="${esc(link.url)}">${esc(link.label)} ${arrow}</a>`).join('')
-    + (person.resume ? `<a class="button button-secondary resume-link" href="${resumeUrl}">Resume ${arrow}</a>` : '');
+  const links = (person.links ?? []).map(link => `<a class="button button-secondary" href="${esc(link.url)}" target="_blank" rel="noopener">${esc(link.label)} ${arrow}</a>`).join('')
+    + (person.resume ? `<a class="button button-secondary resume-link" href="${resumeUrl}" target="_blank" rel="noopener">Resume ${arrow}</a>` : '');
   const resume = person.resume ? `
     <section class="resume section-shell" aria-labelledby="resume-heading">
       <div class="resume-head">
         <h2 id="resume-heading">Resume</h2>
         <div class="resume-actions">
-          <a class="button button-secondary" href="${resumeUrl}">Open ${arrow}</a>
+          <a class="button button-secondary" href="${resumeUrl}" target="_blank" rel="noopener">Open ${arrow}</a>
           <a class="button" href="${resumeUrl}" download="${esc(plain.replace(/\s+/g, '-'))}-Resume.pdf">Download PDF <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></a>
         </div>
       </div>
