@@ -127,13 +127,9 @@ h3 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(38px, 3.8vw, 
   .team-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
   .team-actions .button { justify-content: space-between; gap: 12px; }
 }
-/* Fit the menu beside the logo on the smallest phones instead of on a second row. */
+/* Logo only on the smallest phones, so the menu fits beside it; the link keeps its aria-label. */
 @media (max-width: 359px) {
-  .site-header { gap: 8px; }
-  .brand { gap: 8px; font-size: 14px; }
-  .brand img { width: 36px; height: 36px; }
-  .brand small { display: none; }
-  .header-nav { gap: 14px; }
+  .brand > span { display: none; }
 }
 @media (max-width: 760px) and (min-height: 540px) {
   .scroll-ready .engineering-layout {
