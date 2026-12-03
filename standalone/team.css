@@ -70,7 +70,7 @@
 
 .contact { padding-top: clamp(48px, 7vw, 112px); padding-bottom: clamp(56px, 8vw, 112px); }
 .contact p { font-size: 18px; line-height: 1.7; color: var(--grey); }
-.contact h1 { margin-top: 12px; font-size: clamp(40px, 6vw, 96px); }
+.contact h1 { margin-top: 8px; font-size: clamp(28px, 3vw, 40px); }
 /* Breaks before the @ (via <wbr>) rather than mid-word on narrow phones. */
 .contact-email { color: #076fa2; overflow-wrap: anywhere; }
 .contact .not-found-text { margin-top: 20px; }
