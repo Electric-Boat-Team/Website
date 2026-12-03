@@ -168,7 +168,7 @@ export function renderPerson(person) {
           <a class="button" href="${resumeUrl}" download="${esc(plain.replace(/\s+/g, '-'))}-Resume.pdf">Download PDF <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 2v9M4 7l4 4 4-4M3 14h10"/></svg></a>
         </div>
       </div>
-      <iframe class="resume-frame" src="${resumeUrl}#view=FitH" title="${esc(plain)} resume" loading="lazy"></iframe>
+      <iframe class="resume-frame" src="${resumeUrl}#view=FitH&amp;navpanes=0" title="${esc(plain)} resume" loading="lazy"></iframe>
     </section>` : '';
   const video = person.video ? `
     <section class="person-video section-shell" aria-label="Video">
