@@ -166,6 +166,22 @@
       "resume": "andrew-schwartzman.pdf"
     },
     {
+      "slug": "shantanu-sule",
+      "name": "Shantanu Sule",
+      "role": "Member",
+      "study": "Electrical Engineering, Sophomore",
+      "photo": "shantanu-sule.jpg",
+      "bio": [
+        "I am a sophomore electrical engineering student at UMD who is passionate about fighting climate change and reducing inequality through engineering. On the Electric Boat Team, I am interested in all aspects of electronics, including power electronics, circuit design, and physically connecting components.",
+        "Outside of academics, I love playing soccer, cooking, and building custom keyboards."
+      ],
+      "links": [
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/shantanu-sule/" },
+        { "label": "Website", "url": "https://terpconnect.umd.edu/~ssule/sgc/portfolio.html" }
+      ],
+      "resume": "shantanu-sule.pdf"
+    },
+    {
       "slug": "matheo-trujillo",
       "name": "Matheo Trujillo",
       "role": "Member",
