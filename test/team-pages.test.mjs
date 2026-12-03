@@ -68,7 +68,7 @@ test("the contact page shows the email address and marks Contact as current", ()
 test("the 404 page uses absolute links, since it can be served at any depth", () => {
   const page = renderNotFound();
   assert.doesNotMatch(page, /(href|src)="\.\.?\//);
-  assert.ok(page.includes('href="/team/"'));
+  assert.ok(page.includes('href="/team/"'), "header menu links to the team page");
 });
 
 test("gallery images carry dimensions", () => {
