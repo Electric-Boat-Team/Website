@@ -52,7 +52,7 @@
 
 .resume { padding-top: clamp(40px, 5vw, 64px); padding-bottom: clamp(40px, 5vw, 64px); background: var(--blue); max-width: none; }
 /* Left edge lines up with the profile above, which sits in a 1680px shell. */
-.resume-head, .resume-frame { margin-left: max(0px, calc((100% - 1680px) / 2 + var(--gutter))); margin-right: auto; }
+.resume-head, .resume-frame { margin-left: auto; margin-right: auto; }
 .resume-head { max-width: 900px; margin-bottom: 24px; display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; }
 .resume-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .resume-frame { display: block; width: 100%; max-width: 900px; aspect-ratio: 8.5 / 11; max-height: 90svh; border: 1px solid var(--rule); background: white; }
