@@ -28,6 +28,7 @@ npm test           # run every test in test/
 ```
 standalone/
   index.html, styles.css, script.js   home page
+  robots.txt                          points search engines to the sitemap.xml the build writes
   team.css                            roster and profile pages
   team.json                           team data
 public/independent/                   home page images (SOURCES.md says where each came from)
@@ -150,6 +151,8 @@ put index.html
 put styles.css
 put script.js
 put team.css
+put robots.txt
+put sitemap.xml
 put -r assets
 put -r team
 put -r contact

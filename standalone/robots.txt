@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://electricboat.umd.edu/sitemap.xml

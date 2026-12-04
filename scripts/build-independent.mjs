@@ -1,13 +1,13 @@
-import { access, cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
+import { access, cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { renderContact, renderNotFound, renderPerson, renderTeamIndex, teamAssets, validatePeople } from './team-pages.mjs';
+import { renderContact, renderNotFound, renderPerson, renderSitemap, renderTeamIndex, teamAssets, validatePeople } from './team-pages.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.join(root, 'standalone');
 const assets = path.join(root, 'public/independent');
 const destination = path.join(root, 'dist');
-const pages = ['index.html', 'styles.css', 'script.js', 'team.css'];
+const pages = ['index.html', 'styles.css', 'script.js', 'team.css', 'robots.txt'];
 const images = ['logo.png', 'team.jpg', 'workshop.jpg', 'workshop-detail.jpg', 'boat.jpg', 'mount.jpg', 'foil-detail.jpg'];
 
 const { people } = JSON.parse(await readFile(path.join(source, 'team.json'), 'utf8'));
@@ -54,5 +54,9 @@ for (const person of people) {
 await mkdir(path.join(destination, 'contact'), { recursive: true });
 await writeFile(path.join(destination, 'contact', 'index.html'), renderContact());
 await writeFile(path.join(destination, '404.html'), renderNotFound());
+const indexes = (await readdir(destination, { recursive: true }))
+  .map(file => file.split(path.sep).join('/'))
+  .filter(file => /(^|\/)index\.html$/.test(file));
+await writeFile(path.join(destination, 'sitemap.xml'), renderSitemap(indexes));
 console.log(`Built team pages for ${people.length} people.`);
 console.log('Built independent site in dist/ (no network requests).');

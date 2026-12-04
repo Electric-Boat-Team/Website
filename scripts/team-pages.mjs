@@ -199,7 +199,7 @@ export function renderPerson(person) {
 
 export function renderContact() {
   const root = '../';
-  return `${head({ title: 'Contact | Electric Boat Team', description: 'Email the University of Maryland Terrapin Works Electric Boat Team about sponsorship, joining, or the UFO conversion.', root, current: 'contact' })}
+  return `${head({ title: 'Contact | Electric Boat Team', description: 'Email the University of Maryland Terrapin Works Electric Boat Team about sponsorship, joining, or the UFO conversion.', root, current: 'contact', canonical: `${SITE}contact/` })}
   <main id="main" tabindex="-1">
     <section class="contact section-shell">
       <p>The best way to reach us is email.</p>
@@ -218,4 +218,14 @@ export function renderNotFound() {
       <p class="not-found-text">That page doesn&rsquo;t exist or has moved.</p>
     </section>
   </main>${foot}`;
+}
+
+// Lists every page for search engines. paths are index.html files relative to dist/.
+export function renderSitemap(paths) {
+  const urls = paths.map(file => SITE + file.replace(/index\.html$/, '')).sort();
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(url => `  <url><loc>${esc(url)}</loc></url>`).join('\n')}
+</urlset>
+`;
 }
