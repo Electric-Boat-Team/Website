@@ -213,22 +213,22 @@ export function renderSponsors(sponsors) {
   const root = '../';
   const item = sponsor => `
         <li class="sponsor">
-          <a class="sponsor-name" href="${esc(sponsor.url)}" target="_blank" rel="noopener">${esc(sponsor.name)} ${arrow}</a>
+          <a class="sponsor-name" href="${esc(sponsor.url)}" target="_blank" rel="noopener">${esc(sponsor.name)}${arrow}</a>
           <p>${esc(sponsor.support)}</p>
         </li>`;
   return `${head({ title: 'Sponsors | Electric Boat Team', description: 'The organizations that fund and equip the University of Maryland Terrapin Works Electric Boat Team.', root, current: 'sponsors', canonical: `${SITE}sponsors/` })}
   <main id="main" tabindex="-1">
     <section class="sponsors section-shell" aria-labelledby="sponsors-heading">
       <h1 id="sponsors-heading">Our sponsors.</h1>
-      <p class="sponsors-intro">These organizations fund and equip our UFO conversion for PEP East 2027.</p>
+      <p class="sponsors-intro">These organizations fund and equip the University of Maryland Electric Boat Team as we convert a UFO foiling catamaran to electric power for PEP East 2027.</p>
       <ul class="sponsor-list">${sponsors.map(item).join('')}
       </ul>
     </section>
     <section class="sponsor-cta" aria-labelledby="sponsor-cta-heading">
       <div class="section-shell">
         <h2 id="sponsor-cta-heading">Sponsor the team.</h2>
-        <p>Email us about funding, materials, equipment or software for the boat.</p>
-        <a class="button" href="mailto:${EMAIL}">Email the team ${arrow}</a>
+        <p>Email ${EMAIL.replace('@', '<wbr>@')} about funding, materials, equipment or software for the boat.</p>
+        <a class="button" href="mailto:${EMAIL}?subject=Sponsorship">Email the team ${arrow}</a>
       </div>
     </section>
   </main>${foot}`;
