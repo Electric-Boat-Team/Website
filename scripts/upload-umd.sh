@@ -241,7 +241,7 @@ fi
 
 step "Checking $SITE_URL"
 if command -v curl >/dev/null; then
-  for path in "" team/ contact/; do
+  for path in "" team/ sponsors/ contact/; do
     code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$SITE_URL$path") || true
     [ "$code" != 000 ] || code="no response"
     if [ "$code" = 200 ]; then info "$code  $SITE_URL$path"; else warn "$code  $SITE_URL$path"; fi

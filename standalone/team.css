@@ -66,6 +66,19 @@
 .person-gallery:has(> figure:only-child) { display: block; }
 .person-gallery figure:only-child img { aspect-ratio: auto; width: auto; max-height: 80svh; }
 
+.sponsors { padding-top: clamp(48px, 7vw, 112px); padding-bottom: clamp(56px, 8vw, 112px); }
+.sponsors h1 { font-size: clamp(52px, 6vw, 96px); }
+.sponsors-intro { margin-top: 20px; max-width: 640px; font-size: 18px; line-height: 1.7; color: var(--grey); }
+.sponsor-list { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; border-top: 1px solid var(--rule); }
+.sponsor { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px clamp(24px, 5vw, 80px); align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--rule); }
+/* Inline-block keeps the arrow right after the last word when a long name wraps. */
+.sponsor-name { display: inline-block; padding: 4px 0; font-family: 'Barlow Condensed', sans-serif; font-size: clamp(30px, 3vw, 40px); font-weight: 600; line-height: 1.1; text-decoration: none; }
+.sponsor-name:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+.sponsor-name svg { margin-left: 6px; vertical-align: middle; }
+.sponsor p { font-size: 16px; line-height: 1.7; color: #34505b; }
+.sponsor-cta { background: var(--blue); padding-top: clamp(48px, 6vw, 88px); padding-bottom: clamp(56px, 7vw, 104px); }
+.sponsor-cta p { margin-top: 16px; margin-bottom: 28px; max-width: 460px; font-size: 16px; line-height: 1.8; color: #465f69; }
+
 .contact { padding-top: clamp(48px, 7vw, 112px); padding-bottom: clamp(56px, 8vw, 112px); }
 .contact p { font-size: 18px; line-height: 1.7; color: var(--grey); }
 .contact h1 { margin-top: 8px; font-size: clamp(28px, 3vw, 40px); }
@@ -91,6 +104,8 @@
   .team-roster-leads .person-meta { margin-top: 0; }
   .person-meta { margin-top: 10px; }
   .person-study { font-size: 12px; }
+  .sponsor { grid-template-columns: 1fr; padding: 20px 0; }
+  .sponsor p { font-size: 15px; }
   /* Phones handle embedded PDFs poorly; Open shows the PDF in the phone's own viewer. */
   .resume { display: none; }
   .resume-link { display: inline-flex !important; }

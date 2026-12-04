@@ -1,0 +1,39 @@
+{
+  "sponsors": [
+    {
+      "name": "American Society of Naval Engineers",
+      "url": "https://www.navalengineers.org/Education/Promoting-Electric-Propulsion-PEP",
+      "support": "A $7,000 Promoting Electric Propulsion grant."
+    },
+    {
+      "name": "TotalBoat",
+      "url": "https://www.totalboat.com/",
+      "support": "Boatbuilding materials."
+    },
+    {
+      "name": "Orca3D",
+      "url": "https://orca3d.com/",
+      "support": "Naval architecture software for hull design, hydrostatics and stability, with technical support."
+    },
+    {
+      "name": "Altair",
+      "url": "https://altair.com/",
+      "support": "A team license for Altair's simulation software, through Siemens."
+    },
+    {
+      "name": "Edge Impulse",
+      "url": "https://edgeimpulse.com/",
+      "support": "Team access to its edge machine learning platform through the University Program."
+    },
+    {
+      "name": "Neon",
+      "url": "https://neon.com/",
+      "support": "Postgres database credits."
+    },
+    {
+      "name": "Greptile",
+      "url": "https://www.greptile.com/",
+      "support": "AI code review for the team's repositories."
+    }
+  ]
+}

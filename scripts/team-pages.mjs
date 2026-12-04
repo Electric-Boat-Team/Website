@@ -83,9 +83,10 @@ export function personSchema(person) {
   return `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
 }
 
-// current: 'team' on the roster, 'person' on a profile, 'contact' on the contact page.
+// current: 'team' on the roster, 'person' on a profile, 'sponsors' or 'contact' on those pages.
 function head({ title, description, root, current, type = 'website', image = teamPhoto, canonical, extra = '' }) {
   const team = { team: 'page', person: 'true' }[current] ?? 'false';
+  const sponsors = current === 'sponsors' ? 'page' : 'false';
   const contact = current === 'contact' ? 'page' : 'false';
   return `<!doctype html>
 <html lang="en">
@@ -119,7 +120,7 @@ ${image.width ? `  <meta property="og:image:width" content="${image.width}">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="${root}" aria-label="Electric Boat Team home"><img src="${root}assets/logo.png" width="512" height="512" alt="Electric Boat Team logo"><span>Electric Boat Team<small>University of Maryland</small></span></a>
-    <nav class="header-nav" aria-label="Main"><a class="header-contact" href="${root}team/" aria-current="${team}">Team</a><a class="header-contact" href="${root}contact/" aria-current="${contact}">Contact</a></nav>
+    <nav class="header-nav" aria-label="Main"><a class="header-contact" href="${root}team/" aria-current="${team}">Team</a><a class="header-contact" href="${root}sponsors/" aria-current="${sponsors}">Sponsors</a><a class="header-contact" href="${root}contact/" aria-current="${contact}">Contact</a></nav>
   </header>`;
 }
 
@@ -204,6 +205,31 @@ export function renderContact() {
     <section class="contact section-shell">
       <p>The best way to reach us is email.</p>
       <h1><a class="contact-email" href="mailto:${EMAIL}">${EMAIL.replace('@', '<wbr>@')}</a></h1>
+    </section>
+  </main>${foot}`;
+}
+
+export function renderSponsors(sponsors) {
+  const root = '../';
+  const item = sponsor => `
+        <li class="sponsor">
+          <a class="sponsor-name" href="${esc(sponsor.url)}" target="_blank" rel="noopener">${esc(sponsor.name)} ${arrow}</a>
+          <p>${esc(sponsor.support)}</p>
+        </li>`;
+  return `${head({ title: 'Sponsors | Electric Boat Team', description: 'The organizations that fund and equip the University of Maryland Terrapin Works Electric Boat Team.', root, current: 'sponsors', canonical: `${SITE}sponsors/` })}
+  <main id="main" tabindex="-1">
+    <section class="sponsors section-shell" aria-labelledby="sponsors-heading">
+      <h1 id="sponsors-heading">Our sponsors.</h1>
+      <p class="sponsors-intro">These organizations fund and equip our UFO conversion for PEP East 2027.</p>
+      <ul class="sponsor-list">${sponsors.map(item).join('')}
+      </ul>
+    </section>
+    <section class="sponsor-cta" aria-labelledby="sponsor-cta-heading">
+      <div class="section-shell">
+        <h2 id="sponsor-cta-heading">Sponsor the team.</h2>
+        <p>Email us about funding, materials, equipment or software for the boat.</p>
+        <a class="button" href="mailto:${EMAIL}">Email the team ${arrow}</a>
+      </div>
     </section>
   </main>${foot}`;
 }

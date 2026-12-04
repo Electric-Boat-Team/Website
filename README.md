@@ -1,6 +1,6 @@
 # Terrapin Works Electric Boat Team website
 
-The website of the University of Maryland Terrapin Works Electric Boat Team. It has a home page about the team's UFO hydrofoil conversion for PEP East 2027, and a roster with one page per member. `npm run build` turns `standalone/` into plain HTML, CSS and images in `dist/`. There is no framework, and the build makes no network requests.
+The website of the University of Maryland Terrapin Works Electric Boat Team. It has a home page about the team's UFO hydrofoil conversion for PEP East 2027, a roster with one page per member, and a sponsors page. `npm run build` turns `standalone/` into plain HTML, CSS and images in `dist/`. There is no framework, and the build makes no network requests.
 
 The repository was once a GitHub Pages site, but nothing here uses GitHub Pages or Jekyll now.
 
@@ -31,12 +31,13 @@ standalone/
   robots.txt                          points search engines to the sitemap.xml the build writes
   team.css                            roster and profile pages
   team.json                           team data
+  sponsors.json                       sponsor list
 public/independent/                   home page images (SOURCES.md says where each came from)
   team/, team/gallery/                headshots and extra profile photos
   resumes/                            resume PDFs
 scripts/
   build-independent.mjs               the build
-  team-pages.mjs                      renders /team/, /team/<slug>/ and /contact/
+  team-pages.mjs                      renders /team/, /team/<slug>/, /sponsors/ and /contact/
   upload-umd.sh                       uploads dist/ to UMD static hosting
 src/worker.js                         serves dist/404.html on Cloudflare for anything not in dist/
 wrangler.toml                         Cloudflare Worker config
@@ -80,6 +81,10 @@ Each person has `slug`, `name`, `role` and `bio`, and can have `study`, `links`,
 
 Anyone whose `role` isn't `Member` is listed first, with the role shown. Everyone else follows. Within each group, people appear in file order. The build stops if a slug is invalid or repeated, or if a file named in `team.json` is missing.
 
+## Sponsors page
+
+The build writes `/sponsors/` from `standalone/sponsors.json`, in file order. Each sponsor has `name`, `url` and `support`, a one-line description of what they give the team.
+
 ## Deploy to Cloudflare
 
 Cloudflare Workers Builds is connected to this repository in the Cloudflare dashboard. A push to `main` deploys to https://website.vcasado.workers.dev/. A push to any other branch builds a preview. Both report back as the "Workers Builds: website" check on the commit, with a link to the build.
@@ -115,7 +120,7 @@ The script:
 2. Prints the upload plan and asks for your directory ID and password. If the password is wrong, it lets you retype it. Duo and other prompts are passed through for you to answer.
 3. Signs in once and uploads `dist/` to the `electricboat` folder. It stops at the first failed upload.
 4. Lists every file and folder on the server that isn't in `dist/`, hidden files included, and deletes them after you confirm. If that list is longer than the site, you have to type the folder name to confirm. It deletes nothing if the upload failed or if the server listing is missing files that were just uploaded.
-5. Checks that the home page, `/team/` and `/contact/` return 200.
+5. Checks that the home page, `/team/`, `/sponsors/` and `/contact/` return 200.
 
 | Option | Effect |
 | --- | --- |
@@ -155,6 +160,7 @@ put robots.txt
 put sitemap.xml
 put -r assets
 put -r team
+put -r sponsors
 put -r contact
 exit
 ```
