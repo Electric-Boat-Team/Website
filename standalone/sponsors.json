@@ -11,6 +11,11 @@
       "support": "Boatbuilding materials."
     },
     {
+      "name": "SendCutSend",
+      "url": "https://sendcutsend.com/",
+      "support": "Custom metal parts through its STEM sponsorship program."
+    },
+    {
       "name": "Orca3D",
       "url": "https://orca3d.com/",
       "support": "Naval architecture software for hull design, hydrostatics and stability, with technical support."
