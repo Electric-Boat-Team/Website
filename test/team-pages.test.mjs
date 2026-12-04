@@ -94,3 +94,13 @@ test("profile pages carry a canonical link and safe Person data", async () => {
   assert.equal(data.name, "X");
   assert.equal(data.jobTitle, undefined);
 });
+
+test("the home and contact pages carry canonical links, and the sitemap lists pages by URL", async () => {
+  const { renderSitemap } = await import("../scripts/team-pages.mjs");
+  const home = await readFile(new URL("../standalone/index.html", import.meta.url), "utf8");
+  assert.match(home, /<link rel="canonical" href="https:\/\/electricboat\.umd\.edu\/">/);
+  assert.equal(JSON.parse(home.match(/<script type="application\/ld\+json">(.*)<\/script>/)[1]).url, "https://electricboat.umd.edu/");
+  assert.match(renderContact(), /<link rel="canonical" href="https:\/\/electricboat\.umd\.edu\/contact\/">/);
+  const locs = [...renderSitemap(["team/x/index.html", "index.html"]).matchAll(/<loc>([^<]*)<\/loc>/g)].map(m => m[1]);
+  assert.deepEqual(locs, ["https://electricboat.umd.edu/", "https://electricboat.umd.edu/team/x/"]);
+});
