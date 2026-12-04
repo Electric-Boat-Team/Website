@@ -220,7 +220,7 @@ export function renderSponsors(sponsors) {
   <main id="main" tabindex="-1">
     <section class="sponsors section-shell" aria-labelledby="sponsors-heading">
       <h1 id="sponsors-heading">Our sponsors.</h1>
-      <p class="sponsors-intro">These organizations fund and equip the University of Maryland Electric Boat Team as we convert a UFO foiling catamaran to electric power for PEP East 2027.</p>
+      <p class="sponsors-intro">These organizations fund and equip the Terrapin Works Electric Boat Team at the University of Maryland as we convert a UFO foiling catamaran to electric power for ASNE&rsquo;s PEP East 2027 regatta.</p>
       <ul class="sponsor-list">${sponsors.map(item).join('')}
       </ul>
     </section>
