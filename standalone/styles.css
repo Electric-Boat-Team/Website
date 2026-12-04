@@ -127,8 +127,9 @@ h3 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(38px, 3.8vw, 
   .team-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
   .team-actions .button { justify-content: space-between; gap: 12px; }
 }
-/* Logo only on the smallest phones, so the menu fits beside it; the link keeps its aria-label. */
-@media (max-width: 359px) {
+/* Logo only on phones, so the three-link menu fits beside it; the link keeps its aria-label.
+   The full name fits from 484px even with the fallback font. */
+@media (max-width: 499px) {
   .brand > span { display: none; }
 }
 @media (max-width: 760px) and (min-height: 540px) {
