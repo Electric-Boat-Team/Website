@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.join(root, 'standalone');
 const assets = path.join(root, 'public/independent');
 const destination = path.join(root, 'dist');
-const pages = ['index.html', 'styles.css', 'script.js', 'team.css', 'robots.txt'];
+const pages = ['index.html', 'styles.css', 'script.js', 'team.css', 'robots.txt', 'google0806b8ec207722f6.html'];
 const images = ['logo.png', 'team.jpg', 'workshop.jpg', 'workshop-detail.jpg', 'boat.jpg', 'mount.jpg', 'foil-detail.jpg'];
 
 const { people } = JSON.parse(await readFile(path.join(source, 'team.json'), 'utf8'));
