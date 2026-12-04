@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { initials, renderContact, renderNotFound, renderPerson, renderTeamIndex, teamAssets, validatePeople } from "../scripts/team-pages.mjs";
+import { initials, renderContact, renderNotFound, renderPerson, renderSponsors, renderTeamIndex, teamAssets, validatePeople } from "../scripts/team-pages.mjs";
 
 const { people } = JSON.parse(await readFile(new URL("../standalone/team.json", import.meta.url), "utf8"));
+const { sponsors } = JSON.parse(await readFile(new URL("../standalone/sponsors.json", import.meta.url), "utf8"));
 
 test("team.json is valid and every referenced file exists", async () => {
   validatePeople(people);
@@ -63,6 +64,18 @@ test("the contact page shows the email address and marks Contact as current", ()
   assert.ok(page.includes("The best way to reach us is email."));
   assert.match(page, /href="\.\.\/contact\/" aria-current="page">Contact/);
   assert.ok(!renderTeamIndex(people).includes("mailto:"), "nav Contact should link to the contact page");
+});
+
+test("the sponsors page links every sponsor and marks Sponsors as current", () => {
+  const page = renderSponsors(sponsors);
+  for (const sponsor of sponsors) {
+    assert.ok(sponsor.name && sponsor.support, `${sponsor.url} needs a name and support line`);
+    assert.match(sponsor.url, /^https:\/\//);
+    assert.ok(page.includes(`href="${sponsor.url}" target="_blank" rel="noopener"`), `${sponsor.name} missing`);
+  }
+  assert.match(page, /href="\.\.\/sponsors\/" aria-current="page">Sponsors/);
+  assert.match(renderTeamIndex(people), /href="\.\.\/sponsors\/" aria-current="false">Sponsors/);
+  assert.ok(!renderSponsors([{ name: "<b>X</b>", url: "https://x.test/", support: "Y" }]).includes("<b>X</b>"));
 });
 
 test("the 404 page uses absolute links, since it can be served at any depth", () => {

@@ -1,7 +1,7 @@
 import { access, cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { renderContact, renderNotFound, renderPerson, renderSitemap, renderTeamIndex, teamAssets, validatePeople } from './team-pages.mjs';
+import { renderContact, renderNotFound, renderPerson, renderSitemap, renderSponsors, renderTeamIndex, teamAssets, validatePeople } from './team-pages.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.join(root, 'standalone');
@@ -11,6 +11,7 @@ const pages = ['index.html', 'styles.css', 'script.js', 'team.css', 'robots.txt'
 const images = ['logo.png', 'team.jpg', 'workshop.jpg', 'workshop-detail.jpg', 'boat.jpg', 'mount.jpg', 'foil-detail.jpg'];
 
 const { people } = JSON.parse(await readFile(path.join(source, 'team.json'), 'utf8'));
+const { sponsors } = JSON.parse(await readFile(path.join(source, 'sponsors.json'), 'utf8'));
 validatePeople(people);
 const personFiles = teamAssets(people);
 
@@ -51,6 +52,8 @@ for (const person of people) {
   await mkdir(path.join(destination, 'team', person.slug), { recursive: true });
   await writeFile(path.join(destination, 'team', person.slug, 'index.html'), renderPerson(person));
 }
+await mkdir(path.join(destination, 'sponsors'), { recursive: true });
+await writeFile(path.join(destination, 'sponsors', 'index.html'), renderSponsors(sponsors));
 await mkdir(path.join(destination, 'contact'), { recursive: true });
 await writeFile(path.join(destination, 'contact', 'index.html'), renderContact());
 await writeFile(path.join(destination, '404.html'), renderNotFound());
