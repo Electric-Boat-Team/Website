@@ -77,8 +77,7 @@
 .logo-track img { height: 40px; width: auto; max-width: 170px; object-fit: contain; }
 .logo-track img.square { height: 56px; }
 @keyframes logo-scroll { to { transform: translateX(-50%); } }
-.sponsor-cards-heading { margin-top: clamp(56px, 7vw, 96px); }
-.sponsor-cards { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 20px; }
+.sponsor-cards { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 20px; }
 .sponsor-card { display: flex; flex-direction: column; height: 100%; padding: clamp(24px, 3vw, 40px); background: white; border: 1px solid var(--rule); text-decoration: none; }
 .sponsor-card:hover { border-color: var(--deck); }
 .sponsor-card-logo { display: flex; align-items: center; justify-content: center; height: 140px; margin-bottom: 24px; }

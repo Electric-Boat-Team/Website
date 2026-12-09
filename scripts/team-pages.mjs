@@ -230,7 +230,6 @@ export function renderSponsors(sponsors) {
           <ul aria-hidden="true">${sponsors.map(sponsor => `<li>${logo(sponsor, '')}</li>`).join('')}</ul>
         </div>
       </div>
-      <h2 class="sponsor-cards-heading">Major sponsors.</h2>
       <ul class="sponsor-cards">${sponsors.filter(sponsor => sponsor.about).map(card).join('')}
       </ul>
     </section>

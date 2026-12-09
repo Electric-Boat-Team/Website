@@ -88,7 +88,7 @@ The build writes `/sponsors/` from `standalone/sponsors.json`, in file order. Ev
 - `name` and `url`.
 - `logo`, a file in `public/independent/sponsors/`. Use a version made for light backgrounds.
 - `square` (optional): `true` for a round or square mark, which is drawn taller so it matches the wide wordmarks.
-- `about` (optional): a few sentences about the company. Sponsors with `about` also get a card under "Major sponsors."
+- `about` (optional): a few sentences about the company. Sponsors with `about` also get a card below the strip.
 
 ## Deploy to Cloudflare
 
