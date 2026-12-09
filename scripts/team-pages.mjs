@@ -233,12 +233,6 @@ export function renderSponsors(sponsors) {
       <ul class="sponsor-cards">${sponsors.filter(sponsor => sponsor.about).map(card).join('')}
       </ul>
     </section>
-    <section class="sponsor-cta" aria-labelledby="sponsor-cta-heading">
-      <div class="section-shell">
-        <h2 id="sponsor-cta-heading">Sponsor the team.</h2>
-        <a class="button" href="mailto:${EMAIL}?subject=Sponsorship">Email the team ${arrow}</a>
-      </div>
-    </section>
   </main>${foot}`;
 }
 
