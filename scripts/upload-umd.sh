@@ -8,10 +8,13 @@
 #   scripts/upload-umd.sh --keep-old  # upload, but don't delete anything
 #   scripts/upload-umd.sh --yes       # delete stale files without asking
 #
-# Asks for your UMD directory ID and password (or reads UMD_SFTP_USER and
-# UMD_SFTP_PASS). Other prompts, such as Duo, are shown to you to answer.
+# Asks for your UMD directory ID and password, unless UMD_SFTP_USER and
+# UMD_SFTP_PASS are set or saved in ~/.config/umd-sftp. Other prompts, such
+# as Duo, are shown to you to answer.
 # Needs bash, git, node >= 20 and OpenSSH >= 8.4 (WSL Ubuntu 22.04+).
 set -euo pipefail
+
+[ ! -f ~/.config/umd-sftp ] || . ~/.config/umd-sftp
 
 HOST="${UMD_SFTP_HOST:-sftp.it-prod-webhosting.aws.umd.edu}"
 PORT="${UMD_SFTP_PORT:-22}"
