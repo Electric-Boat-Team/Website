@@ -125,7 +125,15 @@ The script:
 | `--yes` | Delete stale files without asking |
 | `--help` | Print these options |
 
-Setting `UMD_SFTP_USER` and `UMD_SFTP_PASS` skips the sign-in prompts. The password never appears on a command line.
+Setting `UMD_SFTP_USER` and `UMD_SFTP_PASS` skips the sign-in prompts. The password never appears on a command line. To save them, put them in `~/.config/umd-sftp`, which only you should be able to read:
+
+```bash
+mkdir -p ~/.config
+printf '%s\n' "UMD_SFTP_USER=yourid" "UMD_SFTP_PASS='your password'" > ~/.config/umd-sftp
+chmod 600 ~/.config/umd-sftp
+```
+
+Duo still asks for approval if your account requires it.
 
 If WSL can't reach the server while the VPN is on in Windows, add `networkingMode=mirrored` under `[wsl2]` in `%UserProfile%\.wslconfig`, run `wsl --shutdown`, and open the terminal again.
 
