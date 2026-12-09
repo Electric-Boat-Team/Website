@@ -3,42 +3,46 @@
     {
       "name": "American Society of Naval Engineers",
       "url": "https://www.navalengineers.org/Education/Promoting-Electric-Propulsion-PEP",
-      "support": "A grant through its Promoting Electric Propulsion (PEP) program."
+      "logo": "asne.png",
+      "square": true,
+      "about": "The American Society of Naval Engineers is the professional society for engineers and scientists who design, build and maintain naval ships, submarines and aircraft. Founded in 1888, it is the seventh-oldest technical society in the United States. It runs Promoting Electric Propulsion (PEP), the student electric boat competition the team is building for."
     },
     {
       "name": "TotalBoat",
       "url": "https://www.totalboat.com/",
-      "support": "Boatbuilding materials."
+      "logo": "totalboat.svg",
+      "about": "TotalBoat makes epoxies, paints, primers, varnishes and adhesives for boatbuilders, makers and DIYers. Sailor and 505 World Champion Mike Mills started it at Jamestown Distributors, a New England marine supplier. The company tests every product it sells in its own workshop."
     },
     {
       "name": "SendCutSend",
       "url": "https://sendcutsend.com/",
-      "support": "Custom metal parts through its STEM sponsorship program."
+      "logo": "sendcutsend.svg"
     },
     {
       "name": "Orca3D",
       "url": "https://orca3d.com/",
-      "support": "Naval architecture software for hull design, hydrostatics and stability, with technical support."
+      "logo": "orca3d.png"
     },
     {
       "name": "Altair",
       "url": "https://altair.com/",
-      "support": "A team license for its simulation software."
+      "logo": "altair.svg"
     },
     {
       "name": "Edge Impulse",
       "url": "https://edgeimpulse.com/",
-      "support": "Team access to its edge machine learning platform."
+      "logo": "edge-impulse.svg"
     },
     {
       "name": "Neon",
       "url": "https://neon.com/",
-      "support": "Postgres database credits."
+      "logo": "neon.svg"
     },
     {
       "name": "Greptile",
       "url": "https://www.greptile.com/",
-      "support": "AI code review for the team's repositories."
+      "logo": "greptile.svg",
+      "square": true
     }
   ]
 }

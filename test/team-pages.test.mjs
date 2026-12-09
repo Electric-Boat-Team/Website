@@ -66,16 +66,20 @@ test("the contact page shows the email address and marks Contact as current", ()
   assert.ok(!renderTeamIndex(people).includes("mailto:"), "nav Contact should link to the contact page");
 });
 
-test("the sponsors page links every sponsor and marks Sponsors as current", () => {
+test("the sponsors page links every sponsor's logo, cards the major sponsors and marks Sponsors as current", () => {
   const page = renderSponsors(sponsors);
   for (const sponsor of sponsors) {
-    assert.ok(sponsor.name && sponsor.support, `${sponsor.url} needs a name and support line`);
+    assert.ok(sponsor.name && sponsor.logo, `${sponsor.url} needs a name and logo`);
     assert.match(sponsor.url, /^https:\/\//);
-    assert.ok(page.includes(`href="${sponsor.url}" target="_blank" rel="noopener"`), `${sponsor.name} missing`);
+    assert.ok(page.includes(`href="${sponsor.url}" target="_blank" rel="noopener"><img src="../assets/sponsors/${sponsor.logo}" alt="${sponsor.name}"`), `${sponsor.name} logo link missing`);
   }
+  const hidden = page.match(/<ul aria-hidden="true">(.*?)<\/ul>/)[1];
+  assert.ok(!hidden.includes("<a "), "the repeated logos should not add links");
+  const cards = [...page.matchAll(/class="sponsor-card-name">([^<]+)/g)].map(match => match[1]);
+  assert.deepEqual(cards, sponsors.filter(sponsor => sponsor.about).map(sponsor => sponsor.name));
   assert.match(page, /href="\.\.\/sponsors\/" aria-current="page">Sponsors/);
   assert.match(renderTeamIndex(people), /href="\.\.\/sponsors\/" aria-current="false">Sponsors/);
-  assert.ok(!renderSponsors([{ name: "<b>X</b>", url: "https://x.test/", support: "Y" }]).includes("<b>X</b>"));
+  assert.ok(!renderSponsors([{ name: "<b>X</b>", url: "https://x.test/", logo: "x.svg", about: "Y" }]).includes("<b>X</b>"));
 });
 
 test("the 404 page uses absolute links, since it can be served at any depth", () => {

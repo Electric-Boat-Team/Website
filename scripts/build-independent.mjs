@@ -14,12 +14,14 @@ const { people } = JSON.parse(await readFile(path.join(source, 'team.json'), 'ut
 const { sponsors } = JSON.parse(await readFile(path.join(source, 'sponsors.json'), 'utf8'));
 validatePeople(people);
 const personFiles = teamAssets(people);
+const sponsorLogos = sponsors.map(sponsor => path.join('sponsors', sponsor.logo));
 
 // Validate inputs before replacing a previously successful build.
 const required = [
   ...pages.map(file => path.join(source, file)),
   ...images.map(file => path.join(assets, file)),
   ...personFiles.map(([from]) => path.join(assets, from)),
+  ...sponsorLogos.map(file => path.join(assets, file)),
 ];
 const missing = [];
 for (const file of required) {
@@ -40,6 +42,10 @@ for (const file of pages) {
 }
 await mkdir(path.join(destination, 'assets'), { recursive: true });
 for (const file of images) {
+  await cp(path.join(assets, file), path.join(destination, 'assets', file));
+}
+await mkdir(path.join(destination, 'assets', 'sponsors'), { recursive: true });
+for (const file of sponsorLogos) {
   await cp(path.join(assets, file), path.join(destination, 'assets', file));
 }
 for (const [from, to] of personFiles) {
