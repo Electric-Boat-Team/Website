@@ -68,14 +68,26 @@
 
 .sponsors { padding-top: clamp(48px, 7vw, 112px); padding-bottom: clamp(56px, 8vw, 112px); }
 .sponsors h1 { font-size: clamp(52px, 6vw, 96px); }
-.sponsors-intro { margin-top: 20px; max-width: 700px; font-size: 18px; line-height: 1.7; color: var(--grey); }
-.sponsor-list { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; border-top: 1px solid var(--rule); }
-.sponsor { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 720px); gap: 8px clamp(24px, 5vw, 80px); align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--rule); }
-/* Only as wide as the name; the inline arrow follows the last word when a long name wraps. */
-.sponsor-name { justify-self: start; padding: 6px 0; font-family: 'Barlow Condensed', sans-serif; font-size: clamp(30px, 3vw, 40px); font-weight: 600; line-height: 1.1; text-decoration: none; }
-.sponsor-name:hover { text-decoration: underline; text-decoration-thickness: 2px; }
-.sponsor-name svg { margin-left: 10px; vertical-align: middle; }
-.sponsor p { font-size: 16px; line-height: 1.7; color: #34505b; }
+/* Moving left by half the track brings the second copy of the logos to where the first began. */
+.logo-strip { margin-top: clamp(40px, 5vw, 64px); padding: 28px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
+.logo-track { display: flex; width: max-content; animation: logo-scroll 40s linear infinite; }
+.logo-strip:hover .logo-track, .logo-strip:focus-within .logo-track { animation-play-state: paused; }
+.logo-track ul { display: flex; align-items: center; gap: 72px; margin: 0; padding: 0 72px 0 0; list-style: none; }
+.logo-track a { display: block; }
+.logo-track img { height: 40px; width: auto; max-width: 170px; object-fit: contain; }
+.logo-track img.square { height: 56px; }
+@keyframes logo-scroll { to { transform: translateX(-50%); } }
+.sponsor-cards-heading { margin-top: clamp(56px, 7vw, 96px); }
+.sponsor-cards { list-style: none; margin: 28px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap: 20px; }
+.sponsor-card { display: flex; flex-direction: column; height: 100%; padding: clamp(24px, 3vw, 40px); background: white; border: 1px solid var(--rule); text-decoration: none; }
+.sponsor-card:hover { border-color: var(--deck); }
+.sponsor-card-logo { display: flex; align-items: center; justify-content: center; height: 140px; margin-bottom: 24px; }
+.sponsor-card-logo img { height: 72px; width: auto; max-width: 80%; object-fit: contain; }
+.sponsor-card-logo img.square { height: 104px; }
+.sponsor-card-name { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(28px, 2.6vw, 34px); font-weight: 600; line-height: 1.1; }
+.sponsor-card:hover .sponsor-card-name { text-decoration: underline; text-decoration-thickness: 2px; }
+.sponsor-card-name svg { margin-left: 10px; vertical-align: middle; }
+.sponsor-card-about { margin-top: 12px; font-size: 16px; line-height: 1.7; color: #34505b; }
 .sponsor-cta { background: var(--blue); padding-top: clamp(48px, 6vw, 88px); padding-bottom: clamp(56px, 7vw, 104px); }
 .sponsor-cta p { margin-top: 16px; margin-bottom: 28px; max-width: 520px; font-size: 16px; line-height: 1.8; color: #465f69; }
 
@@ -104,8 +116,14 @@
   .team-roster-leads .person-meta { margin-top: 0; }
   .person-meta { margin-top: 10px; }
   .person-study { font-size: 12px; }
-  .sponsor { grid-template-columns: 1fr; padding: 20px 0; }
-  .sponsor p { font-size: 15px; }
+  .logo-strip { padding: 20px 0; }
+  .logo-track ul { gap: 48px; padding-right: 48px; }
+  .logo-track img { height: 30px; max-width: 130px; }
+  .logo-track img.square { height: 42px; }
+  .sponsor-card-logo { height: 100px; margin-bottom: 16px; }
+  .sponsor-card-logo img { height: 56px; }
+  .sponsor-card-logo img.square { height: 80px; }
+  .sponsor-card-about { font-size: 15px; }
   .sponsor-cta .button { display: flex; justify-content: space-between; }
   /* Phones handle embedded PDFs poorly; Open shows the PDF in the phone's own viewer. */
   .resume { display: none; }
@@ -114,4 +132,8 @@
 @media (prefers-reduced-motion: reduce) {
   .person-card .portrait { transition: none; }
   .person-card a:hover .portrait { transform: none; }
+  .logo-strip { mask-image: none; }
+  .logo-track { width: auto; animation: none; }
+  .logo-track ul { flex-wrap: wrap; row-gap: 28px; padding-right: 0; }
+  .logo-track ul[aria-hidden] { display: none; }
 }

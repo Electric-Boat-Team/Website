@@ -51,3 +51,18 @@ Checked October 2, 2026. No standalone code or competition copy was changed.
 - The worksheet describes planned mast-base adaptation to a lower symmetrical propulsion strut, a bracket for two motors, and electrical cable routing. These are design tasks, not proof that the hardware is installed or tested. Financial details were not reproduced.
 - Organizer source: `https://www.navalengineers.org/Education/Promoting-Electric-Propulsion-PEP`. Its current PEP27 schedule lists PEP East in Portsmouth, VA, April 13-16, 2027. The Crewed - Displacement commitments list includes "University of Maryland (New!)". The organizer page also retains older PEP26 content; use its explicit PEP27 schedule rather than undated legacy paragraphs.
 - The repository's `content/home.html` says ASNE PEP East 2027. That agrees with the Drive worksheet year and organizer schedule. Calling this project's target "PEP26" conflicts with those sources. The evidence supports a PEP2027 target and a publicly listed displacement commitment, not past participation or completed race capability. The naming mismatch still needs owner confirmation if 2026 was intentional.
+
+## Sponsor Logos
+
+The logos in `sponsors/` were downloaded on December 9, 2026, from each sponsor's own site unless noted.
+
+| Output | Source | Changes |
+| --- | --- | --- |
+| `asne.png` | `https://www.navalengineers.org/Portals/16/asneheaderLogo2.png` | Cropped to the seal; the full logo's text is unreadable at strip size. |
+| `totalboat.svg` | Inline header logo on `https://www.totalboat.com/` | The white "TOTAL" recolored to `#000F32`, the navy of TotalBoat's on-white logo. |
+| `sendcutsend.svg` | `https://sendcutsend.com/wp-content/uploads/2025/06/sendcutsend-logo-white.svg` | White recolored to `#111`. |
+| `orca3d.png` | `https://orca3d.com/cdn/shop/files/Orca3D_Logo_New_-_Wide_-_no_tagline_-_white.png` | White recolored to black, as in Orca3D's rebranding image; trimmed and resized to 800 px wide. |
+| `altair.svg` | `https://commons.wikimedia.org/wiki/File:Altair_Engineering_Logo.svg` | Added `width` and `height`. It matches the Altair brandmark on Siemens' site. |
+| `edge-impulse.svg` | `https://cdn.prod.website-files.com/618cdeef45d18e4ef2fd85f3/643cf9855ec7fd503038a79b_01%20Primary%20logo.svg` | None. |
+| `neon.svg` | `https://neon.com/brand/neon-logo-light-color.svg` | None. |
+| `greptile.svg` | `https://www.greptile.com/greptile-logo-black.svg` | None. Greptile's site uses the mark alone as its logo. |
