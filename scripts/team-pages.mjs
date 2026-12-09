@@ -212,8 +212,8 @@ export function renderContact() {
 export function renderSponsors(sponsors) {
   const root = '../';
   const logo = (sponsor, alt) => `<img src="${root}assets/sponsors/${esc(sponsor.logo)}" alt="${alt}"${sponsor.square ? ' class="square"' : ''}>`;
-  // The strip repeats its logos in a hidden second list so the scroll loops without a gap.
-  const stripItem = sponsor => `<li><a href="${esc(sponsor.url)}" target="_blank" rel="noopener">${logo(sponsor, esc(sponsor.name))}</a></li>`;
+  // The strip repeats its logos in a second list, still clickable but skipped by screen readers and Tab, so the scroll loops without a gap.
+  const stripItem = (sponsor, repeat) => `<li><a href="${esc(sponsor.url)}" target="_blank" rel="noopener"${repeat ? ' tabindex="-1"' : ''}>${logo(sponsor, repeat ? '' : esc(sponsor.name))}</a></li>`;
   const card = sponsor => `
         <li><a class="sponsor-card" href="${esc(sponsor.url)}" target="_blank" rel="noopener">
           <span class="sponsor-card-logo">${logo(sponsor, '')}</span>
@@ -226,8 +226,8 @@ export function renderSponsors(sponsors) {
       <h1 id="sponsors-heading">Our sponsors.</h1>
       <div class="logo-strip">
         <div class="logo-track">
-          <ul>${sponsors.map(stripItem).join('')}</ul>
-          <ul aria-hidden="true">${sponsors.map(sponsor => `<li>${logo(sponsor, '')}</li>`).join('')}</ul>
+          <ul>${sponsors.map(sponsor => stripItem(sponsor, false)).join('')}</ul>
+          <ul aria-hidden="true">${sponsors.map(sponsor => stripItem(sponsor, true)).join('')}</ul>
         </div>
       </div>
       <ul class="sponsor-cards">${sponsors.filter(sponsor => sponsor.about).map(card).join('')}

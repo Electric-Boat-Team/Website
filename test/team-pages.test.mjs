@@ -74,7 +74,7 @@ test("the sponsors page links every sponsor's logo, cards the major sponsors and
     assert.ok(page.includes(`href="${sponsor.url}" target="_blank" rel="noopener"><img src="../assets/sponsors/${sponsor.logo}" alt="${sponsor.name}"`), `${sponsor.name} logo link missing`);
   }
   const hidden = page.match(/<ul aria-hidden="true">(.*?)<\/ul>/)[1];
-  assert.ok(!hidden.includes("<a "), "the repeated logos should not add links");
+  assert.equal(hidden.match(/<a [^>]*tabindex="-1"/g).length, sponsors.length, "the repeated logos stay clickable but out of the tab order");
   const cards = [...page.matchAll(/class="sponsor-card-name">([^<]+)/g)].map(match => match[1]);
   assert.deepEqual(cards, sponsors.filter(sponsor => sponsor.about).map(sponsor => sponsor.name));
   assert.match(page, /href="\.\.\/sponsors\/" aria-current="page">Sponsors/);
