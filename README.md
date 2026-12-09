@@ -129,8 +129,9 @@ Setting `UMD_SFTP_USER` and `UMD_SFTP_PASS` skips the sign-in prompts. The passw
 
 ```bash
 mkdir -p ~/.config
-printf '%s\n' "UMD_SFTP_USER=yourid" "UMD_SFTP_PASS='your password'" > ~/.config/umd-sftp
-chmod 600 ~/.config/umd-sftp
+read -rp "UMD directory ID: " u; IFS= read -rsp "Password: " p; echo
+printf 'UMD_SFTP_USER=%q\nUMD_SFTP_PASS=%q\n' "$u" "$p" > ~/.config/umd-sftp
+chmod 600 ~/.config/umd-sftp; unset p
 ```
 
 Duo still asks for approval if your account requires it.
