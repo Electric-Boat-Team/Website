@@ -66,3 +66,4 @@ The logos in `sponsors/` were downloaded on December 9, 2026, from each sponsor'
 | `edge-impulse.svg` | `https://cdn.prod.website-files.com/618cdeef45d18e4ef2fd85f3/643cf9855ec7fd503038a79b_01%20Primary%20logo.svg` | None. |
 | `neon.svg` | `https://neon.com/brand/neon-logo-light-color.svg` | None. |
 | `greptile.svg` | `https://www.greptile.com/greptile-logo-black.svg` | None. Greptile's site uses the mark alone as its logo. |
+| `terrapin-works.svg` | `https://terrapinworks.umd.edu/sites/terrapinworks.umd.edu/themes/engrcenter_sub_terrapinworks/images/logo-terrapinworks.svg` | White recolored to `#111111` and added `width` and `height`. Downloaded December 9, 2026. |

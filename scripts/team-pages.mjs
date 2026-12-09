@@ -236,7 +236,6 @@ export function renderSponsors(sponsors) {
     <section class="sponsor-cta" aria-labelledby="sponsor-cta-heading">
       <div class="section-shell">
         <h2 id="sponsor-cta-heading">Sponsor the team.</h2>
-        <p>Email ${EMAIL.replace('@', '<wbr>@')} about funding, materials, equipment or software for the boat.</p>
         <a class="button" href="mailto:${EMAIL}?subject=Sponsorship">Email the team ${arrow}</a>
       </div>
     </section>
