@@ -66,6 +66,10 @@ The competition details (PEP East, Portsmouth, Virginia, April 13-16, 2027) come
 
 Fonts load from Google Fonts, and the advisor's page embeds a YouTube video. Everything else is served from the site itself.
 
+## Footer
+
+Every page ends with round links to the team's GitHub, Instagram and LinkedIn, plus an envelope that opens the contact page. The links are written out twice, in `standalone/index.html` and in `foot` in `scripts/team-pages.mjs`, so change both.
+
 ## Team pages
 
 The build writes `/team/` and one page per person at `/team/<slug>/` from `standalone/team.json`.
