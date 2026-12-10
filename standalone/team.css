@@ -71,7 +71,6 @@
 /* Moving left by half the track brings the second copy of the logos to where the first began. */
 .logo-strip { margin-top: clamp(40px, 5vw, 64px); padding: 28px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); overflow: hidden; mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent); }
 .logo-track { display: flex; width: max-content; animation: logo-scroll 40s linear infinite; }
-.logo-strip:hover .logo-track { animation-play-state: paused; }
 .logo-track ul { display: flex; align-items: center; gap: 72px; margin: 0; padding: 0 72px 0 0; list-style: none; }
 .logo-track a { display: block; }
 .logo-track img { height: 40px; width: auto; max-width: 170px; object-fit: contain; }
