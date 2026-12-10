@@ -83,12 +83,12 @@ Anyone whose `role` isn't `Member` is listed first, with the role shown. Everyon
 
 ## Sponsors page
 
-The build writes `/sponsors/` from `standalone/sponsors.json`, in file order. Every sponsor's logo scrolls across the top of the page, linked to its site. Each sponsor has:
+The build writes `/sponsors/` from `standalone/sponsors.json`, in file order. Every sponsor's logo scrolls across the top of the page. Each sponsor has:
 
 - `name` and `url`.
 - `logo`, a file in `public/independent/sponsors/`. Use a version made for light backgrounds.
 - `square` (optional): `true` for a round or square mark, which is drawn taller so it matches the wide wordmarks.
-- `about` (optional): a few sentences about the company. Sponsors with `about` also get a card below the strip.
+- `about` (optional): a few sentences about the company. Sponsors with `about` also get a card below the strip that links to their site.
 
 ## Deploy to Cloudflare
 
