@@ -66,15 +66,17 @@ test("the contact page shows the email address and marks Contact as current", ()
   assert.ok(!renderTeamIndex(people).includes("mailto:"), "nav Contact should link to the contact page");
 });
 
-test("the sponsors page links every sponsor's logo, cards the major sponsors and marks Sponsors as current", () => {
+test("the sponsors page shows every sponsor's logo in an unlinked strip, cards the major sponsors and marks Sponsors as current", () => {
   const page = renderSponsors(sponsors);
   for (const sponsor of sponsors) {
     assert.ok(sponsor.name && sponsor.logo, `${sponsor.url} needs a name and logo`);
     assert.match(sponsor.url, /^https:\/\//);
-    assert.ok(page.includes(`href="${sponsor.url}" target="_blank" rel="noopener"><img src="../assets/sponsors/${sponsor.logo}" alt="${sponsor.name}"`), `${sponsor.name} logo link missing`);
+    assert.ok(page.includes(`<li><img src="../assets/sponsors/${sponsor.logo}" alt="${sponsor.name}"`), `${sponsor.name} logo missing`);
   }
-  const hidden = page.match(/<ul aria-hidden="true">(.*?)<\/ul>/)[1];
-  assert.equal(hidden.match(/<a [^>]*tabindex="-1"/g).length, sponsors.length, "the repeated logos stay clickable but out of the tab order");
+  const strip = page.match(/<div class="logo-track">(.*?)<\/div>/s)[1];
+  assert.ok(!strip.includes("<a "), "the strip logos are not links");
+  const hidden = strip.match(/<ul aria-hidden="true">(.*?)<\/ul>/)[1];
+  assert.equal(hidden.match(/alt=""/g).length, sponsors.length, "the repeated logos have empty alt text");
   const cards = [...page.matchAll(/class="sponsor-card-name">([^<]+)/g)].map(match => match[1]);
   assert.deepEqual(cards, sponsors.filter(sponsor => sponsor.about).map(sponsor => sponsor.name));
   assert.match(page, /href="\.\.\/sponsors\/" aria-current="page">Sponsors/);
