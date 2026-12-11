@@ -9,8 +9,10 @@
 #   scripts/upload-umd.sh --yes       # delete stale files without asking
 #
 # Asks for your UMD directory ID and password, unless UMD_SFTP_USER and
-# UMD_SFTP_PASS are set or saved in ~/.config/umd-sftp. Other prompts, such
-# as Duo, are shown to you to answer.
+# UMD_SFTP_PASS are set or saved in ~/.config/umd-sftp. Once sign-in succeeds,
+# any directory ID or password you typed is saved in plaintext (chmod 600) to
+# ~/.config/umd-sftp so future runs won't ask again. Other prompts, such as Duo,
+# are shown as-is.
 # Needs bash, git, node >= 20 and OpenSSH >= 8.4 (WSL Ubuntu 22.04+).
 set -euo pipefail
 
@@ -28,7 +30,7 @@ for arg in "$@"; do
     --no-pull) PULL=0 ;;
     --keep-old) PRUNE=0 ;;
     --yes) ASSUME_YES=1 ;;
-    -h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) awk 'NR>1{if(/^#/){sub(/^# ?/,""); print} else exit}' "$0"; exit 0 ;;
     *) echo "Unknown option: $arg (try --help)" >&2; exit 2 ;;
   esac
 done
@@ -75,9 +77,11 @@ info "dist/: $(find dist -type f | wc -l) files, $(du -sh dist | cut -f1)"
 work=$(mktemp -d)
 ctl="${TMPDIR:-/tmp}/umd-sftp-$$.sock"
 askpass="$work/askpass"
+save_tmp=""
 cleanup() {
   ssh -o ControlPath="$ctl" -O exit "$HOST" >/dev/null 2>&1 || true
   rm -rf "$work" "$ctl"
+  [ -z "${save_tmp:-}" ] || rm -f "$save_tmp"
 }
 trap cleanup EXIT
 
@@ -109,10 +113,31 @@ step "Signing in"
 if ! timeout 8 bash -c "exec 3<>/dev/tcp/$HOST/$PORT" 2>/dev/null; then
   die "Can't reach $HOST on port $PORT. Off campus? Connect to the UMD VPN. If the VPN is on in Windows and WSL still can't connect, set networkingMode=mirrored in %UserProfile%\\.wslconfig and run 'wsl --shutdown'."
 fi
+save_creds=0
 user="${UMD_SFTP_USER:-}"
-[ -n "$user" ] || read -rp "    UMD directory ID: " user
+if [ -z "$user" ]; then
+  read -rp "    UMD directory ID: " user || die "No directory ID given."
+  save_creds=1
+fi
 [ -n "$user" ] || die "No directory ID given."
 export UMD_SFTP_LOGIN="$user"
+
+save_login() {
+  local file=~/.config/umd-sftp
+  [ ! -d "$file" ] || return 1
+  mkdir -p "${file%/*}" || return 1
+  save_tmp=$(umask 077 && mktemp "${file}.XXXXXX") || { save_tmp=""; return 1; }
+  if { [ ! -f "$file" ] || awk '!/^[[:space:]]*(export[[:space:]]+)?UMD_SFTP_(USER|PASS)=/' "$file" >"$save_tmp"; } \
+     && printf 'UMD_SFTP_USER=%q\nUMD_SFTP_PASS=%q\n' "$1" "$2" >>"$save_tmp" \
+     && chmod 600 "$save_tmp" \
+     && mv -f "$save_tmp" "$file"; then
+    save_tmp=""
+    return 0
+  fi
+  rm -f "$save_tmp"
+  save_tmp=""
+  return 1
+}
 
 # ssh hands every login prompt to this helper. The first password prompt gets
 # the password you typed. If the server asks again, the password was wrong:
@@ -120,8 +145,9 @@ export UMD_SFTP_LOGIN="$user"
 cat >"$askpass" <<'EOF'
 #!/usr/bin/env bash
 prompt="$1"
+prompt_tail="${prompt#*"$UMD_SFTP_LOGIN"@}"
 say() { { printf '%s' "$1" >/dev/tty; } 2>/dev/null; }
-if [[ "$prompt" =~ [Pp]assword ]]; then
+if [[ "$prompt" =~ [Pp]assword ]] && [[ ! "$prompt_tail" =~ (^|[^[:alpha:]])([Oo]ne-?[Tt]ime|[Oo][Tt][Pp]|[Dd]uo|[Vv]erification|[Tt]oken)([^[:alpha:]]|$) ]]; then
   if [ ! -e "$0.used" ]; then
     : >"$0.used"
     printf '%s\n' "$UMD_SFTP_PASS"
@@ -129,10 +155,16 @@ if [[ "$prompt" =~ [Pp]assword ]]; then
   fi
   say $'\e[31m    x Wrong password (the server asked for it again).\e[0m\n'
   say "    Password for $UMD_SFTP_LOGIN (Ctrl-C to quit): "
-  read -rs reply </dev/tty; say $'\n'
+  if IFS= read -rs reply </dev/tty; then
+    (umask 077; printf '%s\n' "$reply" >"$0.pass")
+  else
+    reply=""
+    rm -f "$0.pass"
+  fi
+  say $'\n'
 else
   say "    Server asks: $prompt"
-  if [[ "$prompt" =~ [Pp]asscode ]]; then read -rs reply </dev/tty; say $'\n'; else read -r reply </dev/tty; fi
+  if [[ "$prompt" =~ ([Pp]asscode|[Pp]assword|[Oo]ne-?[Tt]ime|[Oo][Tt][Pp]) ]]; then IFS= read -rs reply </dev/tty; say $'\n'; else read -r reply </dev/tty; fi
 fi
 printf '%s\n' "$reply"
 EOF
@@ -142,11 +174,13 @@ chmod 700 "$askpass"
 # on the first error) can reuse it without asking for a password again.
 while :; do
   if [ -z "${UMD_SFTP_PASS:-}" ]; then
-    read -rsp "    Password for $user: " UMD_SFTP_PASS; echo
+    IFS= read -rsp "    Password for $user: " UMD_SFTP_PASS || { echo; die "No password given."; }
+    echo
     [ -n "$UMD_SFTP_PASS" ] || die "No password given."
+    save_creds=1
   fi
   export UMD_SFTP_PASS
-  rm -f "$askpass.used" "$work/ssh.err"
+  rm -f "$askpass.used" "$askpass.pass" "$work/ssh.err"
   info "Connecting as $user (approve any Duo prompt that appears)..."
   if SSH_ASKPASS="$askpass" SSH_ASKPASS_REQUIRE=force \
      ssh -fN -M -p "$PORT" -o ControlPath="$ctl" -o StrictHostKeyChecking=accept-new \
@@ -168,8 +202,24 @@ while :; do
   read -rp "    UMD directory ID [$user]: " new_user
   user=${new_user:-$user}; UMD_SFTP_LOGIN=$user
 done
-unset UMD_SFTP_PASS
+if [ -f "$askpass.pass" ]; then
+  if IFS= read -r UMD_SFTP_PASS <"$askpass.pass"; then
+    save_creds=1
+  else
+    warn "Couldn't read the retyped password; keeping going without saving it."
+    unset UMD_SFTP_PASS
+  fi
+  rm -f "$askpass.pass"
+fi
 ok "Signed in."
+if [ "$save_creds" -eq 1 ] && [ -e "$askpass.used" ] && [ -n "$user" ] && [ -n "${UMD_SFTP_PASS:-}" ]; then
+  if save_login "$user" "$UMD_SFTP_PASS"; then
+    info "Saved sign-in to ~/.config/umd-sftp."
+  else
+    warn "Couldn't save sign-in to ~/.config/umd-sftp."
+  fi
+fi
+unset UMD_SFTP_PASS
 
 step "Uploading"
 start=$SECONDS

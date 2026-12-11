@@ -126,7 +126,7 @@ scripts/upload-umd.sh
 The script:
 
 1. Pulls the latest `main` from GitHub and builds `dist/`. It stops if you're on another branch or have uncommitted changes.
-2. Prints the upload plan and asks for your directory ID and password. If the password is wrong, it lets you retype it. Duo and other prompts are passed through for you to answer.
+2. Prints the upload plan and asks for your directory ID and password (unless already saved in `~/.config/umd-sftp`, or set in the environment when no saved file exists). If the password is wrong, it lets you retype it. Once sign-in succeeds, any directory ID or password you typed is saved to `~/.config/umd-sftp` so later runs don't ask again. Duo and other prompts are passed through for you to answer.
 3. Signs in once and uploads `dist/` to the `electricboat` folder. It stops at the first failed upload.
 4. Lists every file and folder on the server that isn't in `dist/`, hidden files included, and deletes them after you confirm. If that list is longer than the site, you have to type the folder name to confirm. It deletes nothing if the upload failed or if the server listing is missing files that were just uploaded.
 5. Checks that the home page, `/team/`, `/sponsors/` and `/contact/` return 200.
@@ -139,14 +139,7 @@ The script:
 | `--yes` | Delete stale files without asking |
 | `--help` | Print these options |
 
-Setting `UMD_SFTP_USER` and `UMD_SFTP_PASS` skips the sign-in prompts. The password never appears on a command line. To save them, put them in `~/.config/umd-sftp`, which only you should be able to read:
-
-```bash
-mkdir -p ~/.config
-read -rp "UMD directory ID: " u; IFS= read -rsp "Password: " p; echo
-printf 'UMD_SFTP_USER=%q\nUMD_SFTP_PASS=%q\n' "$u" "$p" > ~/.config/umd-sftp
-chmod 600 ~/.config/umd-sftp; unset p
-```
+Once you sign in with a directory ID or password you typed (including one retyped after a wrong password), the script saves them in plaintext in `~/.config/umd-sftp` (`chmod 600`, readable only by you) so future runs don't ask again. Delete `~/.config/umd-sftp` to forget the saved login. When `~/.config/umd-sftp` doesn't exist, setting `UMD_SFTP_USER` and `UMD_SFTP_PASS` skips the sign-in prompts without writing that file unless you retype them, and the password never appears on a command line.
 
 Duo still asks for approval if your account requires it.
 
