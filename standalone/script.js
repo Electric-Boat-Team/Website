@@ -13,6 +13,7 @@ const frames = [...document.querySelectorAll('.stage-frame')];
 let activeIndex = -1;
 let heroProgress = -1;
 let mobileStage = false;
+let chaptersRequested = false;
 let inlineReading = false;
 const headings = stories.map(story => story.querySelector('h3'));
 const chapterTarget = () => headings.find(heading => `#${heading.id}` === location.hash);
@@ -34,6 +35,11 @@ function renderScroll() {
     const chapter = Math.max(1, bounds.height - storyPanel.offsetHeight) / stories.length;
     const position = -bounds.top;
     const buffer = Math.min(12, chapter / 4);
+    // Hidden chapters can't lazy-load until revealed. Give them the first chapter's reading time.
+    if (!chaptersRequested && bounds.top <= innerHeight * .75) {
+      storyPanel.querySelectorAll('img').forEach(img => { img.loading = 'eager'; });
+      chaptersRequested = true;
+    }
     index = Math.max(0, activeIndex);
     // Tiny reversals at a boundary should not swap the whole panel back and forth.
     while (index < stories.length - 1 && position >= (index + 1) * chapter + buffer) index++;

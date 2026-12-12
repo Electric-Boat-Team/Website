@@ -60,7 +60,7 @@ Edit `standalone/index.html`. It refers to images as `assets/<filename>`. The bu
 | `mount.jpg` | The mast socket and front strut opening, with a tape measure |
 | `foil-detail.jpg` | A front strut cross-section, not a foil cross-section |
 
-The other photos in `public/independent/` are not used. Originals are in the [team Drive folder](https://drive.google.com/drive/u/0/folders/1_S-kUNB81nEOsZ3k1AI9-FXeU9Zkqt-x).
+Browsers that support AVIF use smaller copies of these photos. When replacing a photo, update its AVIF files in the same folder and keep the JPEG for older browsers and link previews. The header and favicon use `logo-small.png`. Originals are in the [team Drive folder](https://drive.google.com/drive/u/0/folders/1_S-kUNB81nEOsZ3k1AI9-FXeU9Zkqt-x).
 
 The competition details (PEP East, Portsmouth, Virginia, April 13-16, 2027) come from [ASNE's PEP page](https://www.navalengineers.org/Education/Promoting-Electric-Propulsion-PEP). The page makes no performance or race-result claims, because the boat isn't finished.
 
