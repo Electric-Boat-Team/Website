@@ -8,7 +8,14 @@ const source = path.join(root, 'standalone');
 const assets = path.join(root, 'public/independent');
 const destination = path.join(root, 'dist');
 const pages = ['index.html', 'styles.css', 'script.js', 'team.css', 'robots.txt', 'google0806b8ec207722f6.html'];
-const images = ['logo.png', 'logo-small.png', 'team.jpg', 'workshop.jpg', 'workshop-detail.jpg', 'boat.jpg', 'mount.jpg', 'foil-detail.jpg'];
+const images = [
+  'logo.png', 'logo-small.png', 'workshop.jpg',
+  'workshop-detail.jpg', 'workshop-detail-1200.avif', 'workshop-detail-1440.avif', 'workshop-detail.avif',
+  'boat.jpg', 'boat.avif',
+  'mount.jpg', 'mount-800.avif', 'mount.avif',
+  'foil-detail.jpg', 'foil-detail-800.avif', 'foil-detail.avif',
+  'team.jpg', 'team-800.avif', 'team.avif',
+];
 const fonts = ['manrope.woff2', 'barlow-condensed-500.woff2', 'barlow-condensed-600.woff2', 'OFL.txt'];
 
 const { people } = JSON.parse(await readFile(path.join(source, 'team.json'), 'utf8'));

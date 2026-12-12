@@ -47,6 +47,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--red); outline-o
 .site-header a:focus-visible { outline-color: white; }
 button { font: inherit; }
 img { display: block; width: 100%; max-width: 100%; height: auto; }
+picture { display: contents; }
+picture > source { display: none; } /* Only the image occupies a grid cell. */
 figure, p, h1, h2, h3 { margin: 0; }
 svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 [hidden] { display: none !important; }
