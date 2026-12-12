@@ -194,9 +194,25 @@ export function renderPerson(person) {
       </div>
       <iframe class="resume-frame" src="${resumeUrl}#view=FitH&amp;navpanes=0" title="${esc(plain)} resume" loading="lazy"></iframe>
     </section>` : '';
-  const video = person.video ? `
+  const player = person.video && `<iframe src="https://www.youtube-nocookie.com/embed/${esc(person.video.youtubeId)}" title="${esc(person.video.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  const video = player ? `
     <section class="person-video section-shell" aria-label="Video">
-      <div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/${esc(person.video.youtubeId)}" title="${esc(person.video.title)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="video-frame">
+        <template>${player}</template>
+        <noscript>${player}</noscript>
+      </div>
+      <script>
+        // Native lazy loading can fetch the entire player several screens ahead.
+        const video = document.querySelector('.video-frame template');
+        const showPlayer = () => video.replaceWith(video.content);
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(([entry], observer) => {
+            if (!entry.isIntersecting) return;
+            observer.disconnect();
+            showPlayer();
+          }, { rootMargin: '600px 0px' }).observe(video.parentElement);
+        } else showPlayer();
+      </script>
     </section>` : '';
   const gallery = person.gallery?.length ? `
     <section class="person-gallery section-shell" aria-label="Photos">
