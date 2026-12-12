@@ -11,7 +11,7 @@ const pages = ['index.html', 'styles.css', 'script.js', 'team.css', 'robots.txt'
 const images = [
   'logo.png', 'logo-small.png', 'workshop.jpg',
   'workshop-detail.jpg', 'workshop-detail-1200.avif', 'workshop-detail-1440.avif', 'workshop-detail.avif',
-  'boat.jpg', 'boat.avif',
+  'boat.jpg', 'boat-720.avif', 'boat.avif',
   'mount.jpg', 'mount-800.avif', 'mount.avif',
   'foil-detail.jpg', 'foil-detail-800.avif', 'foil-detail.avif',
   'team.jpg', 'team-800.avif', 'team.avif',

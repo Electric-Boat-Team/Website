@@ -68,6 +68,7 @@
       "study": "Computer Engineering, Sophomore",
       "photo": "victor-casado.jpg",
       "photoAvif": "victor-casado.avif",
+      "thumbnail": "victor-casado-small.avif",
       "bio": [
         "Victor Casado is a computer engineering student at the University of Maryland who leads the Electric Boat Team’s controls and autonomy subteam, coordinating the hardware and software interfaces on the team’s electric racing boat.",
         "Outside the team, Victor has interned as a software engineer at Saaf Finance and teaches engineering ethics labs as an ENEE200 teaching assistant."
@@ -86,6 +87,7 @@
       "study": "Mechanical Engineering, Junior",
       "photo": "william-engbrecht.jpg",
       "photoAvif": "william-engbrecht.avif",
+      "thumbnail": "william-engbrecht-small.avif",
       "bio": [
         "Junior Mechanical Engineer prioritizing real applications through multiple competitive design teams."
       ],
@@ -102,6 +104,7 @@
       "study": "Mechanical Engineering, Sophomore",
       "photo": "liam-hennigan.jpg",
       "photoAvif": "liam-hennigan.avif",
+      "thumbnail": "liam-hennigan-small.avif",
       "bio": [
         "Sophomore Mechanical Engineer."
       ],
@@ -117,6 +120,7 @@
       "study": "Aerospace Engineering, Sophomore",
       "photo": "joseph-liu.jpg",
       "photoAvif": "joseph-liu.avif",
+      "thumbnail": "joseph-liu-small.avif",
       "bio": [
         "Second year Aerospace Engineering student, specializing in manufacturing and design. From Annapolis, Md and enjoys hikes and photography."
       ],
@@ -135,6 +139,7 @@
       "study": "Mechanical Engineering, Sophomore",
       "photo": "alexander-lizmi.jpg",
       "photoAvif": "alexander-lizmi.avif",
+      "thumbnail": "alexander-lizmi-small.avif",
       "bio": [
         "I am a sophomore studying Mechanical Engineering at the University of Maryland and a founding member of the Terrapin Works Electric Boat Team. Originally from Hereford, Maryland, I bring hands-on design, manufacturing, and leadership experience from my involvement in UMD’s competitive engineering teams.",
         "On the electric boat project, I focus on translating SolidWorks designs into physical components through additive manufacturing and mechanical assembly. My contributions include fabricating 3D-printed strut and motor mount components, spot-welding a 135-cell battery pack, and overseeing the assembly of various boat components."
@@ -151,6 +156,7 @@
       "study": "Mechanical Engineering, Sophomore",
       "photo": "justin-scheuerman.jpg",
       "photoAvif": "justin-scheuerman.avif",
+      "thumbnail": "justin-scheuerman-small.avif",
       "bio": [
         "I am a sophomore studying Mechanical Engineering at the University of Maryland and a founding member of the Terrapin Works Electric Boat team. Originally from Cream Ridge, New Jersey, I bring hands-on design and fabrication experience from my work across UMD’s competitive engineering teams.",
         "On the electric boat project, I contributed to drivetrain simulation and motor mount design, with a focus on design for feasibility and design for manufacturing. The motor mount was specifically designed to be water cooled by the outside water flowing around it, eliminating the need for a separate cooling system and keeping the design simple and race-ready."
@@ -167,6 +173,7 @@
       "study": "Mechanical Engineering, Junior",
       "photo": "andrew-schwartzman.jpg",
       "photoAvif": "andrew-schwartzman.avif",
+      "thumbnail": "andrew-schwartzman-small.avif",
       "bio": [
         "Andrew Schwartzman is a 3rd year mechanical engineering student interested in controls and MEP. He is a member of Terrapin Works Electric Boat Team, Theta Tau Engineering Fraternity, and is an Undergraduate Teaching Fellow for ENES100: Introduction to Engineering Design."
       ],
@@ -182,6 +189,7 @@
       "study": "Electrical Engineering, Sophomore",
       "photo": "shantanu-sule.jpg",
       "photoAvif": "shantanu-sule.avif",
+      "thumbnail": "shantanu-sule-small.avif",
       "bio": [
         "I am a sophomore electrical engineering student at UMD who is passionate about fighting climate change and reducing inequality through engineering. On the Electric Boat Team, I am interested in all aspects of electronics, including power electronics, circuit design, and physically connecting components.",
         "Outside of academics, I love playing soccer, cooking, and building custom keyboards."
@@ -199,6 +207,7 @@
       "study": "Mechanical Engineering, Sophomore",
       "photo": "matheo-trujillo.jpg",
       "photoAvif": "matheo-trujillo.avif",
+      "thumbnail": "matheo-trujillo-small.avif",
       "bio": [
         "I am a sophomore Mechanical Engineering student at the University of Maryland and a member of the Electric Boat Team. I am passionate about hands-on learning and enjoy breaking down complex systems to understand their purpose, function, and design.",
         "As a member of the Electric Boat Team, I contribute to evaluating design trade-offs involving manufacturability, performance, and weight. I have worked on the boat’s propulsion and control systems, including propeller design and analysis. My responsibilities include determining propeller dimensions and torque requirements to optimize performance, efficiency, and cost-effectiveness."
