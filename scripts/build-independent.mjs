@@ -8,20 +8,21 @@ const source = path.join(root, 'standalone');
 const assets = path.join(root, 'public/independent');
 const destination = path.join(root, 'dist');
 const pages = ['index.html', 'styles.css', 'script.js', 'team.css', 'robots.txt', 'google0806b8ec207722f6.html'];
-const images = ['logo.png', 'team.jpg', 'workshop.jpg', 'workshop-detail.jpg', 'boat.jpg', 'mount.jpg', 'foil-detail.jpg'];
+const images = ['logo.png', 'logo-small.png', 'team.jpg', 'workshop.jpg', 'workshop-detail.jpg', 'boat.jpg', 'mount.jpg', 'foil-detail.jpg'];
+const fonts = ['manrope.woff2', 'barlow-condensed-500.woff2', 'barlow-condensed-600.woff2', 'OFL.txt'];
 
 const { people } = JSON.parse(await readFile(path.join(source, 'team.json'), 'utf8'));
 const { sponsors } = JSON.parse(await readFile(path.join(source, 'sponsors.json'), 'utf8'));
 validatePeople(people);
 const personFiles = teamAssets(people);
 const sponsorLogos = sponsors.map(sponsor => path.join('sponsors', sponsor.logo));
+const sharedAssets = [...images, ...fonts.map(file => path.join('fonts', file)), ...sponsorLogos];
 
 // Validate inputs before replacing a previously successful build.
 const required = [
   ...pages.map(file => path.join(source, file)),
-  ...images.map(file => path.join(assets, file)),
+  ...sharedAssets.map(file => path.join(assets, file)),
   ...personFiles.map(([from]) => path.join(assets, from)),
-  ...sponsorLogos.map(file => path.join(assets, file)),
 ];
 const missing = [];
 for (const file of required) {
@@ -40,12 +41,7 @@ await mkdir(destination, { recursive: true });
 for (const file of pages) {
   await cp(path.join(source, file), path.join(destination, file));
 }
-await mkdir(path.join(destination, 'assets'), { recursive: true });
-for (const file of images) {
-  await cp(path.join(assets, file), path.join(destination, 'assets', file));
-}
-await mkdir(path.join(destination, 'assets', 'sponsors'), { recursive: true });
-for (const file of sponsorLogos) {
+for (const file of sharedAssets) {
   await cp(path.join(assets, file), path.join(destination, 'assets', file));
 }
 for (const [from, to] of personFiles) {

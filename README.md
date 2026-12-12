@@ -64,7 +64,7 @@ The other photos in `public/independent/` are not used. Originals are in the [te
 
 The competition details (PEP East, Portsmouth, Virginia, April 13-16, 2027) come from [ASNE's PEP page](https://www.navalengineers.org/Education/Promoting-Electric-Propulsion-PEP). The page makes no performance or race-result claims, because the boat isn't finished.
 
-Fonts load from Google Fonts, and the advisor's page embeds a YouTube video. Everything else is served from the site itself.
+The site serves the Latin versions of Manrope and Barlow Condensed from Google Fonts. The files and their license are in `public/independent/fonts/`. The advisor's page embeds a YouTube video.
 
 ## Footer
 
