@@ -110,17 +110,16 @@ ${image.width ? `  <meta property="og:image:width" content="${image.width}">
   <meta name="twitter:title" content="${esc(title)}">
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(image.url)}">
-  <link rel="icon" href="${root}assets/logo.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="${root}assets/logo-small.png" type="image/png">
+  <link rel="preload" href="${root}assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${root}assets/fonts/barlow-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}styles.css">
   <link rel="stylesheet" href="${root}team.css">
 </head>
 <body class="team-page">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
-    <a class="brand" href="${root}" aria-label="Electric Boat Team home"><img src="${root}assets/logo.png" width="512" height="512" alt="Electric Boat Team logo"><span>Electric Boat Team<small>University of Maryland</small></span></a>
+    <a class="brand" href="${root}" aria-label="Electric Boat Team home"><img src="${root}assets/logo-small.png" width="176" height="176" alt="Electric Boat Team logo"><span>Electric Boat Team<small>University of Maryland</small></span></a>
     <nav class="header-nav" aria-label="Main"><a class="header-contact" href="${root}team/" aria-current="${team}">Team</a><a class="header-contact" href="${root}sponsors/" aria-current="${sponsors}">Sponsors</a><a class="header-contact" href="${root}contact/" aria-current="${contact}">Contact</a></nav>
   </header>`;
 }
