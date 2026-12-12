@@ -46,12 +46,22 @@ export function validatePeople(people) {
 // Files each person needs: [source relative to public/independent, output relative to dist/assets].
 export function teamAssets(people) {
   const files = [];
+  const add = file => files.push([file, file]);
   for (const p of people) {
-    if (p.photo) files.push([`team/${p.photo}`, `team/${p.photo}`]);
-    if (p.resume) files.push([`resumes/${p.resume}`, `resumes/${p.resume}`]);
-    for (const g of p.gallery ?? []) files.push([`team/gallery/${g.file}`, `team/gallery/${g.file}`]);
+    if (p.photo) add(`team/${p.photo}`);
+    if (p.photoAvif) add(`team/${p.photoAvif}`);
+    if (p.resume) add(`resumes/${p.resume}`);
+    for (const g of p.gallery ?? []) {
+      add(`team/gallery/${g.file}`);
+      if (g.avif) add(`team/gallery/${g.avif}`);
+    }
   }
   return files;
+}
+
+function photo(folder, file, avif, attributes) {
+  const img = `<img src="${folder}${esc(file)}" ${attributes}>`;
+  return avif ? `<picture><source type="image/avif" srcset="${folder}${esc(avif)}">${img}</picture>` : img;
 }
 
 // Roster cards pass decorative: the card link already contains the name as text.
@@ -59,7 +69,8 @@ function portrait(person, root, { eager = false, decorative = false } = {}) {
   const name = `view-transition-name: person-${person.slug}`;
   const label = esc(plainName(person.name));
   if (person.photo) {
-    return `<img class="portrait" src="${root}assets/team/${esc(person.photo)}" width="800" height="1000" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${decorative ? '' : label}" style="${name}">`;
+    return photo(`${root}assets/team/`, person.photo, person.photoAvif,
+      `class="portrait" width="800" height="1000" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${decorative ? '' : label}" style="${name}"`);
   }
   const a11y = decorative ? 'aria-hidden="true"' : `role="img" aria-label="${label}"`;
   return `<div class="portrait portrait-empty" ${a11y} style="${name}"><span aria-hidden="true">${esc(initials(person.name))}</span></div>`;
@@ -143,10 +154,11 @@ export const isLead = person => person.role !== 'Member';
 
 export function renderTeamIndex(people) {
   const root = '../';
+  const first = people.find(isLead) ?? people[0];
   const card = person => `
         <li class="person-card" id="${person.slug}">
           <a href="${person.slug}/">
-            <span class="portrait-frame">${portrait(person, root, { decorative: true })}</span>
+            <span class="portrait-frame">${portrait(person, root, { decorative: true, eager: person === first })}</span>
             <span class="person-meta">${isLead(person) ? `<span class="person-role">${esc(person.role)}</span>` : ''}<span class="person-name">${esc(person.name)}</span>${person.study ? `<span class="person-study">${esc(person.study)}</span>` : ''}</span>
           </a>
         </li>`;
@@ -186,7 +198,8 @@ export function renderPerson(person) {
     </section>` : '';
   const gallery = person.gallery?.length ? `
     <section class="person-gallery section-shell" aria-label="Photos">
-      ${person.gallery.map(g => `<figure><img src="${root}assets/team/gallery/${esc(g.file)}" width="${esc(g.width)}" height="${esc(g.height)}" loading="lazy" alt="${esc(g.alt)}"></figure>`).join('\n      ')}
+      ${person.gallery.map(g => `<figure>${photo(`${root}assets/team/gallery/`, g.file, g.avif,
+        `width="${esc(g.width)}" height="${esc(g.height)}" loading="lazy" alt="${esc(g.alt)}"`)}</figure>`).join('\n      ')}
     </section>` : '';
   return `${head({ title: `${plain} | Electric Boat Team`, description: `${plain}${isLead(person) ? `, ${person.role}` : ''}, Terrapin Works Electric Boat Team at the University of Maryland.`, root, current: 'person', type: 'profile', canonical: `${SITE}team/${person.slug}/`, extra: personSchema(person),
     image: person.photo ? { url: `${SITE}assets/team/${person.photo}`, alt: `Headshot of ${plain}` } : undefined })}
