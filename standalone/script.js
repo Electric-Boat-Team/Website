@@ -2,6 +2,7 @@ const desktopMotion = matchMedia('(min-width: 1000px) and (prefers-reduced-motio
 const mobileMotion = matchMedia('(max-width: 760px) and (min-height: 540px) and (prefers-reduced-motion: no-preference)');
 
 const hero = document.querySelector('.hero');
+const heroImage = hero.querySelector('.hero-photo img');
 const stories = [...document.querySelectorAll('.engineering-story')];
 const clamp = value => Math.max(0, Math.min(1, value));
 
@@ -27,15 +28,6 @@ let pending = false;
 function renderScroll() {
   pending = false;
   if (!desktopMotion.matches && !mobileStage) return;
-  if (hero && desktopMotion.matches) {
-    const bounds = hero.getBoundingClientRect();
-    const progress = clamp(-bounds.top / bounds.height);
-    if (progress !== heroProgress) {
-      hero.style.setProperty('--hero-pan', `${-progress * 32}px`);
-      hero.style.setProperty('--hero-scale', `${1.04 + progress * .06}`);
-      heroProgress = progress;
-    }
-  }
   let index = 0;
   if (mobileStage) {
     const bounds = layout.getBoundingClientRect();
@@ -55,6 +47,14 @@ function renderScroll() {
       const distance = Math.abs(bounds.top + bounds.height / 2 - readingLine);
       if (distance < closest) { closest = distance; index = i; }
     });
+    // Finish measuring the page before changing the photo's transform.
+    const bounds = hero.getBoundingClientRect();
+    const progress = clamp(-bounds.top / bounds.height);
+    if (progress !== heroProgress) {
+      heroImage.style.setProperty('--hero-pan', `${-progress * 32}px`);
+      heroImage.style.setProperty('--hero-scale', `${1.04 + progress * .06}`);
+      heroProgress = progress;
+    }
   }
   if (index !== activeIndex) {
     frames.forEach((frame, i) => frame.classList.toggle('is-active', i === index));
