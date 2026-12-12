@@ -50,6 +50,7 @@ export function teamAssets(people) {
   for (const p of people) {
     if (p.photo) add(`team/${p.photo}`);
     if (p.photoAvif) add(`team/${p.photoAvif}`);
+    if (p.thumbnail) add(`team/${p.thumbnail}`);
     if (p.resume) add(`resumes/${p.resume}`);
     for (const g of p.gallery ?? []) {
       add(`team/gallery/${g.file}`);
@@ -64,15 +65,16 @@ function photo(folder, file, avif, attributes) {
   return avif ? `<picture><source type="image/avif" srcset="${folder}${esc(avif)}">${img}</picture>` : img;
 }
 
-// Roster cards pass decorative: the card link already contains the name as text.
-function portrait(person, root, { eager = false, decorative = false } = {}) {
+// The roster link already names the person, so its portrait is decorative.
+function portrait(person, root, { eager = false, roster = false } = {}) {
   const name = `view-transition-name: person-${person.slug}`;
   const label = esc(plainName(person.name));
   if (person.photo) {
-    return photo(`${root}assets/team/`, person.photo, person.photoAvif,
-      `class="portrait" width="800" height="1000" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${decorative ? '' : label}" style="${name}"`);
+    const avif = roster ? person.thumbnail ?? person.photoAvif : person.photoAvif;
+    return photo(`${root}assets/team/`, person.photo, avif,
+      `class="portrait" width="800" height="1000" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} alt="${roster ? '' : label}" style="${name}"`);
   }
-  const a11y = decorative ? 'aria-hidden="true"' : `role="img" aria-label="${label}"`;
+  const a11y = roster ? 'aria-hidden="true"' : `role="img" aria-label="${label}"`;
   return `<div class="portrait portrait-empty" ${a11y} style="${name}"><span aria-hidden="true">${esc(initials(person.name))}</span></div>`;
 }
 
@@ -158,7 +160,7 @@ export function renderTeamIndex(people) {
   const card = person => `
         <li class="person-card" id="${person.slug}">
           <a href="${person.slug}/">
-            <span class="portrait-frame">${portrait(person, root, { decorative: true, eager: person === first })}</span>
+            <span class="portrait-frame">${portrait(person, root, { roster: true, eager: person === first })}</span>
             <span class="person-meta">${isLead(person) ? `<span class="person-role">${esc(person.role)}</span>` : ''}<span class="person-name">${esc(person.name)}</span>${person.study ? `<span class="person-study">${esc(person.study)}</span>` : ''}</span>
           </a>
         </li>`;

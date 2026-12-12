@@ -81,7 +81,7 @@ Each person has `slug`, `name`, `role` and `bio`, and can have `study`, `links`,
 - `photo` is a file in `public/independent/team/`, cropped 4:5 (about 800 x 1000). Without one, the page shows the person's initials.
 - `resume` is a PDF in `public/independent/resumes/`.
 - `gallery` is a list of `{ "file", "width", "height", "alt" }`, with files in `public/independent/team/gallery/`. The width and height in pixels are required.
-- `photoAvif` on a person and `avif` on a gallery entry are optional smaller files in the same folder as the original. When changing a photo, replace its AVIF copy or remove that field.
+- `photoAvif` on a person and `avif` on a gallery entry are optional AVIF copies in the same folder as the original. A person can also have a smaller AVIF `thumbnail` for the roster. When changing a photo, replace its copies or remove those fields.
 - `video` is `{ "youtubeId", "title" }`.
 
 Anyone whose `role` isn't `Member` is listed first, with the role shown. Everyone else follows. Within each group, people appear in file order. The build stops if a slug is invalid or repeated, or if a file named in `team.json` is missing.
