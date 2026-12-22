@@ -106,7 +106,7 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
 .recruit::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(9,30,42,.95) 10%, rgba(9,30,42,.55) 60%, rgba(9,30,42,.3)); }
 .recruit h2 { font-size: clamp(52px, 6vw, 96px); }
 @media (max-width: 900px) {
-  .hero { min-height: max(560px, calc(100svh - 72px)); align-items: end; padding-bottom: 112px; }
+  .hero { min-height: max(560px, calc(100svh - 96px)); align-items: end; padding-bottom: 112px; }
   .hero::after { background: linear-gradient(0deg, rgba(9,30,42,.95), rgba(9,30,42,.6) 45%, rgba(9,30,42,.1)); }
   .hero-photo { top: auto; height: 135%; }
   .hero h1 { font-size: clamp(52px, 14vw, 80px); }
@@ -154,6 +154,8 @@ h3 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(38px, 3.8vw, 
   :root { --gutter: clamp(18px, 6vw, 32px); }
   html { scroll-padding-top: 20px; }
   .site-header { flex-wrap: wrap; min-height: 72px; padding-top: 12px; padding-bottom: 12px; gap: 12px; }
+  .hero { min-height: max(560px, calc(100svh - 72px)); }
+  .hero > div { width: 100%; }
   .brand { font-size: 15px; gap: 10px; }
   .brand img { width: 44px; height: 44px; }
   .brand small { font-size: 11px; }
