@@ -83,9 +83,9 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
 .countdown span { font-size: clamp(28px, 2.6vw, 40px); }
 .countdown b:empty + span { font-size: inherit; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
-.step-photo { aspect-ratio: 4 / 3; background: #e6eef0; overflow: hidden; }
+.step-photo { aspect-ratio: 4 / 3; background: #e6eef0; border: 1px solid var(--rule); overflow: hidden; }
 .step-photo img { height: 100%; object-fit: cover; }
-.steps .todo .step-photo { background: transparent; border: 1px dashed #a9bfc6; }
+.step-photo:empty { background: transparent; border: 1px dashed #a9bfc6; }
 .steps .track { position: relative; height: 40px; margin-top: 20px; }
 .steps .track::after { content: ''; position: absolute; top: 19px; left: 40px; width: calc(100% - 16px); height: 1px; background: var(--rule); }
 .steps li:last-child .track::after { display: none; }
