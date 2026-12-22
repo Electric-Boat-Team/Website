@@ -53,16 +53,17 @@ Edit `standalone/index.html`. It refers to images as `assets/<filename>`. The bu
 | File in `public/independent/` | Shows |
 | --- | --- |
 | `logo.png` | Team logo |
-| `team.jpg` | A team meeting at the whiteboard ("Build with us") |
 | `workshop.jpg` | The team around the UFO in the workshop (link preview for team pages) |
-| `workshop-detail.jpg` | The UFO in the workshop (hero image and social preview) |
-| `boat.jpg` | The whole UFO on grass, 960 x 723 |
-| `mount.jpg` | The mast socket and front strut opening, with a tape measure |
-| `foil-detail.jpg` | A front strut cross-section, not a foil cross-section |
+| `workshop-detail.jpg` | The team leaning over the UFO (hero image and social preview) |
+| `boat.jpg` | The whole UFO on grass, 960 x 723 ("Hull") |
+| `motor-mount.jpg` | Two motors on one bracket ("Drive") |
+| `foil.jpg` | Two UFO foils on a shop table ("Foils") |
+| `team-group.jpg`, `hull-scan.jpg`, `rudder-cad.jpg` | The Founded, Measured and Designing steps of the roadmap |
+| `team-selfie.jpg` | The team in the shop ("Join the team") |
 
 Browsers that support AVIF use smaller copies of these photos. When replacing a photo, update its AVIF files in the same folder and keep the JPEG for older browsers and link previews. The header and favicon use `logo-small.png`. Originals are in the [team Drive folder](https://drive.google.com/drive/u/0/folders/1_S-kUNB81nEOsZ3k1AI9-FXeU9Zkqt-x).
 
-The competition details (PEP East, Portsmouth, Virginia, April 13-16, 2027) come from [ASNE's PEP page](https://www.navalengineers.org/Education/Promoting-Electric-Propulsion-PEP). The page makes no performance or race-result claims, because the boat isn't finished.
+The competition details (PEP East, Portsmouth, Virginia, April 13-16, 2027) come from [ASNE's PEP page](https://www.navalengineers.org/Education/Promoting-Electric-Propulsion-PEP). The page makes no performance or race-result claims, because the boat isn't finished. `script.js` counts the days to April 13, 2027 for the roadmap. When a roadmap step finishes, move its `done` or `now` class in `standalone/index.html`, and give the step a photo. The three papers are placeholders marked "Coming soon".
 
 The site serves the Latin versions of Manrope and Barlow Condensed from Google Fonts. The files and their license are in `public/independent/fonts/`. The advisor's page embeds a YouTube video.
 

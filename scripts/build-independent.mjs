@@ -12,9 +12,12 @@ const images = [
   'logo.png', 'logo-small.png', 'workshop.jpg',
   'workshop-detail.jpg', 'workshop-detail-1200.avif', 'workshop-detail-1440.avif', 'workshop-detail.avif',
   'boat.jpg', 'boat-720.avif', 'boat.avif',
-  'mount.jpg', 'mount-800.avif', 'mount.avif',
-  'foil-detail.jpg', 'foil-detail-800.avif', 'foil-detail.avif',
-  'team.jpg', 'team-800.avif', 'team.avif',
+  'motor-mount.jpg', 'motor-mount-800.avif', 'motor-mount.avif',
+  'foil.jpg', 'foil-800.avif', 'foil.avif',
+  'team-group.jpg', 'team-group.avif',
+  'hull-scan.jpg', 'hull-scan.avif',
+  'rudder-cad.jpg', 'rudder-cad.avif',
+  'team-selfie.jpg', 'team-selfie-800.avif', 'team-selfie.avif',
 ];
 const fonts = ['manrope.woff2', 'barlow-condensed-500.woff2', 'barlow-condensed-600.woff2', 'OFL.txt'];
 
