@@ -15,7 +15,6 @@ All images were prepared from public Drive downloads in `/tmp/opencode`, not exi
 | `boat.jpg` | `685814682_1000689062303045_2442498384018522926_n.jpg` | `1zDR6ytkIinkL-ohoIU_4bf4P370pTnD1` | Shared/11 — Media Files/BTS - 2026-9-3 General Meeting/2026-9-3 - TWEBT - General meeting |
 | `mount.jpg` | `Front Strut & Mast Connection Point Top View.heic` (Drive display name omits extension) | `1bDLhPeiZPjN375OD9nQSjJSDNoszUOsQ` | Shared/11 — Media Files/Pictures/Component Photos |
 | `foil-detail.jpg` | `Front Strut 3.heic` (Drive display name: `Front Strut 3`) | `1RqJLdPazYeW6pfimqdpIDGPXh-2VrjZb` | Shared/11 — Media Files/Pictures/Component Photos |
-
 | `motor-mount.jpg` | `MotorMount(Top View)` | `1oudrQaPt8M73MYZb-Mivjgu3UtOwqtxX` | Prototypes |
 | `rudder-cad.jpg` | `Rudder_Assembly_RevD_Preview.png` | `1DuBrkXO7SbFrOXalHwgl39SPwYJVa4px` | Rudder Design |
 | `team-group.jpg` | `IMG_9601.JPG` | `103x4vVUyumU1hlVAAAJcsm9CEoW3zvRr` | Shared/11 — Media Files/Pictures/Meeting Photos |

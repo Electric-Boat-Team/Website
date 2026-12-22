@@ -69,6 +69,7 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
 .hero .button.button-secondary:hover, .recruit .button.button-secondary:hover { background: white; color: var(--navy); }
 .hero-race { position: absolute; right: var(--gutter); bottom: 36px; text-align: right; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; line-height: 1.8; color: #bdd3dc; }
 .hero-race b, .hero-race a { color: white; }
+.hero-race b { white-space: nowrap; }
 .boat { background: #0f2430; color: white; padding-top: clamp(64px, 8vw, 120px); padding-bottom: clamp(64px, 8vw, 120px); }
 .boat h2, .road h2, .papers h2 { font-size: clamp(40px, 4.4vw, 64px); margin-bottom: 36px; }
 .parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -80,6 +81,7 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
 .countdown b:empty { display: none; }
 .countdown b { font-weight: 600; font-size: clamp(72px, 7vw, 112px); line-height: .9; font-variant-numeric: tabular-nums; }
 .countdown span { font-size: clamp(28px, 2.6vw, 40px); }
+.countdown b:empty + span { font-size: inherit; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
 .step-photo { aspect-ratio: 4 / 3; background: #e6eef0; overflow: hidden; }
 .step-photo img { height: 100%; object-fit: cover; }
@@ -126,7 +128,7 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
   .sheet i { height: 3px; }
   .sheet i:first-of-type { height: 6px; margin-bottom: 4px; }
   .paper-list h3 { margin-top: 0; align-self: end; }
-  .papers .soon { margin-top: 0; align-self: start; }
+  .papers .soon { margin-top: 4px; align-self: start; }
 }
 h1 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(72px, 8vw, 128px); line-height: 1.02; font-weight: 600; letter-spacing: -.025em; }
 h1 > span { display: block; white-space: nowrap; }
