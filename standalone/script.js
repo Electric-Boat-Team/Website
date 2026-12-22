@@ -13,6 +13,6 @@ if (days <= 0) {
   steps.forEach((step, i) => {
     step.className = i < steps.length - 1 || Date.now() >= new Date('2027-04-17T00:00:00-04:00') ? 'done' : 'now';
     const when = step.querySelector('.when');
-    if (step.className === 'done' && when.textContent === 'Now') when.style.visibility = 'hidden';
+    if (step.className === 'done' && when.textContent === 'Now') when.classList.add('blank');
   });
 }

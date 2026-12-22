@@ -90,6 +90,7 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
 .steps .when, .papers .soon { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--grey); }
 .steps .when { margin-top: 16px; }
 .steps .now .when { color: var(--red); }
+.steps .when.blank { visibility: hidden; }
 .steps h3 { margin-top: 6px; font-size: clamp(28px, 2.2vw, 34px); font-weight: 600; }
 .papers { padding-top: clamp(64px, 8vw, 112px); padding-bottom: clamp(64px, 8vw, 112px); border-top: 1px solid var(--rule); }
 .paper-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 280px)); gap: 48px; }
@@ -116,6 +117,8 @@ svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width:
   .steps .track { display: none; }
   .steps .when { margin-top: 0; align-self: end; }
   .steps h3 { align-self: start; }
+  .steps .when.blank { display: none; }
+  .steps .when.blank + h3 { grid-row: 1 / span 2; align-self: center; }
   .paper-list { grid-template-columns: 1fr; gap: 20px; }
   .paper-list li { display: grid; grid-template-columns: 76px 1fr; column-gap: 18px; align-items: center; }
   .sheet { grid-row: 1 / span 2; gap: 4px; }
