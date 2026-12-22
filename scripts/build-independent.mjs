@@ -11,9 +11,6 @@ const pages = ['index.html', 'styles.css', 'script.js', 'team.css', 'robots.txt'
 const images = [
   'logo.png', 'logo-small.png', 'workshop.jpg',
   'workshop-detail.jpg', 'workshop-detail-1200.avif', 'workshop-detail-1440.avif', 'workshop-detail.avif',
-  'boat.jpg', 'boat-720.avif', 'boat.avif',
-  'motor-mount.jpg', 'motor-mount-800.avif', 'motor-mount.avif',
-  'foil.jpg', 'foil-800.avif', 'foil.avif',
   'team-group.jpg', 'team-group.avif',
   'hull-scan.jpg', 'hull-scan.avif',
   'rudder-cad.jpg', 'rudder-cad.avif',

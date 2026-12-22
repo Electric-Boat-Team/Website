@@ -55,9 +55,6 @@ Edit `standalone/index.html`. It refers to images as `assets/<filename>`. The bu
 | `logo.png` | Team logo |
 | `workshop.jpg` | The team around the UFO in the workshop (link preview for team pages) |
 | `workshop-detail.jpg` | The team leaning over the UFO (hero image and social preview) |
-| `boat.jpg` | The whole UFO on grass, 960 x 723 ("Hull") |
-| `motor-mount.jpg` | Two motors on one bracket ("Drive") |
-| `foil.jpg` | Two UFO foils on a shop table ("Foils") |
 | `team-group.jpg`, `hull-scan.jpg`, `rudder-cad.jpg` | The Founded, Measured and Designing steps of the roadmap |
 | `team-selfie.jpg` | The team in the shop ("Join the team") |
 
