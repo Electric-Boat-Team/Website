@@ -43,6 +43,16 @@ export function validatePeople(people) {
   }
 }
 
+export function validateSponsors(sponsors) {
+  for (const [i, sponsor] of sponsors.entries()) {
+    const label = sponsor.name || sponsor.url || sponsor.logo || `number ${i + 1}`;
+    for (const key of ['name', 'logo']) {
+      if (!sponsor[key]) throw new Error(`Sponsor ${label} is missing ${key}`);
+    }
+    if (!/^https:\/\//.test(sponsor.url) || !URL.canParse(sponsor.url)) throw new Error(`Sponsor ${label} needs an https:// url`);
+  }
+}
+
 // Files each person needs: [source relative to public/independent, output relative to dist/assets].
 export function teamAssets(people) {
   const files = [];

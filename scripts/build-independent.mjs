@@ -1,7 +1,7 @@
 import { access, cp, mkdir, readdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
-import { renderContact, renderNotFound, renderPerson, renderSitemap, renderSponsors, renderTeamIndex, teamAssets, validatePeople } from './team-pages.mjs';
+import { renderContact, renderNotFound, renderPerson, renderSitemap, renderSponsors, renderTeamIndex, teamAssets, validatePeople, validateSponsors } from './team-pages.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.join(root, 'standalone');
@@ -21,6 +21,7 @@ const fonts = ['manrope.woff2', 'barlow-condensed-500.woff2', 'barlow-condensed-
 const { people } = JSON.parse(await readFile(path.join(source, 'team.json'), 'utf8'));
 const { sponsors } = JSON.parse(await readFile(path.join(source, 'sponsors.json'), 'utf8'));
 validatePeople(people);
+validateSponsors(sponsors);
 const personFiles = teamAssets(people);
 const sponsorLogos = sponsors.map(sponsor => path.join('sponsors', sponsor.logo));
 const sharedAssets = [...images, ...fonts.map(file => path.join('fonts', file)), ...sponsorLogos];

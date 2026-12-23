@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { initials, renderContact, renderNotFound, renderPerson, renderSponsors, renderTeamIndex, teamAssets, validatePeople } from "../scripts/team-pages.mjs";
+import { initials, renderContact, renderNotFound, renderPerson, renderSponsors, renderTeamIndex, teamAssets, validatePeople, validateSponsors } from "../scripts/team-pages.mjs";
 
 const { people } = JSON.parse(await readFile(new URL("../standalone/team.json", import.meta.url), "utf8"));
 const { sponsors } = JSON.parse(await readFile(new URL("../standalone/sponsors.json", import.meta.url), "utf8"));
@@ -67,10 +67,9 @@ test("the contact page shows the email address and marks Contact as current", ()
 });
 
 test("the sponsors page shows every sponsor's logo in an unlinked strip, cards the major sponsors and marks Sponsors as current", () => {
+  validateSponsors(sponsors);
   const page = renderSponsors(sponsors);
   for (const sponsor of sponsors) {
-    assert.ok(sponsor.name && sponsor.logo, `${sponsor.url} needs a name and logo`);
-    assert.match(sponsor.url, /^https:\/\//);
     assert.ok(page.includes(`<li><img src="../assets/sponsors/${sponsor.logo}" alt="${sponsor.name}"`), `${sponsor.name} logo missing`);
   }
   const strip = page.match(/<div class="logo-track">(.*?)<\/div>/s)[1];
@@ -101,6 +100,17 @@ test("gallery images carry dimensions", () => {
 
 test("invalid slugs are rejected", () => {
   assert.throws(() => validatePeople([{ slug: "../bad", name: "A", role: "B", bio: ["c"] }]));
+});
+
+test("sponsors without a name, logo or https URL are rejected by name", () => {
+  const sponsor = { name: "Acme", url: "https://acme.test/", logo: "acme.svg" };
+  validateSponsors([sponsor]);
+  assert.throws(() => validateSponsors([{ ...sponsor, name: undefined }]), /acme\.test.*name/);
+  assert.throws(() => validateSponsors([{ ...sponsor, logo: "" }]), /Acme.*logo/);
+  for (const url of [undefined, "http://acme.test/", "https://"]) {
+    assert.throws(() => validateSponsors([{ ...sponsor, url }]), /Acme.*url/);
+  }
+  assert.throws(() => validateSponsors([sponsor, {}]), /number 2/);
 });
 
 test("profile pages carry a canonical link and safe Person data", async () => {
