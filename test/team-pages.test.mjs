@@ -105,14 +105,15 @@ test("invalid slugs are rejected", () => {
 test("sponsors without a name, logo or https URL are rejected by name", () => {
   const sponsor = { name: "Acme", url: "https://acme.test/", logo: "acme.svg" };
   validateSponsors([sponsor]);
-  for (const blank of [undefined, "", "  "]) {
+  for (const blank of [undefined, "", "  ", 123]) {
     assert.throws(() => validateSponsors([{ ...sponsor, name: blank }]), /acme\.test.*name/);
     assert.throws(() => validateSponsors([{ ...sponsor, logo: blank }]), /Acme.*logo/);
   }
-  for (const url of [undefined, "http://acme.test/", "https://"]) {
+  for (const url of [undefined, "http://acme.test/", "https://", ["https://acme.test/"]]) {
     assert.throws(() => validateSponsors([{ ...sponsor, url }]), /Acme.*url/);
   }
-  assert.throws(() => validateSponsors([sponsor, {}]), /number 2/);
+  assert.throws(() => validateSponsors([{ logo: "acme.svg" }]), /acme\.svg.*name/);
+  for (const empty of [{}, null]) assert.throws(() => validateSponsors([sponsor, empty]), /number 2/);
 });
 
 test("profile pages carry a canonical link and safe Person data", async () => {
