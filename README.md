@@ -95,6 +95,8 @@ The build writes `/sponsors/` from `standalone/sponsors.json`, in file order. Ev
 - `square` (optional): `true` for a round or square mark, which is drawn taller so it matches the wide wordmarks.
 - `about` (optional): a few sentences about the company. Sponsors with `about` also get a card below the strip that links to their site.
 
+The build stops and names the sponsor if a `name` or `logo` is missing, or if `url` isn't a valid `https://` address.
+
 ## Deploy to Cloudflare
 
 Cloudflare Workers Builds is connected to this repository in the Cloudflare dashboard. A push to `main` deploys to https://website.vcasado.workers.dev/. A push to any other branch builds a preview. Both report back as the "Workers Builds: website" check on the commit, with a link to the build.
