@@ -105,8 +105,10 @@ test("invalid slugs are rejected", () => {
 test("sponsors without a name, logo or https URL are rejected by name", () => {
   const sponsor = { name: "Acme", url: "https://acme.test/", logo: "acme.svg" };
   validateSponsors([sponsor]);
-  assert.throws(() => validateSponsors([{ ...sponsor, name: undefined }]), /acme\.test.*name/);
-  assert.throws(() => validateSponsors([{ ...sponsor, logo: "" }]), /Acme.*logo/);
+  for (const blank of [undefined, "", "  "]) {
+    assert.throws(() => validateSponsors([{ ...sponsor, name: blank }]), /acme\.test.*name/);
+    assert.throws(() => validateSponsors([{ ...sponsor, logo: blank }]), /Acme.*logo/);
+  }
   for (const url of [undefined, "http://acme.test/", "https://"]) {
     assert.throws(() => validateSponsors([{ ...sponsor, url }]), /Acme.*url/);
   }
