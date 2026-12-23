@@ -268,7 +268,7 @@ export function renderSponsors(sponsors) {
   const card = sponsor => `
         <li><a class="sponsor-card" href="${esc(sponsor.url)}" target="_blank" rel="noopener">
           <span class="sponsor-card-logo">${logo(sponsor, '')}</span>
-          <span class="sponsor-card-name">${esc(sponsor.name)}${arrow}</span>
+          <span class="sponsor-card-name">${esc(sponsor.name)}<span class="visually-hidden"> (opens in a new tab)</span>${arrow}</span>
           <span class="sponsor-card-about">${esc(sponsor.about)}</span>
         </a></li>`;
   return `${head({ title: 'Sponsors | Electric Boat Team', description: 'The organizations that fund and equip the University of Maryland Terrapin Works Electric Boat Team.', root, current: 'sponsors', canonical: `${SITE}sponsors/` })}
