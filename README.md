@@ -29,6 +29,7 @@ npm test           # run every test in test/
 standalone/
   index.html, styles.css, script.js   home page
   robots.txt                          points search engines to the sitemap.xml the build writes
+  google0806b8ec207722f6.html         proves to Google Search Console that the team owns the site
   team.css                            roster and profile pages
   team.json                           team data
   sponsors.json                       sponsor list
@@ -171,6 +172,7 @@ put styles.css
 put script.js
 put team.css
 put robots.txt
+put google0806b8ec207722f6.html
 put sitemap.xml
 put -r assets
 put -r team
