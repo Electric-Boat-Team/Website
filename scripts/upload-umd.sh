@@ -16,7 +16,23 @@
 # Needs bash, git, node >= 20 and OpenSSH >= 8.4 (WSL Ubuntu 22.04+).
 set -euo pipefail
 
-[ ! -f ~/.config/umd-sftp ] || . ~/.config/umd-sftp
+# A directory ID or password set for this run wins over the saved one. A mistake
+# in the file stops an upload, which could otherwise go to the wrong folder. It
+# doesn't stop --help, which skips the file, or --dry-run, which takes only the
+# server and folder from it.
+env_user=${UMD_SFTP_USER-} env_pass=${UMD_SFTP_PASS-}
+if [ -f ~/.config/umd-sftp ]; then
+  case " $* " in
+    *" --help "*|*" -h "*) ;;
+    *" --dry-run "*)
+      saved=$(bash -euo pipefail -c '. ~/.config/umd-sftp >&2
+        printf "UMD_SFTP_HOST=%q UMD_SFTP_DIR=%q" "${UMD_SFTP_HOST-}" "${UMD_SFTP_DIR-}"') && eval "$saved" ||
+        echo "Could not read ~/.config/umd-sftp; ignoring it." >&2 ;;
+    *) . ~/.config/umd-sftp ;;
+  esac
+fi
+[ -z "$env_user" ] || UMD_SFTP_USER=$env_user
+[ -z "$env_pass" ] || UMD_SFTP_PASS=$env_pass
 
 HOST="${UMD_SFTP_HOST:-sftp.it-prod-webhosting.aws.umd.edu}"
 PORT="${UMD_SFTP_PORT:-22}"
