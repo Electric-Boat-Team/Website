@@ -90,6 +90,8 @@ h3 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(38px, 3.8vw, 
 .header-contact:hover { text-decoration: underline; }
 .header-nav { display: flex; align-items: center; gap: clamp(18px, 3vw, 32px); }
 .header-contact[aria-current="page"], .header-contact[aria-current="true"] { border-bottom-color: white; }
+.header-join { padding: 0 16px; background: var(--red); }
+.header-join:hover { background: #7e1d2a; }
 .team-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .button.button-secondary { background: transparent; border: 1px solid var(--navy); color: var(--navy); }
 .button.button-secondary:hover { background: var(--navy); color: white; }
@@ -100,6 +102,7 @@ h3 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(38px, 3.8vw, 
 .button { display: inline-flex; align-items: center; justify-content: center; gap: 34px; background: var(--red); color: white; padding: 18px 24px; font-size: 14px; font-weight: 600; text-decoration: none; min-height: 54px; }
 .button:hover { background: #7e1d2a; }
 .site-footer { padding-top: 32px; padding-bottom: 48px; }
+.site-footer p { margin-top: 16px; color: var(--grey); font-size: 13px; }
 .social-links { list-style: none; margin: 0; padding: 32px 0 0; display: flex; flex-wrap: wrap; gap: 12px; border-top: 1px solid var(--rule); }
 .social-links a { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--navy); border-radius: 50%; transition: background-color 160ms ease, color 160ms ease; }
 .social-links a:focus-visible { outline-offset: 3px; }
@@ -161,9 +164,15 @@ h3 { font-family: 'Barlow Condensed', sans-serif; font-size: clamp(38px, 3.8vw, 
   .team-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
   .team-actions .button { justify-content: space-between; gap: 12px; }
 }
-/* Logo only on phones, so the three-link menu fits beside it; the link keeps its aria-label.
-   The full name fits from 484px even with the fallback font. */
-@media (max-width: 499px) {
+/* Keeps the logo, links and Join button on one row down to 320px. */
+@media (max-width: 379px) {
+  .header-nav { gap: 10px; }
+  .header-contact { font-size: 13px; }
+  .header-join { padding: 0 10px; }
+}
+/* Logo only on phones, so the menu fits beside it; the link keeps its aria-label.
+   The full name fits from 529px. */
+@media (max-width: 544px) {
   .brand > span { display: none; }
 }
 @media (max-width: 760px) and (min-height: 540px) {

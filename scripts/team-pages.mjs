@@ -12,6 +12,8 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 // Link previews need absolute image URLs; the home page uses the same host.
 const SITE = 'https://electricboat.umd.edu/';
 const EMAIL = 'electricboatteam@gmail.com';
+// The home page links to the same form.
+const JOIN_FORM = 'https://forms.gle/Yx1wMFcBzP2RPE766';
 const teamPhoto = { url: `${SITE}assets/workshop.jpg`, width: 1800, height: 1350, alt: 'Team members working through the UFO conversion with its foil components on the deck.' };
 
 export function initials(name) {
@@ -144,7 +146,7 @@ ${image.width ? `  <meta property="og:image:width" content="${image.width}">
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="${root}" aria-label="Electric Boat Team home"><img src="${root}assets/logo-small.png" width="176" height="176" alt="Electric Boat Team logo"><span>Electric Boat Team<small>University of Maryland</small></span></a>
-    <nav class="header-nav" aria-label="Main"><a class="header-contact" href="${root}team/" aria-current="${team}">Team</a><a class="header-contact" href="${root}sponsors/" aria-current="${sponsors}">Sponsors</a><a class="header-contact" href="${root}contact/" aria-current="${contact}">Contact</a></nav>
+    <nav class="header-nav" aria-label="Main"><a class="header-contact" href="${root}team/" aria-current="${team}">Team</a><a class="header-contact" href="${root}sponsors/" aria-current="${sponsors}">Sponsors</a><a class="header-contact" href="${root}contact/" aria-current="${contact}">Contact</a><a class="header-contact header-join" href="${JOIN_FORM}">Join</a></nav>
   </header>`;
 }
 
@@ -157,6 +159,7 @@ const foot = (root, current) => `
       <li><a href="https://www.linkedin.com/company/tw-electric-boat/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a></li>
       <li><a href="${root}contact/" aria-label="Contact"${current === 'contact' ? ' aria-current="page"' : ''}><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="m22 6-10 7L2 6"/></svg></a></li>
     </ul>
+    <p>Terrapin Works, University of Maryland</p>
   </footer>
 </body>
 </html>
@@ -256,6 +259,11 @@ export function renderContact() {
     <section class="contact section-shell">
       <p>The best way to reach us is email.</p>
       <h1><a class="contact-email" href="mailto:${EMAIL}">${EMAIL.replace('@', '<wbr>@')}</a></h1>
+      <dl class="contact-topics">
+        <div><dt>Join</dt><dd><a href="${JOIN_FORM}">Fill in the interest form</a>.</dd></div>
+        <div><dt>Sponsor</dt><dd>Email us with “Sponsorship” in the subject.</dd></div>
+        <div><dt>Press</dt><dd>Email us with “Press” in the subject.</dd></div>
+      </dl>
     </section>
   </main>${foot(root, 'contact')}`;
 }

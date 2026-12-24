@@ -69,7 +69,7 @@ The site serves the Latin versions of Manrope and Barlow Condensed from Google F
 
 ## Footer
 
-Every page ends with round links to the team's GitHub, Instagram and LinkedIn, plus an envelope that opens the contact page. The links are written out twice, in `standalone/index.html` and in `foot` in `scripts/team-pages.mjs`, so change both.
+Every page ends with round links to the team's GitHub, Instagram and LinkedIn, plus an envelope that opens the contact page, above the line "Terrapin Works, University of Maryland". The footer is written out twice, in `standalone/index.html` and in `foot` in `scripts/team-pages.mjs`, so change both.
 
 ## Team pages
 
