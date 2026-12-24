@@ -15,6 +15,12 @@ All images were prepared from public Drive downloads in `/tmp/opencode`, not exi
 | `boat.jpg` | `685814682_1000689062303045_2442498384018522926_n.jpg` | `1zDR6ytkIinkL-ohoIU_4bf4P370pTnD1` | Shared/11 — Media Files/BTS - 2026-9-3 General Meeting/2026-9-3 - TWEBT - General meeting |
 | `mount.jpg` | `Front Strut & Mast Connection Point Top View.heic` (Drive display name omits extension) | `1bDLhPeiZPjN375OD9nQSjJSDNoszUOsQ` | Shared/11 — Media Files/Pictures/Component Photos |
 | `foil-detail.jpg` | `Front Strut 3.heic` (Drive display name: `Front Strut 3`) | `1RqJLdPazYeW6pfimqdpIDGPXh-2VrjZb` | Shared/11 — Media Files/Pictures/Component Photos |
+| `rudder-cad.jpg` | `Rudder_Assembly_RevD_Preview.png` | `1DuBrkXO7SbFrOXalHwgl39SPwYJVa4px` | Rudder Design |
+| `team-group.jpg` | `IMG_9601.JPG` | `103x4vVUyumU1hlVAAAJcsm9CEoW3zvRr` | Shared/11 — Media Files/Pictures/Meeting Photos |
+| `hull-scan.jpg` | `IMG_6827.HEIC` | `10oq81Cz_VJ3BuHVWq_lVIIYVMdzLFr38` | Shared/11 — Media Files/Pictures/Meeting Photos |
+| `team-selfie.jpg` | `IMG_9597.JPG` | `1f-q7NvLWMPHj-6QqmuWl0_C0SuCHkX34` | Shared/11 — Media Files/Pictures/Meeting Photos |
+
+The build copies only the files listed in `scripts/build-independent.mjs`. `hull.jpg`, `rudder.jpg`, `bow.jpg`, `boat.jpg`, `foil.jpg`, `team.jpg`, `mount.jpg` and `foil-detail.jpg`, with any AVIF copies, stay here for reuse but are not on the site.
 
 View any original at `https://drive.google.com/file/d/DRIVE_FILE_ID/view`, replacing `DRIVE_FILE_ID` with its ID above.
 
@@ -26,6 +32,8 @@ View any original at `https://drive.google.com/file/d/DRIVE_FILE_ID/view`, repla
 - `rudder.jpg` and `bow.jpg` were copied byte-for-byte from their previews. The hull and foil previews exceeded 1800 pixels on the long edge and were downscaled with Lanczos resampling, then saved at JPEG quality 95 with no chroma subsampling. No image was upscaled.
 - `boat.jpg` uses the original JPEG downloaded from `https://drive.usercontent.google.com/download?id=1zDR6ytkIinkL-ohoIU_4bf4P370pTnD1&export=download`. Its input is `/tmp/opencode/ufo-boat-input.jpg`, 960 x 723 pixels. It was EXIF-oriented, converted to RGB, and saved at JPEG quality 95 with no chroma subsampling; dimensions were retained without upscaling.
 - `mount.jpg` and `foil-detail.jpg` use Google-generated JPEG previews retrieved with `https://drive.google.com/thumbnail?id=DRIVE_FILE_ID&sz=w2048`, not original HEIC conversions. Inputs are `/tmp/opencode/ufo-mount-input.jpg` and `/tmp/opencode/ufo-foil-detail-input.jpg`, both 2048 x 1152 pixels. They were EXIF-oriented, converted to RGB, downscaled with Lanczos to 1800 x 1013 pixels, and saved at JPEG quality 95 with no chroma subsampling. No cropping, retouching, or upscaling was applied.
+
+- The four December 2026 additions above (`rudder-cad.jpg` through `team-selfie.jpg`) use Google-generated previews from `https://drive.google.com/thumbnail?id=DRIVE_FILE_ID&sz=w2000`, not the originals. They were EXIF-oriented, converted to RGB, downscaled with Lanczos to an 1800-pixel long edge (`team-selfie.jpg`) or a 1200-pixel long edge (the three roadmap photos), and saved at JPEG quality 85. Their AVIF copies were saved with Pillow at quality 60, 600 pixels wide for the three roadmap photos and 800 and 1440 pixels wide for `team-selfie.jpg`.
 
 ## Preview Caveat
 
